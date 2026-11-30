@@ -1,0 +1,15 @@
+node_modules
+.next
+out
+dist
+coverage
+test-results
+playwright-report
+.vercel
+pnpm-lock.yaml
+next-env.d.ts
+*.tsbuildinfo
+.env*
+# Preserve the verified source transcriptions.
+docs/SRS.md
+docs/SDD.md

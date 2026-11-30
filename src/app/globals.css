@@ -1,0 +1,97 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+:root {
+  --primary: #790bc4;
+  --deep-purple: #350064;
+  --gold: #d49b14;
+  --midnight: #13051f;
+  --background: #ffffff;
+  --foreground: #111111;
+  --surface: #f7f3fc;
+  --primary-foreground: #ffffff;
+  --ring: var(--primary);
+  --radius: 0.625rem;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-ring: var(--ring);
+  --color-surface: var(--surface);
+  --font-sans: var(--font-inter);
+  --font-heading: var(--font-space-grotesk);
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-inter), sans-serif;
+}
+.preview {
+  display: grid;
+  align-items: center;
+  min-height: 100svh;
+  padding: clamp(1.5rem, 6vw, 6rem);
+  background: linear-gradient(
+    125deg,
+    var(--midnight) 12%,
+    var(--deep-purple) 100%
+  );
+  color: white;
+}
+.preview-inner {
+  width: min(100%, 78rem);
+  margin-inline: auto;
+  display: grid;
+  gap: clamp(2rem, 6vw, 6rem);
+  align-items: center;
+}
+.preview-label {
+  font-size: 0.9375rem;
+  font-weight: 600;
+  letter-spacing: 0.035em;
+  display: flex;
+  gap: 0.8rem;
+  align-items: center;
+}
+.preview-label::before {
+  content: "";
+  width: 2.25rem;
+  height: 2px;
+  background: var(--gold);
+}
+h1 {
+  margin-block: 1.25rem;
+  font:
+    600 clamp(2.45rem, 5.9vw, 5.75rem)/1.02 var(--font-space-grotesk),
+    sans-serif;
+  letter-spacing: -0.055em;
+  text-wrap: balance;
+}
+.preview-description {
+  max-width: 44ch;
+  font-size: clamp(1rem, 1.5vw, 1.25rem);
+  line-height: 1.55;
+  color: var(--surface);
+}
+.preview-mark {
+  width: min(100%, 18rem);
+  background: white;
+  border-radius: 1rem;
+  overflow: hidden;
+}
+.preview-mark img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+@media (min-width: 50rem) {
+  .preview-inner {
+    grid-template-columns: minmax(0, 1fr) minmax(15rem, 22rem);
+  }
+  .preview-mark {
+    width: 100%;
+  }
+}
