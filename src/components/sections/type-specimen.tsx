@@ -81,7 +81,7 @@ export function TypeSpecimen() {
           surfaces[surface],
         )}
       >
-        <p className="font-heading text-title leading-tight font-semibold tracking-tight">
+        <p className="font-heading text-2xl leading-tight font-semibold tracking-tight sm:text-title">
           {heading}
         </p>
         <p className="whitespace-pre-wrap leading-relaxed">{copy}</p>
