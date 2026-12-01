@@ -1,0 +1,18 @@
+# Architecture decisions
+
+The first four records preserve SDD section 01. Changes affecting requirements or architecture require owner review.
+
+| Record | Decision                                      | Consequence                                                                                    |
+| ------ | --------------------------------------------- | ---------------------------------------------------------------------------------------------- |
+| ADR-01 | Use a modular Next.js App Router application. | Public pages can be prerendered. Route Handlers and server-only services share the deployment. |
+| ADR-02 | Use Sanity for editorial content.             | M07 owns schemas, publishing, protected preview and revalidation.                              |
+| ADR-03 | Deliver release 1 leads by email.             | The authorized mailbox holds lead records. Customer persistence and Supabase are deferred.     |
+| ADR-04 | Use Route Handlers for inquiry transport.     | M10 shares validated server-only services. Internal workflows may use Server Actions.          |
+
+## M01 implementation choices
+
+- Use `next/font/local` with the locked Fontsource variable-font packages for Space Grotesk and Inter. Builds use the installed Latin font files without a network request to a font CDN.
+- Initialize shadcn/ui manually with TypeScript aliases, the class merging utility and Tailwind 4 theme mappings. Reserve reusable component implementation for M02.
+- Prerender the temporary marketing route without external services. Keep it noindex. Add Sanity, Resend, Turnstile, durable rate limiting and analytics at their designated milestones.
+- Declare the exact Node patch in `.nvmrc`, the Node major in `engines` and exact pnpm in `packageManager`. CI enforces the lockfile and strict peer compatibility. Use Next.js's ESLint presets and track upstream peer support before upgrading ESLint.
+- Use Vercel project-level access control for preview authentication. Repository build settings and robots metadata serve separate purposes.

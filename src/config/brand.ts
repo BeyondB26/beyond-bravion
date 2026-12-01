@@ -1,0 +1,5 @@
+export const brand = {
+  name: "BeyondBravion",
+  tagline: "Elevating Brands, Empowering Business",
+  logo: "/brand/logo_white_bg.png",
+} as const;
