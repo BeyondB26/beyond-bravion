@@ -563,12 +563,63 @@ export type SETTINGS_QUERY_RESULT = {
   }> | null;
 } | null;
 
+// Source: src/sanity/lib/queries.ts
+// Variable: PROJECT_LIST_QUERY
+// Query: *[_type == "project" && defined(slug.current) && length(brief) > 0 && length(solution) > 0] | order(title asc, _id asc) {  title, "slug": slug.current, kind, "category": category->{title, "slug":slug.current},  "cover": gallery[0]{alt, decorative, "ref":asset._ref}}
+export type PROJECT_LIST_QUERY_RESULT = Array<{
+  title: string;
+  slug: string;
+  kind: "client" | "concept";
+  category: {
+    title: string;
+    slug: string;
+  };
+  cover: {
+    alt: string | null;
+    decorative: boolean | null;
+    ref: string | null;
+  } | null;
+}>;
+
+// Source: src/sanity/lib/queries.ts
+// Variable: PROJECT_QUERY
+// Query: *[_type == "project" && slug.current == $slug][0]{  title,"slug":slug.current,kind,"category":category->{title,"slug":slug.current},brief,solution,  gallery[]{alt,decorative,"ref":asset._ref},"services":services[]->{title,"slug":slug.current},  verifiedOutcome,externalUrl,seo{title,description,noIndex}}
+export type PROJECT_QUERY_RESULT = {
+  title: string;
+  slug: string;
+  kind: "client" | "concept";
+  category: {
+    title: string;
+    slug: string;
+  };
+  brief: string;
+  solution: string;
+  gallery: Array<{
+    alt: string | null;
+    decorative: boolean | null;
+    ref: string | null;
+  }>;
+  services: Array<{
+    title: string;
+    slug: string;
+  }> | null;
+  verifiedOutcome: string | null;
+  externalUrl: string | null;
+  seo: {
+    title: string;
+    description: string;
+    noIndex: boolean | null;
+  } | null;
+} | null;
+
 // Query TypeMap
 declare global {
   interface SanityQueries {
     '*[_type == "service" && slug.current in $slugs]{title,"slug":slug.current,summary}': SERVICE_LIST_QUERY_RESULT;
     '*[_type == "service" && slug.current == $slug][0]{\n title,"slug":slug.current,summary,overview,cta,deliverables[]{title,description},process[]{title,description},\n "faqs":faqs[]->{question,answer}, "related":related->slug.current,seo{title,description,noIndex}\n}': SERVICE_QUERY_RESULT;
     '*[_type == "siteSettings" && _id == "siteSettings"][0]{\n tagline,businessEmail,phone,whatsapp,socialLinks[]{label,url},seo{title,description,noIndex},"faqs":homeFaqs[]->{question,answer}\n}': SETTINGS_QUERY_RESULT;
+    '*[_type == "project" && defined(slug.current) && length(brief) > 0 && length(solution) > 0] | order(title asc, _id asc) {\n  title, "slug": slug.current, kind, "category": category->{title, "slug":slug.current},\n  "cover": gallery[0]{alt, decorative, "ref":asset._ref}\n}': PROJECT_LIST_QUERY_RESULT;
+    '*[_type == "project" && slug.current == $slug][0]{\n  title,"slug":slug.current,kind,"category":category->{title,"slug":slug.current},brief,solution,\n  gallery[]{alt,decorative,"ref":asset._ref},"services":services[]->{title,"slug":slug.current},\n  verifiedOutcome,externalUrl,seo{title,description,noIndex}\n}': PROJECT_QUERY_RESULT;
   }
 }
 // Lets @sanity/client releases that predate the global registry read it too

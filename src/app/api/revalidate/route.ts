@@ -55,6 +55,7 @@ export async function POST(request: NextRequest) {
   if (["project", "service", "category", "testimonial"].includes(_type)) {
     revalidatePath("/portfolio");
     revalidatePath("/portfolio/[slug]", "page");
+    revalidatePath("/portfolio/category/[category]", "page");
   }
   if (["post", "author", "category"].includes(_type)) {
     revalidatePath("/blog");

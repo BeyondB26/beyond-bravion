@@ -1,6 +1,20 @@
 import type { NextConfig } from "next";
 
+import { sanityConfig } from "./src/sanity/lib/config";
+const cms = sanityConfig();
 const config: NextConfig = {
+  images: {
+    remotePatterns: cms
+      ? [
+          {
+            protocol: "https",
+            hostname: "cdn.sanity.io",
+            pathname: `/images/${cms.projectId}/${cms.dataset}/*`,
+            search: "",
+          },
+        ]
+      : [],
+  },
   poweredByHeader: false,
   async headers() {
     const framing = (preview: boolean) => [
