@@ -69,10 +69,34 @@ test("FAQ disclosure and homepage motion respect accessibility preferences", asy
     "animation-name",
     "none",
   );
-  const results = await new AxeBuilder({ page })
-    .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"])
-    .analyze();
-  expect(results.violations).toEqual([]);
+});
+
+test.describe("homepage accessibility", () => {
+  test.use({ reducedMotion: "reduce" });
+
+  for (const { state, width } of [
+    { state: "collapsed", width: 375 },
+    { state: "expanded", width: 1280 },
+  ]) {
+    test(`full page with ${state} answers at ${width}px`, async ({ page }) => {
+      await page.setViewportSize({ width, height: 800 });
+      await page.goto("/");
+      await page.evaluate(() => document.fonts.ready);
+      const questions = page.locator(".home-faq");
+      if (state === "expanded") {
+        for (const summary of await questions.locator("summary").all()) {
+          await summary.click();
+        }
+      }
+      await expect(questions.locator("details[open]")).toHaveCount(
+        state === "expanded" ? 4 : 0,
+      );
+      const { violations } = await new AxeBuilder({ page })
+        .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"])
+        .analyze();
+      expect(violations).toEqual([]);
+    });
+  }
 });
 
 test.describe("without JavaScript", () => {

@@ -10,7 +10,7 @@
 
 ### M04 verification
 
-The frozen install, dependency audit, ESLint, formatting, strict TypeScript, 24 unit tests and static production build passed locally. Windows Playwright passed homepage navigation, no-JavaScript behavior, responsive layout and legacy navigation checks. Chromium and WebKit completed the homepage axe scan with zero violations. The Windows Firefox page process exited during the scanner evaluation. The same test remains enabled in Ubuntu CI. Desktop and mobile renders were visually inspected at 1440 and 375 CSS pixels, including a live switch to reduced motion.
+The frozen install, dependency audit, ESLint, formatting, strict TypeScript, 24 unit tests and static production build passed locally. All 33 Playwright tests passed across Chromium, Firefox and WebKit. The tests verify navigation, keyboard interaction, reflow and no-JavaScript behavior. Each engine completed full-page axe scans with zero reported violations at 375 px with answers collapsed and at 1280 px with all answers expanded. Desktop and mobile renders were visually inspected at 1440 and 375 CSS pixels, including a live switch to reduced motion.
 
 ## M03 implementation and evidence
 
