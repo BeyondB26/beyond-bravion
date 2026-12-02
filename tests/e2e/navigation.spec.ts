@@ -77,6 +77,10 @@ test("mobile menu, nested Escape, persistent quote link and resizing", async ({
   await expect(servicesMenu).toBeHidden();
   await menu.click();
   await page.setViewportSize({ width: 1440, height: 900 });
+  await expect(header.locator(".mobile-disclosure")).toHaveJSProperty(
+    "open",
+    false,
+  );
   await page.setViewportSize({ width: 320, height: 740 });
   await expect(
     header.getByRole("link", { name: "About", exact: true }),

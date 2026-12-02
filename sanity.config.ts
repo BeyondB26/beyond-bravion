@@ -33,6 +33,21 @@ export default settings
         presentationTool({
           resolve: {
             locations: {
+              post: defineLocations({
+                select: { title: "title", slug: "slug.current" },
+                resolve: (doc) => ({
+                  locations:
+                    typeof doc?.slug === "string"
+                      ? [
+                          {
+                            title: doc.title || "Preview article",
+                            href:
+                              "/preview/blog/" + encodeURIComponent(doc.slug),
+                          },
+                        ]
+                      : [],
+                }),
+              }),
               project: defineLocations({
                 select: { title: "title", slug: "slug.current" },
                 resolve: (doc) => ({

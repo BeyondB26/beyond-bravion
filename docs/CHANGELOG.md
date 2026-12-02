@@ -1,5 +1,11 @@
 # Implementation history
 
+## 2026-12-02 · M09 blog implementation
+
+- Added the blog, paginated archive search, article reading layout and homepage latest articles. Introduced an original journal illustration and reduced-motion support.
+- Integrated published Sanity posts, private Studio preview and article cache invalidation. Prepared the first editorial draft for owner review.
+- Verified the production build, 52 unit tests and 102 browser checks. The dependency audit reported no known vulnerabilities.
+
 ## 2026-12-02 · M08 portfolio implementation
 
 - Added category filters, homepage selected work, branded header artwork and animated project cards.

@@ -1,3 +1,9 @@
+import {
+  contentImage as image,
+  imageRecord,
+  type ContentImage as ProjectImage,
+  type Dataset,
+} from "../../sanity/lib/image";
 import { z } from "zod";
 
 const text = z.string().trim().min(1);
@@ -6,11 +12,6 @@ const label = z.object({ title: text, slug });
 const summary = label.extend({
   kind: z.enum(["client", "concept"]),
   category: label,
-});
-const imageRecord = z.object({
-  ref: text,
-  alt: z.string().nullish(),
-  decorative: z.boolean().nullish(),
 });
 const project = summary.extend({
   brief: text,
@@ -28,36 +29,12 @@ const project = summary.extend({
     .nullish(),
 });
 
-type Dataset = { projectId: string; dataset: string };
-export type ProjectImage = {
-  src: string;
-  alt: string;
-  width: number;
-  height: number;
-};
 export type Entry = z.infer<typeof summary> & {
   href: string;
   description?: string;
   cover: ProjectImage | null;
 };
 
-function image(input: unknown, dataset: Dataset): ProjectImage | null {
-  const record = imageRecord.safeParse(input);
-  if (!record.success) return null;
-  const { ref, alt, decorative } = record.data;
-  const match =
-    /^image-([a-zA-Z0-9]+)-([1-9]\d{0,4})x([1-9]\d{0,4})-(jpg|jpeg|png|webp|gif|avif)$/.exec(
-      ref,
-    );
-  if (!match || (!decorative && !alt?.trim())) return null;
-  const [, hash, width, height, format] = match;
-  return {
-    src: `https://cdn.sanity.io/images/${dataset.projectId}/${dataset.dataset}/${hash}-${width}x${height}.${format}`,
-    width: Number(width),
-    height: Number(height),
-    alt: decorative ? "" : alt!.trim(),
-  };
-}
 export function projectEntries(rows: unknown[], dataset: Dataset): Entry[] {
   return rows.flatMap((row) => {
     const parsed = summary.extend({ cover: z.unknown() }).safeParse(row);
