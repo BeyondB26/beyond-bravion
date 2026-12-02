@@ -14,6 +14,10 @@ The homepage and services share editorial styles and an optional motion componen
 
 Visit `/portfolio` for the project directory. Category links have shareable URLs and work without JavaScript. The homepage features two entries from the same directory. The disconnected directory links to the four websites confirmed by the owner. Connected environments read the published project collection. See the [editorial instructions](docs/SANITY.md) before enabling a dataset.
 
+## Blog and articles
+
+The blog at `/blog` shows published articles in reverse date order. Search by title or excerpt, select a topic and follow the six-article pagination using standard links. The start page and articles use four-minute revalidation. Search results use the cached published Sanity reads. The homepage shows up to three latest articles. A disconnected site shows the blog empty state. See the [editorial guide](docs/SANITY.md) for authoring and preview.
+
 ## About and legal pages
 
 The static About page uses the approved studio description and shares the homepage project process. The owner review notes for mission, vision and values are in the project status record.

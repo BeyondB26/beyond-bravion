@@ -66,3 +66,13 @@ it.each(["project", "category"])(
     expect(invalidate.path).toHaveBeenCalledWith("/portfolio/[slug]", "page");
   },
 );
+
+it.each(["post", "author", "category"])(
+  "refreshes the article directory, search and article pages on %s changes",
+  async (type) => {
+    expect((await POST(request("example", type))).status).toBe(204);
+    expect(invalidate.path).toHaveBeenCalledWith("/blog");
+    expect(invalidate.path).toHaveBeenCalledWith("/blog/[slug]", "page");
+    expect(invalidate.path).toHaveBeenCalledWith("/blog/archive/results");
+  },
+);

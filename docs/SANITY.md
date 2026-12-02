@@ -4,7 +4,7 @@
 
 The application can run without a Sanity account. With both public identifiers unset, it serves the approved local content and client website directory. Set both identifiers to connect a dataset. In connected mode, a missing service disappears from listings and its URL returns 404. An upstream read error propagates so a failed refresh can retain the last successful cached page. An uncached failed request shows the retry screen.
 
-M07 implements the embedded Studio and the schemas for site settings, services, projects, posts, categories, authors, team members, FAQs, testimonials, legal drafts and SEO. Current frontend integrations cover service pages, the portfolio and case studies, home service and project listings, FAQs, navigation and footer settings. Article rendering belongs to M09.
+M07 implements the embedded Studio and the schemas for site settings, services, projects, posts, categories, authors, team members, FAQs, testimonials, legal drafts and SEO. Current frontend integrations cover service pages, the portfolio and case studies, home service and project listings, FAQs, navigation and footer settings. M09 also connects the public blog, article pages and homepage latest articles.
 
 Privacy Policy and Terms and Conditions continue to read the M06 publication records, both pending. The Studio legal document is for drafting. The public site has no CMS legal-body query. Only the owner's approved text and effective dates can unblock publication.
 
@@ -43,3 +43,11 @@ Create a category, then a project with a unique slug, client or concept classifi
 The disconnected directory links to Third Space, BlackCarbon Strive LLP, Tushar Patel and BuildWithKrishika. The owner identified all four as client projects. Their public pages establish the displayed names and subject matter. Briefs, delivery scope and approved project images are pending. These links are outside the CMS baseline export. Prepare approved projects in staging before switching the public site to a connected dataset. An empty connected collection displays its empty state.
 
 To verify publication, publish an approved staging record, follow its directory link, change its category, then unpublish it. Within five minutes, check the homepage, both category pages and the project URL. A removed project must return HTTP 404. Confirm a signed-out visitor cannot open its preview URL.
+
+## Publishing an article
+
+Create or select the author and category, then create a post. Enter the title, unique slug, excerpt, publication date, cover and Portable Text body. Describe meaningful images with alt text. Use headings for article sections, and add descriptive links where they help a reader act. Supply approved copy and a confirmed byline before publishing.
+
+Open the post’s Presentation location to review the draft. A signed-in editor with a draft session can read a complete future-dated article there. Public routes use the published perspective and the publication clock. The listing orders ties by document ID. The homepage and related links use the same public filters. Publish, edit, change the category, then unpublish an approved test post in protected staging. Verify the article URL, both categories, search, pagination and homepage update within five minutes. A removed article returns HTTP 404.
+
+The first proposed article is a local owner-review draft. It has no public URL, byline or publication date. The public blog can launch with its empty state until the owner approves an article and a dataset is connected.
