@@ -1,6 +1,11 @@
 import { expect, test } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
-import { previewDestinations, services } from "../../src/config/navigation";
+import {
+  primaryLinks,
+  legalLinks,
+  quoteLink,
+  services,
+} from "../../src/config/navigation";
 
 test("desktop service disclosure, current links and keyboard dismissal", async ({
   page,
@@ -88,10 +93,9 @@ test("every published navigation destination resolves and missing routes return 
     .evaluateAll((links) => [
       ...new Set(links.map((link) => link.getAttribute("href"))),
     ]);
-  expect(hrefs.sort()).toEqual(
-    ["/", ...previewDestinations.map((link) => link.href)].sort(),
-  );
-  for (const { href, label } of previewDestinations) {
+  const destinations = [...primaryLinks, ...services, quoteLink, ...legalLinks];
+  expect(hrefs.sort()).toEqual(destinations.map((link) => link.href).sort());
+  for (const { href, label } of destinations) {
     const res = await request.get(href);
     expect(res.status(), href).toBe(200);
     expect(await res.text()).toContain(label);

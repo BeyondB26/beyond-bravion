@@ -1,6 +1,12 @@
 # Implementation history
 
-## 2026-12-02 · M04 under review
+## 2026-12-02 · M05 under review
+
+- Replaced the six service placeholders with a prerendered directory and five detail pages. Added contextual quote links, breadcrumbs, related services and unique page metadata.
+- Added five original, optimized illustrations and shared the homepage motion component across the service routes.
+- Added browser coverage for service discovery, quote context, responsive layouts, keyboard FAQs, motion preferences, JavaScript-disabled browsing and full-page axe scans.
+
+## 2026-12-02 · M04 homepage
 
 - Replaced the development landing page with the static agency homepage. Added original editorial artwork, linked service descriptions, a studio introduction, project process, FAQs and quote entry points.
 - Added finite hero and scroll entrances, pointer-responsive artwork and accessible interaction states. Preserved the M02 typography review at an unlisted route.

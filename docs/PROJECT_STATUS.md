@@ -1,6 +1,14 @@
 # Project status
 
-**2026-12-02 · M04 homepage under review.** PR #3 merged into main. The M04 branch starts from that merge. M05–M14 are pending.
+**2026-12-02 · M05 services under review.** PR #4 merged into main. M05 starts from that merge. M06–M14 are pending.
+
+## M05 implementation and review
+
+The service directory links all five approved offerings. Each statically generated page has an individual hero illustration, overview, deliverables, process, FAQs, metadata, breadcrumbs, related service and quote links carrying its public slug. The shared editorial motion respects reduced motion. The content and navigation work without JavaScript. CMS publishing belongs to M07 and quote form preselection and validation to M10.
+
+The local frozen install, dependency audit, ESLint, Prettier, strict TypeScript, 24 unit tests and production build passed. The build prerendered all six service routes. All 60 Playwright tests passed across Chromium, Firefox and WebKit. Each engine checked the six pages at 320, 375, 768, 1024 and 1440 CSS pixels and reported zero axe violations in the 320 px full-page scans. Verified single service titles and descriptions after navigation, contextual quote URLs, keyboard FAQs, script-free browsing, reduced motion and unknown-slug HTTP 404. Visually reviewed all six heroes at 375 and 1440 px.
+
+The five service write-ups and illustrations await owner review. The existing protected-preview and manual screen-reader checks remain open.
 
 ## M04 implementation and review
 
@@ -49,7 +57,7 @@ The feature branch includes the static development page and official logo, pinne
 ## Pending acceptance
 
 1. Link the approved Vercel Pro project and protect preview deployments with Vercel Authentication. Verify denial or a login challenge in a signed-out session and successful access for the reviewer. Record the URL and evidence.
-2. Review the M04 pull request and its hosted checks. The owner retains merge approval.
+2. Review the M05 pull request and its hosted checks. The owner retains merge approval.
 
 ## Outstanding owner decisions
 
