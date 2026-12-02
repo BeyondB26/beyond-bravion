@@ -1,6 +1,16 @@
 # Project status
 
-**2026-12-02 · M03 global layout and navigation under review.** The owner accepted M01 and M02. GitHub PR #1 merged into main before PR #2 merged into the M01 branch. The M03 branch integrates the accepted design system with main. M04–M14 are pending.
+**2026-12-02 · M04 homepage under review.** PR #3 merged into main. The M04 branch starts from that merge. M05–M14 are pending.
+
+## M04 implementation and review
+
+- The homepage renders the agency proposition, all five service paths, the studio approach and its benefits, technology context, process, four project FAQs and quote links. Form delivery remains scheduled for M10.
+- New WebP editorial artwork supports the purple and gold identity. The homepage uses short entrances and interactive motion, stays readable without JavaScript and honors reduced motion. The original logo is unchanged.
+- Project and insight features await published material. Client logos, testimonials and industry-specific claims await owner-verified content. Homepage copy and the visual direction are submitted for review.
+
+### M04 verification
+
+The frozen install, dependency audit, ESLint, formatting, strict TypeScript, 24 unit tests and static production build passed locally. All 33 Playwright tests passed across Chromium, Firefox and WebKit. The tests verify navigation, keyboard interaction, reflow and no-JavaScript behavior. Each engine completed full-page axe scans with zero reported violations at 375 px with answers collapsed and at 1280 px with all answers expanded. Desktop and mobile renders were visually inspected at 1440 and 375 CSS pixels, including a live switch to reduced motion.
 
 ## M03 implementation and evidence
 
@@ -39,7 +49,7 @@ The feature branch includes the static development page and official logo, pinne
 ## Pending acceptance
 
 1. Link the approved Vercel Pro project and protect preview deployments with Vercel Authentication. Verify denial or a login challenge in a signed-out session and successful access for the reviewer. Record the URL and evidence.
-2. Review the M03 pull request and its hosted checks. The owner retains merge approval.
+2. Review the M04 pull request and its hosted checks. The owner retains merge approval.
 
 ## Outstanding owner decisions
 

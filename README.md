@@ -2,7 +2,7 @@
 
 Official digital marketing and web development agency website. **Elevating Brands, Empowering Business.**
 
-The M01 development page is a static App Router route at `/`. It uses the supplied logo and locally served fonts. It runs without service credentials.
+The agency homepage at `/` is statically prerendered. It includes the five service links, studio introduction, project process, FAQs and quote entry points. The original logo and both fonts are served locally. The unlisted `/design-system` route retains the M02 review specimen.
 
 ## Local development
 
@@ -14,7 +14,7 @@ pnpm install --frozen-lockfile --strict-peer-dependencies
 pnpm dev
 ```
 
-Open http://localhost:3000. For optional local configuration, copy `.env.example` to `.env.local`. Leave the canonical origin blank until an approved origin is available. A configured value must be an HTTPS origin or a local loopback HTTP origin. The temporary page requests no indexing in every environment.
+Open http://localhost:3000. For optional local configuration, copy `.env.example` to `.env.local`. Leave the canonical origin blank until an approved origin is available. A configured value must be an HTTPS origin or a local loopback HTTP origin. The site retains the prelaunch noindex policy.
 
 ## Verification
 
@@ -52,7 +52,7 @@ Tailwind 4 is configured through PostCSS and CSS theme mappings. The shadcn/ui m
 
 Use distinct credentials for local development, Vercel Preview and Production. Only `NEXT_PUBLIC_*` values are browser-visible. The names reserved for later integrations are listed in `.env.example`. Never reuse production sender credentials or live recipients in preview.
 
-In the owner-approved Vercel Pro team, link this repository as a Next.js project with Node 24.x. Use `main` as the production branch. Enable Vercel Authentication under **Settings → Deployment Protection** with coverage for preview deployments before creating or sharing the branch preview. The checked-in Vercel configuration supplies the frozen install and build commands. Verify that a signed-out private window is challenged and an authorized reviewer can load the M01 page. Record that evidence and the preview URL in [project status](docs/PROJECT_STATUS.md). [Vercel Authentication documentation](https://vercel.com/docs/deployment-protection/methods-to-protect-deployments/vercel-authentication)
+In the owner-approved Vercel Pro team, link this repository as a Next.js project with Node 24.x. Use `main` as the production branch. Enable Vercel Authentication under **Settings → Deployment Protection** with coverage for preview deployments before creating or sharing the branch preview. The checked-in Vercel configuration supplies the frozen install and build commands. Verify that a signed-out private window is challenged and an authorized reviewer can load the homepage. Record that evidence and the preview URL in [project status](docs/PROJECT_STATUS.md). [Vercel Authentication documentation](https://vercel.com/docs/deployment-protection/methods-to-protect-deployments/vercel-authentication)
 
 ## Global layout and navigation
 
