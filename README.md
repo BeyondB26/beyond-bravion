@@ -46,7 +46,7 @@ Pull requests to main run the same quality checks on Ubuntu with read-only repos
 | `public/brand`                                     | Original owner-supplied assets                             |
 | `tests/{unit,e2e}`, `.github/workflows`            | Unit and production browser checks, CI                     |
 
-Tailwind 4 is configured through PostCSS and CSS theme mappings. The shadcn/ui manual setup uses `components.json`, the `@/*` alias and `cn` in `src/lib/utils.ts`. Add approved primitives in M02. CMS routes, lead endpoints and analytics enter in their scheduled milestones.
+Tailwind 4 is configured through PostCSS and CSS theme mappings. The shadcn/ui manual setup uses `components.json`, the `@/*` alias and `cn` in `src/lib/utils.ts`. The eight M02 primitives and their accessibility contracts are documented in the [design system](docs/DESIGN_SYSTEM.md). CMS routes, lead endpoints and analytics enter in their scheduled milestones.
 
 ## Environments and protected previews
 

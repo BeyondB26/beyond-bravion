@@ -1,6 +1,14 @@
 # Project status
 
-**2026-12-01 · M01 implementation under review.** M02–M14 are pending. M01 acceptance requires a protected Vercel preview and owner approval.
+**2026-12-01 · M02 design system under review.** The owner authorized M02 while M01 PR #1 was open. M02 is stacked on the M01 branch. M03–M14 are pending.
+
+## M02 implementation and evidence
+
+- All eight SDD primitives, a responsive 1280px container, semantic color roles, font scales and keyboard focus states are implemented. See the [design system](DESIGN_SYSTEM.md) for component usage and contrast ratios.
+- Frozen install, full dependency audit, lint, formatting, strict TypeScript and static production build passed. The unit suite covers 24 cases, including 12 color-pair regressions. The production Playwright suite covers 15 cases across Chromium, Firefox and WebKit, including default and edited states, disclosure, reduced motion and reflow. Axe reported zero violations in the tested states.
+- D-03 owner review covers the original mark, typefaces and proposed color roles. Manual screen-reader review remains open. The protected Vercel preview is still an M01 acceptance item.
+
+## M01 record
 
 ## Delivered
 
@@ -24,7 +32,7 @@ The feature branch includes the static development page and official logo, pinne
 ## Pending acceptance
 
 1. Link the approved Vercel Pro project and protect preview deployments with Vercel Authentication. Verify denial or a login challenge in a signed-out session and successful access for the reviewer. Record the URL and evidence.
-2. Review the pull request and its hosted checks. The owner controls merge and authorization to begin M02.
+2. Review the pull request and its hosted checks. The owner authorized M02 development and retains merge approval.
 
 ## Outstanding owner decisions
 
