@@ -1,0 +1,43 @@
+/* Brand values are the SDD defaults. Roles below define supported pairings. */
+:root {
+  --brand-purple: #790bc4;
+  --deep-purple: #350064;
+  --gold: #d49b14;
+  --midnight: #13051f;
+  --background: #ffffff;
+  --surface: #f7f3fc;
+  --foreground: #111111;
+  --muted-foreground: #564d61;
+  --border: #796b83;
+  --danger: #a32639;
+  --primary: var(--brand-purple);
+  --primary-hover: var(--deep-purple);
+  --primary-foreground: var(--background);
+  --ring: var(--brand-purple);
+  --radius: 0.625rem;
+  --page-gutter: clamp(1rem, 5vw, 4rem);
+  --page-max: 80rem;
+  --type-display: clamp(2.45rem, 5.8vw, 5.5rem);
+  --type-title: clamp(1.9rem, 3.6vw, 3.3rem);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-surface: var(--surface);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border);
+  --color-destructive: var(--danger);
+  --color-ring: var(--ring);
+  --color-midnight: var(--midnight);
+  --color-gold: var(--gold);
+  --color-deep-purple: var(--deep-purple);
+  --font-sans: var(--font-inter), sans-serif;
+  --font-heading: var(--font-space-grotesk), sans-serif;
+  --radius-control: var(--radius);
+  --text-display: var(--type-display);
+  --text-title: var(--type-title);
+}
