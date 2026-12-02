@@ -1,0 +1,120 @@
+.service-crumb {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.875rem;
+  color: var(--surface);
+}
+.service-crumb a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2rem;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+.service-crumb svg {
+  color: var(--gold);
+}
+.service-hero .hero-title {
+  overflow-wrap: anywhere;
+}
+.service-hero .hero-title span {
+  color: white;
+}
+.service-hero .home-text-link,
+.service-related {
+  gap: 0.45rem;
+}
+.service-related {
+  margin-top: 1rem;
+}
+.service-directory {
+  display: grid;
+  gap: clamp(2rem, 4vw, 3.5rem);
+  margin-top: 2.5rem;
+}
+.directory-card {
+  display: block;
+  border-radius: var(--radius);
+}
+.directory-art {
+  overflow: hidden;
+  border-radius: var(--radius);
+  background: var(--midnight);
+}
+.directory-art img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1.95;
+  object-fit: cover;
+}
+.directory-copy {
+  display: flex;
+  gap: 1.25rem;
+  justify-content: space-between;
+  padding-block: 1rem;
+  border-bottom: 1px solid var(--border);
+}
+.directory-copy h3,
+.service-scope dt {
+  font:
+    600 clamp(1.35rem, 2.2vw, 2.1rem)/1.15 var(--font-space-grotesk),
+    sans-serif;
+  letter-spacing: -0.04em;
+}
+.directory-copy p,
+.service-scope dd {
+  line-height: 1.65;
+  color: var(--muted-foreground);
+  margin-top: 0.5rem;
+  max-width: 48ch;
+}
+.directory-copy svg {
+  color: var(--primary);
+  flex: none;
+}
+.directory-card:is(:hover, :focus-visible) h3 {
+  color: var(--primary);
+  text-decoration: underline;
+  text-underline-offset: 0.13em;
+}
+.service-scope > div {
+  padding-block: 1.3rem;
+  border-top: 1px solid var(--border);
+}
+.service-scope > div:last-child {
+  border-bottom: 1px solid var(--border);
+}
+.service-process {
+  background: var(--surface);
+}
+@media (min-width: 50rem) {
+  .service-directory {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .service-directory li:last-child:nth-child(odd) {
+    grid-column: 1/-1;
+  }
+  .service-directory li:last-child:nth-child(odd) .directory-card {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: clamp(2rem, 4vw, 3.5rem);
+    align-items: center;
+  }
+  .service-hero .hero-title {
+    font-size: clamp(3.25rem, 5.4vw, 5.8rem);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .directory-art img,
+  .directory-copy svg {
+    transition: transform 0.4s ease;
+  }
+  .directory-card:is(:hover, :focus-visible) img {
+    transform: scale(1.035);
+  }
+  .directory-card:is(:hover, :focus-visible) svg {
+    transform: translate(2px, -2px);
+  }
+}

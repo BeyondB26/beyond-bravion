@@ -1,13 +1,14 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import { SiteLink } from "@/components/shared/site-link";
 import Link from "next/link";
 import { Code2, Fingerprint, Layers3, Search, Wrench } from "lucide-react";
 import { Container } from "@/components/shared/container";
 import { SectionHeading } from "@/components/shared/section-heading";
 import { Accordion } from "@/components/ui/accordion";
-import { HomeMotion } from "@/components/sections/home-motion";
+import { EditorialMotion } from "@/components/sections/editorial-motion";
 import { quoteLink, services } from "@/config/navigation";
-import "./home.css";
+import "./editorial.css";
 
 export const metadata: Metadata = {
   title: "BeyondBravion | Brand Design, Websites & Digital Marketing",
@@ -117,7 +118,7 @@ export default function HomePage() {
         className="home-block services-block"
       >
         <Container className="services-layout">
-          <div className="home-section-intro">
+          <div data-arrival="" className="home-section-intro">
             <SectionHeading id="services-title" className="home-heading">
               Our services
             </SectionHeading>
@@ -125,16 +126,20 @@ export default function HomePage() {
               Start with the part of your business that needs attention. Each
               service can stand alone or work alongside the others.
             </p>
-            <Link className="home-text-link bb-focus" href="/services">
+            <SiteLink className="home-text-link bb-focus" href="/services">
               View all services
-            </Link>
+            </SiteLink>
           </div>
           <ul className="service-index">
             {services.map(({ href, label }) => {
               const { icon: Icon, copy } = serviceDetails[href];
               return (
                 <li key={href}>
-                  <Link className="service-entry bb-focus" href={href}>
+                  <SiteLink
+                    data-arrival=""
+                    className="service-entry bb-focus"
+                    href={href}
+                  >
                     <span className="service-icon">
                       <Icon aria-hidden size={23} strokeWidth={1.6} />
                     </span>
@@ -142,7 +147,7 @@ export default function HomePage() {
                       <h3>{label}</h3>
                       <p>{copy}</p>
                     </div>
-                  </Link>
+                  </SiteLink>
                 </li>
               );
             })}
@@ -161,7 +166,7 @@ export default function HomePage() {
               sizes="(min-width: 800px) 48vw, 100vw"
             />
           </div>
-          <div className="studio-copy">
+          <div data-arrival="" className="studio-copy">
             <p className="home-kicker">The studio</p>
             <SectionHeading id="studio-title" className="home-heading">
               One identity, across every touchpoint.
@@ -193,7 +198,7 @@ export default function HomePage() {
           </SectionHeading>
           <ol className="home-process">
             {process.map(([title, copy], i) => (
-              <li key={title}>
+              <li key={title} data-arrival="">
                 <span className="process-step" aria-hidden>
                   0{i + 1}
                 </span>
@@ -210,7 +215,7 @@ export default function HomePage() {
           <SectionHeading id="faq-title" className="home-heading">
             Project questions
           </SectionHeading>
-          <div className="home-faq">
+          <div data-arrival="" className="home-faq">
             {faqs.map(([question, answer]) => (
               <Accordion key={question} title={question}>
                 <p>{answer}</p>
@@ -221,7 +226,7 @@ export default function HomePage() {
       </section>
 
       <section className="home-contact" aria-labelledby="contact-title">
-        <Container className="contact-layout">
+        <Container data-arrival="" className="contact-layout">
           <div>
             <SectionHeading id="contact-title" className="home-heading">
               What are you working on?
@@ -233,7 +238,7 @@ export default function HomePage() {
           </Link>
         </Container>
       </section>
-      <HomeMotion />
+      <EditorialMotion />
     </div>
   );
 }

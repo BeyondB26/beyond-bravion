@@ -1,0 +1,67 @@
+import type { Metadata } from "next";
+import { SiteLink } from "@/components/shared/site-link";
+import Image from "next/image";
+import { ArrowUpRight } from "lucide-react";
+import { Container } from "@/components/shared/container";
+import { SectionHeading } from "@/components/shared/section-heading";
+import { EditorialMotion } from "@/components/sections/editorial-motion";
+import { ServiceHero } from "@/features/services/service-hero";
+import { catalog } from "@/features/services/catalog";
+
+export const metadata: Metadata = {
+  title: "Design, Development & Marketing Services | BeyondBravion",
+  description:
+    "Compare BeyondBravion’s five services, from web development and brand identity to campaign design, SEO and ongoing website maintenance.",
+};
+
+export default function ServicesPage() {
+  return (
+    <div className="agency-home service-pages">
+      <ServiceHero
+        title="Services"
+        intro="From the identity on your first business card to the site your customers use every day, find the right starting point for your project."
+        image="/home/studio-materials.webp"
+        action={{ href: "#service-directory", label: "Explore our services" }}
+      />
+      <section
+        id="service-directory"
+        className="home-block"
+        aria-labelledby="directory-heading"
+      >
+        <Container>
+          <SectionHeading id="directory-heading" className="home-heading">
+            What do you need?
+          </SectionHeading>
+          <ul className="service-directory">
+            {catalog.map((service) => (
+              <li key={service.href} data-arrival="">
+                <SiteLink
+                  href={service.href}
+                  className="directory-card bb-focus"
+                >
+                  <div className="directory-art">
+                    <Image
+                      src={service.image}
+                      alt=""
+                      width={1280}
+                      height={853}
+                      sizes="(min-width: 800px) 40vw, 95vw"
+                    />
+                  </div>
+                  <div className="directory-copy">
+                    <div>
+                      <h3>{service.label}</h3>
+                      <p>{service.summary}</p>
+                    </div>
+                    <ArrowUpRight aria-hidden size={24} />
+                  </div>
+                </SiteLink>
+              </li>
+            ))}
+          </ul>
+        </Container>
+      </section>
+      <EditorialMotion />
+    </div>
+  );
+}

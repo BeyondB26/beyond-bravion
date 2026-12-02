@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import Image from "next/image";
+import { SiteLink } from "@/components/shared/site-link";
 import Link from "next/link";
 import { Container } from "@/components/shared/container";
 import { buttonVariants } from "@/components/ui/button";
@@ -26,9 +27,9 @@ function FooterLinks({
       <ul>
         {links.map(({ href, label }) => (
           <li key={href}>
-            <Link className="footer-link bb-focus" href={href}>
+            <SiteLink className="footer-link bb-focus" href={href}>
               {label}
-            </Link>
+            </SiteLink>
           </li>
         ))}
       </ul>
