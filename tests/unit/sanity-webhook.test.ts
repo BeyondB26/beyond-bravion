@@ -53,3 +53,16 @@ it.each([
   expect((await POST(request(id, type))).status).toBe(204);
   expect(invalidate.tag).not.toHaveBeenCalled();
 });
+
+it.each(["project", "category"])(
+  "refreshes portfolio filters and details when a %s changes",
+  async (type) => {
+    expect((await POST(request("example", type))).status).toBe(204);
+    expect(invalidate.path).toHaveBeenCalledWith("/portfolio");
+    expect(invalidate.path).toHaveBeenCalledWith(
+      "/portfolio/category/[category]",
+      "page",
+    );
+    expect(invalidate.path).toHaveBeenCalledWith("/portfolio/[slug]", "page");
+  },
+);
