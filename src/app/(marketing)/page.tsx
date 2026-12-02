@@ -7,7 +7,7 @@ import { brand } from "@/config/brand";
 
 export default function DevelopmentPage() {
   return (
-    <main>
+    <>
       <div className="preview">
         <Container className="preview-inner">
           <div>
@@ -48,6 +48,6 @@ export default function DevelopmentPage() {
           </Accordion>
         </Container>
       </section>
-    </main>
+    </>
   );
 }
