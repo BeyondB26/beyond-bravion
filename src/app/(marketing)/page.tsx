@@ -1,3 +1,6 @@
+import { initialFaqs } from "@/features/company/home-faqs";
+import { getServices, getSettings } from "@/sanity/lib/read";
+import { sanityConfig } from "@/sanity/lib/config";
 import { studioProcess } from "@/features/company/approach";
 import type { Metadata } from "next";
 import Image from "next/image";
@@ -8,14 +11,24 @@ import { Container } from "@/components/shared/container";
 import { SectionHeading } from "@/components/shared/section-heading";
 import { Accordion } from "@/components/ui/accordion";
 import { EditorialMotion } from "@/components/sections/editorial-motion";
-import { quoteLink, services } from "@/config/navigation";
+import { quoteLink } from "@/config/navigation";
 import "./editorial.css";
 
-export const metadata: Metadata = {
+const defaultMetadata: Metadata = {
   title: "BeyondBravion | Brand Design, Websites & Digital Marketing",
   description:
     "Explore BeyondBravion’s branding, web development, social media design, SEO and website maintenance services.",
 };
+
+export async function generateMetadata(): Promise<Metadata> {
+  const seo = (await getSettings())?.seo;
+  return {
+    ...defaultMetadata,
+    title: seo?.title ?? defaultMetadata.title,
+    description: seo?.description ?? defaultMetadata.description,
+    ...(seo?.noIndex ? { robots: { index: false, follow: false } } : {}),
+  };
+}
 
 const serviceDetails = {
   "/services/web-development": {
@@ -40,26 +53,14 @@ const serviceDetails = {
   },
 };
 
-const faqs = [
-  [
-    "Can you work with our existing brand?",
-    "Yes. Share your logo, brand guidelines and current website so we can see what to preserve and where the design needs work.",
-  ],
-  [
-    "Do we need a full website project?",
-    "You can start with a single service, such as a landing page, a visual identity, social templates or an SEO review.",
-  ],
-  [
-    "What should we include in a project brief?",
-    "Tell us about your business, your audience, your goals and any deadlines. A link to your current site or examples you like can help clarify the direction.",
-  ],
-  [
-    "Can you help after the website launches?",
-    "Website maintenance covers updates, fixes, content changes and performance improvements. The scope can be agreed around your existing site.",
-  ],
-];
-
-export default function HomePage() {
+export default async function HomePage() {
+  const [services, settings] = await Promise.all([
+    getServices(),
+    getSettings(),
+  ]);
+  const faqs = sanityConfig()
+    ? (settings?.faqs ?? []).filter((f) => f !== null)
+    : initialFaqs;
   return (
     <div className="agency-home">
       <section className="home-hero" aria-labelledby="home-title">
@@ -117,7 +118,7 @@ export default function HomePage() {
             </SiteLink>
           </div>
           <ul className="service-index">
-            {services.map(({ href, label }) => {
+            {services.map(({ href, label, summary }) => {
               const { icon: Icon, copy } = serviceDetails[href];
               return (
                 <li key={href}>
@@ -131,7 +132,7 @@ export default function HomePage() {
                     </span>
                     <div>
                       <h3>{label}</h3>
-                      <p>{copy}</p>
+                      <p>{sanityConfig() ? summary : copy}</p>
                     </div>
                   </SiteLink>
                 </li>
@@ -196,20 +197,22 @@ export default function HomePage() {
         </Container>
       </section>
 
-      <section className="home-block faq-block" aria-labelledby="faq-title">
-        <Container className="services-layout">
-          <SectionHeading id="faq-title" className="home-heading">
-            Project questions
-          </SectionHeading>
-          <div data-arrival="" className="home-faq">
-            {faqs.map(([question, answer]) => (
-              <Accordion key={question} title={question}>
-                <p>{answer}</p>
-              </Accordion>
-            ))}
-          </div>
-        </Container>
-      </section>
+      {faqs.length > 0 && (
+        <section className="home-block faq-block" aria-labelledby="faq-title">
+          <Container className="services-layout">
+            <SectionHeading id="faq-title" className="home-heading">
+              Project questions
+            </SectionHeading>
+            <div data-arrival="" className="home-faq">
+              {faqs.map(([question, answer]) => (
+                <Accordion key={question} title={question}>
+                  <p>{answer}</p>
+                </Accordion>
+              ))}
+            </div>
+          </Container>
+        </section>
+      )}
 
       <section className="home-contact" aria-labelledby="contact-title">
         <Container data-arrival="" className="contact-layout">

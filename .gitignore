@@ -16,3 +16,6 @@ next-env.d.ts
 .pnpm-store/
 .DS_Store
 Thumbs.db
+
+# Local Sanity CLI extraction and runtime state
+.sanity/

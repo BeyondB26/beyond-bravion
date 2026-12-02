@@ -7,6 +7,8 @@ export default defineConfig([
   ...typescript,
   globalIgnores([
     ".next/**",
+    ".sanity/**",
+    "src/sanity/types.ts",
     "out/**",
     "next-env.d.ts",
     "playwright-report/**",

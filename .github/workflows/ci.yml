@@ -40,6 +40,14 @@ jobs:
       - run: pnpm audit --audit-level high
       - run: pnpm lint
       - run: pnpm format:check
+      - name: Regenerate Sanity query types offline
+        env:
+          NEXT_PUBLIC_SANITY_PROJECT_ID: offlinefixture
+          NEXT_PUBLIC_SANITY_DATASET: staging
+          SANITY_CLI_TELEMETRY_DISABLED: "1"
+        run: |
+          pnpm cms:types
+          git diff --exit-code -- src/sanity/types.ts
       - run: pnpm typecheck
       - run: pnpm test
       - run: pnpm build

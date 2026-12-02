@@ -4,9 +4,15 @@ import { SiteLink } from "@/components/shared/site-link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef } from "react";
 import { ChevronDown, Menu, X } from "lucide-react";
-import { primaryLinks, services } from "@/config/navigation";
+import { primaryLinks } from "@/config/navigation";
 
-export function PrimaryNavigation({ mobile = false }: { mobile?: boolean }) {
+export function PrimaryNavigation({
+  mobile = false,
+  services,
+}: {
+  mobile?: boolean;
+  services: readonly { href: string; label: string }[];
+}) {
   const pathname = usePathname();
   const root = useRef<HTMLElement>(null);
   const menu = useRef<HTMLDetailsElement>(null);

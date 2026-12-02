@@ -13,3 +13,6 @@ next-env.d.ts
 # Preserve the verified source transcriptions.
 docs/SRS.md
 docs/SDD.md
+
+.sanity
+src/sanity/types.ts

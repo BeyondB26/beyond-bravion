@@ -1,4 +1,4 @@
-import { services } from "@/config/navigation";
+import { services } from "../../config/navigation.ts";
 
 type ServiceHref = (typeof services)[number]["href"];
 type Topic = readonly [title: string, description: string];
