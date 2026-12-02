@@ -381,3 +381,36 @@
     }
   }
 }
+
+.editorial-crumb {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.875rem;
+  color: var(--surface);
+}
+.editorial-crumb a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2rem;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+.editorial-crumb svg {
+  color: var(--gold);
+}
+.editorial-hero .hero-title {
+  overflow-wrap: anywhere;
+}
+.editorial-hero .hero-title span {
+  color: white;
+}
+.editorial-hero .home-text-link {
+  gap: 0.45rem;
+}
+@media (min-width: 50rem) {
+  .editorial-hero .hero-title {
+    font-size: clamp(3.25rem, 5.4vw, 5.8rem);
+  }
+}

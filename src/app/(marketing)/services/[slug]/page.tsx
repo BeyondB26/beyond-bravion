@@ -8,7 +8,7 @@ import { SectionHeading } from "@/components/shared/section-heading";
 import { Accordion } from "@/components/ui/accordion";
 import { EditorialMotion } from "@/components/sections/editorial-motion";
 import { catalog } from "@/features/services/catalog";
-import { ServiceHero } from "@/features/services/service-hero";
+import { EditorialHero } from "@/components/sections/editorial-hero";
 import { quoteLink } from "@/config/navigation";
 
 export const dynamicParams = false;
@@ -34,8 +34,9 @@ export default async function ServicePage(props: Props) {
   const related = catalog.find((item) => item.href === service.related)!;
   return (
     <div className="agency-home service-pages">
-      <ServiceHero
-        detail
+      <EditorialHero
+        parent={{ href: "/services", label: "Services" }}
+        secondaryAction={{ href: "#deliverables", label: "Explore the scope" }}
         title={service.label}
         intro={service.summary}
         image={service.image}

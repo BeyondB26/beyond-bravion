@@ -1,3 +1,4 @@
+import { studioProcess } from "@/features/company/approach";
 import type { Metadata } from "next";
 import Image from "next/image";
 import { SiteLink } from "@/components/shared/site-link";
@@ -38,21 +39,6 @@ const serviceDetails = {
     copy: "Updates, fixes and ongoing care for the site you already have.",
   },
 };
-
-const process = [
-  [
-    "Define the brief",
-    "We start with your audience, the materials you already have and what a visitor should be able to do.",
-  ],
-  [
-    "Design and build",
-    "Review the visual direction and page flow, then see those decisions take shape in a working site or design system.",
-  ],
-  [
-    "Prepare for launch",
-    "Check the work on real screen sizes, review the content and agree on what needs care after handover.",
-  ],
-];
 
 const faqs = [
   [
@@ -181,9 +167,9 @@ export default function HomePage() {
               and Next.js development so the experience carries through to
               smaller screens.
             </p>
-            <Link className="home-text-link bb-focus" href="/about">
+            <SiteLink className="home-text-link bb-focus" href="/about">
               About BeyondBravion
-            </Link>
+            </SiteLink>
           </div>
         </Container>
       </section>
@@ -197,7 +183,7 @@ export default function HomePage() {
             From brief to launch
           </SectionHeading>
           <ol className="home-process">
-            {process.map(([title, copy], i) => (
+            {studioProcess.map(([title, copy], i) => (
               <li key={title} data-arrival="">
                 <span className="process-step" aria-hidden>
                   0{i + 1}
