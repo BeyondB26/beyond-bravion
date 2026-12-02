@@ -1,0 +1,83 @@
+.company-approach {
+  background: var(--surface);
+}
+.company-quote {
+  gap: 0.5rem;
+}
+.legal-page .hero-grid {
+  padding-block: clamp(2rem, 4vw, 4rem);
+  min-height: auto;
+}
+.legal-page .hero-art {
+  max-width: 32rem;
+}
+.legal-reading {
+  padding-block: clamp(2.75rem, 6vw, 5.5rem);
+}
+.legal-text {
+  max-width: 68ch;
+  margin-bottom: clamp(3rem, 6vw, 5rem);
+  line-height: 1.75;
+}
+.legal-date {
+  font-weight: 600;
+  color: var(--deep-purple);
+}
+.legal-text section {
+  margin-top: 2.5rem;
+}
+.legal-text h2,
+.document-links h2 {
+  font-family: var(--font-space-grotesk), sans-serif;
+  font-size: clamp(1.5rem, 3vw, 2.4rem);
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.035em;
+}
+.legal-text section p,
+.legal-text section li {
+  margin-top: 1rem;
+}
+.document-links {
+  display: grid;
+  gap: 0;
+  max-width: 65rem;
+}
+.document-links h2 {
+  margin-bottom: 1.2rem;
+}
+.document-links a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  border-top: 1px solid var(--border);
+  min-height: 3.75rem;
+  padding: 0.7rem 0.15rem;
+  color: var(--primary);
+  font-weight: 600;
+}
+.document-links a:is(:hover, :focus-visible) {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+@media (min-width: 50rem) {
+  .legal-page .hero-art {
+    justify-self: end;
+    margin-inline: 0;
+    width: 100%;
+  }
+  .document-links {
+    grid-template-columns: 1fr 1fr;
+    column-gap: clamp(2rem, 5vw, 4rem);
+  }
+  .document-links h2 {
+    grid-column: 1/-1;
+  }
+}
+
+@media (max-width: 23rem) {
+  .about-page .hero-title {
+    font-size: clamp(2.25rem, 12vw, 2.85rem);
+  }
+}

@@ -4,56 +4,62 @@ import Link from "next/link";
 import { ArrowDown, ChevronRight } from "lucide-react";
 import { Container } from "@/components/shared/container";
 
+type HeroLink = { href: string; label: string };
 type HeroProps = {
   title: string;
   intro: string;
   image: string;
-  action: { href: string; label: string };
-  detail?: boolean;
+  action?: HeroLink;
+  parent?: HeroLink;
+  secondaryAction?: HeroLink;
 };
 
-export function ServiceHero({
+export function EditorialHero({
   title,
   intro,
   image,
   action,
-  detail,
+  parent,
+  secondaryAction,
 }: HeroProps) {
   return (
-    <section className="home-hero service-hero" aria-labelledby="service-title">
+    <section className="home-hero editorial-hero" aria-labelledby="page-title">
       <Container className="hero-grid">
         <div className="hero-copy">
-          <nav aria-label="Breadcrumb" className="service-crumb">
+          <nav aria-label="Breadcrumb" className="editorial-crumb">
             <Link className="bb-focus" href="/">
               Home
             </Link>
             <ChevronRight aria-hidden size={14} />
-            {detail ? (
+            {parent && (
               <>
-                <SiteLink className="bb-focus" href="/services">
-                  Services
+                <SiteLink className="bb-focus" href={parent.href}>
+                  {parent.label}
                 </SiteLink>
                 <ChevronRight aria-hidden size={14} />
-                <span aria-current="page">{title}</span>
               </>
-            ) : (
-              <span aria-current="page">Services</span>
             )}
+            <span aria-current="page">{title}</span>
           </nav>
-          <h1 id="service-title" className="hero-title">
+          <h1 id="page-title" className="hero-title">
             <span>{title}</span>
           </h1>
           <p className="hero-intro">{intro}</p>
-          <div className="home-actions">
-            <Link className="home-button bb-focus" href={action.href}>
-              {action.label}
-            </Link>
-            {detail && (
-              <a className="home-text-link bb-focus" href="#deliverables">
-                Explore the scope <ArrowDown aria-hidden size={15} />
-              </a>
-            )}
-          </div>
+          {action && (
+            <div className="home-actions">
+              <Link className="home-button bb-focus" href={action.href}>
+                {action.label}
+              </Link>
+              {secondaryAction && (
+                <a
+                  className="home-text-link bb-focus"
+                  href={secondaryAction.href}
+                >
+                  {secondaryAction.label} <ArrowDown aria-hidden size={15} />
+                </a>
+              )}
+            </div>
+          )}
         </div>
         <div className="hero-art" aria-hidden="true">
           <div className="hero-glass">

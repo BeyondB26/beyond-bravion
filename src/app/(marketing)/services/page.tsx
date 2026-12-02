@@ -5,7 +5,7 @@ import { ArrowUpRight } from "lucide-react";
 import { Container } from "@/components/shared/container";
 import { SectionHeading } from "@/components/shared/section-heading";
 import { EditorialMotion } from "@/components/sections/editorial-motion";
-import { ServiceHero } from "@/features/services/service-hero";
+import { EditorialHero } from "@/components/sections/editorial-hero";
 import { catalog } from "@/features/services/catalog";
 
 export const metadata: Metadata = {
@@ -17,7 +17,7 @@ export const metadata: Metadata = {
 export default function ServicesPage() {
   return (
     <div className="agency-home service-pages">
-      <ServiceHero
+      <EditorialHero
         title="Services"
         intro="From the identity on your first business card to the site your customers use every day, find the right starting point for your project."
         image="/home/studio-materials.webp"
