@@ -1,5 +1,10 @@
 # Implementation history
 
+## 2026-12-02 · M03 under review
+
+- Integrated the accepted M02 branch with main and added shared responsive navigation, footer, skip navigation and branded 404 recovery.
+- Added static preview destinations, navigation regression tests and documented replacement points for later milestones.
+
 ## 2026-12-01 · M02 under review
 
 - Added brand and semantic tokens, the eight SDD primitives and an editable type specimen on the temporary development page.

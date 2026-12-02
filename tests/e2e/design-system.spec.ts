@@ -12,6 +12,8 @@ test("supports keyboard editing, selecting, reset and disclosure", async ({
   const sample = page.getByRole("group", { name: "Live type sample" });
 
   await expect(reset).toBeDisabled();
+  await page.getByRole("link", { name: "Skip to content" }).focus();
+  await page.keyboard.press("Enter");
   await page.keyboard.press("Tab");
   await expect(heading).toBeFocused();
   await expect(heading).toHaveCSS("outline-style", "solid");
@@ -57,8 +59,8 @@ test("keeps long samples and expanded controls accessible on a narrow screen", a
     .getByRole("textbox", { name: "Heading text" })
     .fill("BeyondBravion".repeat(10));
   await page.getByRole("combobox").selectOption("dark");
-  await page.locator("summary").click();
-  await expect(page.locator("summary svg")).toHaveCSS(
+  await page.getByRole("main").locator("summary").click();
+  await expect(page.getByRole("main").locator("summary svg")).toHaveCSS(
     "transition-duration",
     "0s",
   );

@@ -54,6 +54,12 @@ Use distinct credentials for local development, Vercel Preview and Production. O
 
 In the owner-approved Vercel Pro team, link this repository as a Next.js project with Node 24.x. Use `main` as the production branch. Enable Vercel Authentication under **Settings → Deployment Protection** with coverage for preview deployments before creating or sharing the branch preview. The checked-in Vercel configuration supplies the frozen install and build commands. Verify that a signed-out private window is challenged and an authorized reviewer can load the M01 page. Record that evidence and the preview URL in [project status](docs/PROJECT_STATUS.md). [Vercel Authentication documentation](https://vercel.com/docs/deployment-protection/methods-to-protect-deployments/vercel-authentication)
 
+## Global layout and navigation
+
+The marketing route group uses a shared header, main landmark and footer. Native disclosures support the service menu and compact navigation. The client navigation adds Escape dismissal, focus restoration and current-page state. The responsive header keeps the quote link visible while the mobile menu is closed.
+
+Edit `src/config/navigation.ts` to maintain the approved link destinations. During development, the catch-all marketing route prerenders only the entries in `previewDestinations`. When a milestone adds a dedicated page, remove its path from that preview list while retaining its navigation link. Unknown paths return HTTP 404. Keep contact addresses and optional social destinations hidden until verified.
+
 ## Project records
 
 - [Requirements](docs/SRS.md) and [design](docs/SDD.md) transcribe the supplied v1.0 Word documents.
