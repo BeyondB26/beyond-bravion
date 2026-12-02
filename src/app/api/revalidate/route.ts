@@ -60,6 +60,7 @@ export async function POST(request: NextRequest) {
   if (["post", "author", "category"].includes(_type)) {
     revalidatePath("/blog");
     revalidatePath("/blog/[slug]", "page");
+    revalidatePath("/blog/archive/results");
   }
   return reply(204);
 }

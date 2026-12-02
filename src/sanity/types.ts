@@ -612,6 +612,95 @@ export type PROJECT_QUERY_RESULT = {
   } | null;
 } | null;
 
+// Source: src/sanity/lib/queries.ts
+// Variable: ARTICLE_PAGE_QUERY
+// Query: *[_type == "post" && !(_id in path("drafts.**")) && !(_id in path("versions.**")) && dateTime(publishedAt) <= dateTime(now()) && defined(slug.current) && defined(author->name) && defined(category->slug.current) && defined(cover.asset._ref) && count(body)>0  && ($category == "" || category->slug.current == $category)  && ($q == "" || count(string::split(lower(title + " " + excerpt), $q)) > 1)  && slug.current != $exclude] | order(publishedAt desc, _id asc) [$start...$end]{title,"slug":slug.current,excerpt,publishedAt,"author":author->name,"category":category->{title,"slug":slug.current},cover{alt,decorative,"ref":asset._ref}}
+export type ARTICLE_PAGE_QUERY_RESULT = Array<{
+  title: string;
+  slug: string;
+  excerpt: string;
+  publishedAt: string;
+  author: string;
+  category: {
+    title: string;
+    slug: string;
+  };
+  cover: {
+    alt: string | null;
+    decorative: boolean | null;
+    ref: string;
+  };
+}>;
+
+// Source: src/sanity/lib/queries.ts
+// Variable: ARTICLE_CATEGORIES_QUERY
+// Query: *[_type == "category" && _id in *[_type == "post" && !(_id in path("drafts.**")) && !(_id in path("versions.**")) && dateTime(publishedAt) <= dateTime(now()) && defined(slug.current) && defined(author->name) && defined(category->slug.current) && defined(cover.asset._ref) && count(body)>0].category._ref] | order(title asc){title,"slug":slug.current}
+export type ARTICLE_CATEGORIES_QUERY_RESULT = Array<{
+  title: string;
+  slug: string;
+}>;
+
+// Source: src/sanity/lib/queries.ts
+// Variable: ARTICLE_QUERY
+// Query: *[_type == "post" && slug.current == $slug && ($preview || (dateTime(publishedAt) <= dateTime(now()) && !(_id in path("drafts.**")) && !(_id in path("versions.**"))))][0]{  title,"slug":slug.current,excerpt,publishedAt,"author":author->name,"category":category->{title,"slug":slug.current},cover{alt,decorative,"ref":asset._ref},seo{title,description,noIndex},  body[]{_key,_type,_type=="block"=>{style,listItem,level,children[]{_key,_type,text,marks},markDefs[]{_key,_type,href}},_type=="accessibleImage"=>{alt,decorative,"ref":asset._ref}}}
+export type ARTICLE_QUERY_RESULT = {
+  title: string;
+  slug: string;
+  excerpt: string;
+  publishedAt: string;
+  author: string;
+  category: {
+    title: string;
+    slug: string;
+  };
+  cover: {
+    alt: string | null;
+    decorative: boolean | null;
+    ref: string | null;
+  };
+  seo: {
+    title: string;
+    description: string;
+    noIndex: boolean | null;
+  } | null;
+  body: Array<
+    | {
+        _key: string;
+        _type: "accessibleImage";
+        alt: string | null;
+        decorative: boolean | null;
+        ref: string | null;
+      }
+    | {
+        _key: string;
+        _type: "block";
+        style:
+          | "blockquote"
+          | "h1"
+          | "h2"
+          | "h3"
+          | "h4"
+          | "h5"
+          | "h6"
+          | "normal"
+          | null;
+        listItem: "bullet" | "number" | null;
+        level: number | null;
+        children: Array<{
+          _key: string;
+          _type: "span";
+          text: string | null;
+          marks: Array<string> | null;
+        }> | null;
+        markDefs: Array<{
+          _key: string;
+          _type: "link";
+          href: string | null;
+        }> | null;
+      }
+  >;
+} | null;
+
 // Query TypeMap
 declare global {
   interface SanityQueries {
@@ -620,6 +709,9 @@ declare global {
     '*[_type == "siteSettings" && _id == "siteSettings"][0]{\n tagline,businessEmail,phone,whatsapp,socialLinks[]{label,url},seo{title,description,noIndex},"faqs":homeFaqs[]->{question,answer}\n}': SETTINGS_QUERY_RESULT;
     '*[_type == "project" && defined(slug.current) && length(brief) > 0 && length(solution) > 0] | order(title asc, _id asc) {\n  title, "slug": slug.current, kind, "category": category->{title, "slug":slug.current},\n  "cover": gallery[0]{alt, decorative, "ref":asset._ref}\n}': PROJECT_LIST_QUERY_RESULT;
     '*[_type == "project" && slug.current == $slug][0]{\n  title,"slug":slug.current,kind,"category":category->{title,"slug":slug.current},brief,solution,\n  gallery[]{alt,decorative,"ref":asset._ref},"services":services[]->{title,"slug":slug.current},\n  verifiedOutcome,externalUrl,seo{title,description,noIndex}\n}': PROJECT_QUERY_RESULT;
+    '*[_type == "post" && !(_id in path("drafts.**")) && !(_id in path("versions.**")) && dateTime(publishedAt) <= dateTime(now()) && defined(slug.current) && defined(author->name) && defined(category->slug.current) && defined(cover.asset._ref) && count(body)>0\n  && ($category == "" || category->slug.current == $category)\n  && ($q == "" || count(string::split(lower(title + " " + excerpt), $q)) > 1)\n  && slug.current != $exclude\n] | order(publishedAt desc, _id asc) [$start...$end]{title,"slug":slug.current,excerpt,publishedAt,"author":author->name,"category":category->{title,"slug":slug.current},cover{alt,decorative,"ref":asset._ref}}': ARTICLE_PAGE_QUERY_RESULT;
+    '*[_type == "category" && _id in *[_type == "post" && !(_id in path("drafts.**")) && !(_id in path("versions.**")) && dateTime(publishedAt) <= dateTime(now()) && defined(slug.current) && defined(author->name) && defined(category->slug.current) && defined(cover.asset._ref) && count(body)>0].category._ref] | order(title asc){title,"slug":slug.current}': ARTICLE_CATEGORIES_QUERY_RESULT;
+    '*[_type == "post" && slug.current == $slug && ($preview || (dateTime(publishedAt) <= dateTime(now()) && !(_id in path("drafts.**")) && !(_id in path("versions.**"))))][0]{\n  title,"slug":slug.current,excerpt,publishedAt,"author":author->name,"category":category->{title,"slug":slug.current},cover{alt,decorative,"ref":asset._ref},seo{title,description,noIndex},\n  body[]{_key,_type,_type=="block"=>{style,listItem,level,children[]{_key,_type,text,marks},markDefs[]{_key,_type,href}},_type=="accessibleImage"=>{alt,decorative,"ref":asset._ref}}\n}': ARTICLE_QUERY_RESULT;
   }
 }
 // Lets @sanity/client releases that predate the global registry read it too
