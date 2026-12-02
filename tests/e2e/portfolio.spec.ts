@@ -59,6 +59,9 @@ test.describe("without JavaScript", () => {
       .getByRole("region", { name: "Selected work" })
       .getByRole("link", { name: "View portfolio" })
       .click();
+    await expect(
+      page.getByRole("heading", { name: "Selected projects" }),
+    ).toBeVisible();
     const nav = page.getByRole("navigation", { name: "Project categories" });
     await nav.getByRole("link", { name: "Business websites" }).click();
     await expect(
@@ -68,9 +71,6 @@ test.describe("without JavaScript", () => {
       page.waitForURL("**/portfolio#projects", { waitUntil: "load" }),
       nav.getByRole("link", { name: "All projects" }).click(),
     ]);
-    await expect(
-      page.getByRole("heading", { name: "Selected projects" }),
-    ).toBeVisible();
   });
 });
 

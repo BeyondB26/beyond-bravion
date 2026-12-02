@@ -2,9 +2,9 @@
 
 ## Connection and ownership
 
-The application can run without a Sanity account. With both public identifiers unset, it serves the approved M06 site. Set both identifiers to connect a dataset. In connected mode, a missing service disappears from listings and its URL returns 404. An upstream read error propagates so a failed refresh can retain the last successful cached page. An uncached failed request shows the retry screen.
+The application can run without a Sanity account. With both public identifiers unset, it serves the approved local content and client website directory. Set both identifiers to connect a dataset. In connected mode, a missing service disappears from listings and its URL returns 404. An upstream read error propagates so a failed refresh can retain the last successful cached page. An uncached failed request shows the retry screen.
 
-M07 implements the embedded Studio and the schemas for site settings, services, projects, posts, categories, authors, team members, FAQs, testimonials, legal drafts and SEO. Current frontend integrations cover service pages, the home service index and FAQs, navigation and footer settings. Portfolio and article rendering belong to M08 and M09.
+M07 implements the embedded Studio and the schemas for site settings, services, projects, posts, categories, authors, team members, FAQs, testimonials, legal drafts and SEO. Current frontend integrations cover service pages, the portfolio and case studies, home service and project listings, FAQs, navigation and footer settings. Article rendering belongs to M09.
 
 Privacy Policy and Terms and Conditions continue to read the M06 publication records, both pending. The Studio legal document is for drafting. The public site has no CMS legal-body query. Only the owner's approved text and effective dates can unblock publication.
 
@@ -35,3 +35,11 @@ A publisher reviews and publishes the draft. A valid signed publish or unpublish
 Run `pnpm cms:types` after changing schemas or GROQ queries. The CLI extracts the schema to `.sanity/schema.json` and regenerates `src/sanity/types.ts`. For an offline schema check, set the two public environment variables to the CI fixture values for this command only. Clear them before building the disconnected website. CI regenerates and compares the output.
 
 Local tests cover public versus draft clients, the approved baseline, empty and missing content, read failures, webhook signature checks, ignored legal and draft events, and the disabled preview routes. On staging, verify Studio access for the assigned roles, resolve validation errors, edit a service, preview it while signed in and compare it with a signed-out page. Publish, change and unpublish the test service, checking its directory, detail URL and navigation within five minutes. Restore the staging record after verification. Keep effective legal dates and public legal text pending throughout.
+
+## Publishing a case study
+
+Create a category, then a project with a unique slug, client or concept classification, approved brief and delivery summary. Add a gallery with alt text for meaningful images. The first image is the cover. Link relevant services, add the official project URL if available, and enter an outcome only when substantiated. Open the project’s Presentation location to inspect the draft.
+
+The disconnected directory links to Third Space, BlackCarbon Strive LLP, Tushar Patel and BuildWithKrishika. The owner identified all four as client projects. Their public pages establish the displayed names and subject matter. Briefs, delivery scope and approved project images are pending. These links are outside the CMS baseline export. Prepare approved projects in staging before switching the public site to a connected dataset. An empty connected collection displays its empty state.
+
+To verify publication, publish an approved staging record, follow its directory link, change its category, then unpublish it. Within five minutes, check the homepage, both category pages and the project URL. A removed project must return HTTP 404. Confirm a signed-out visitor cannot open its preview URL.

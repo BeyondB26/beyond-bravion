@@ -1,6 +1,16 @@
 # Project status
 
-**2026-12-02 · M07 integration under review.** PR #6 merged into main. Live CMS acceptance and M06 content approval are pending. M08–M14 are pending.
+**2026-12-02 · M08 implementation under review.** PR #7 merged. M09–M14 are pending.
+
+## M08 implementation and acceptance
+
+- Four owner-confirmed client websites appear in the disconnected portfolio. Business and personal website filters have shareable URLs. The homepage features two entries.
+- Published Sanity case studies include classification, brief, delivery details, accessible media, optional approved outcomes, service links and a quote CTA. Studio can open a private project preview.
+- Acceptance awaits approved briefs, delivery descriptions and project imagery, a provisioned staging dataset, a protected preview and a live publish/unpublish check. The legal pages still await owner-approved text and effective dates.
+
+### M08 verification
+
+The frozen install with strict peer dependencies, dependency audit, formatting, lint, strict TypeScript and production build passed. Next.js generated 22 pages, including the portfolio and both categories. All 44 unit tests passed. Sanity TypeGen regenerated five query types against the offline schema. All four supplied client URLs returned HTTP 200. Desktop and mobile screenshots were reviewed. All 93 Playwright tests passed in Chromium, Firefox and WebKit. The suite exercises project links, filters, script-free navigation, draft isolation and axe checks on the directory and a populated case-study fixture. Publishing against a live dataset and reviewing the protected deployment remain open.
 
 ## M07 implementation and acceptance
 
@@ -82,7 +92,7 @@ The feature branch includes the static development page and official logo, pinne
 ## Pending acceptance
 
 1. Link the approved Vercel Pro project and protect preview deployments with Vercel Authentication. Verify denial or a login challenge in a signed-out session and successful access for the reviewer. Record the URL and evidence.
-2. Review the M07 pull request and its hosted checks. The owner retains merge approval.
+2. Review the M08 pull request and its hosted checks. The owner retains merge approval.
 
 ## Outstanding owner decisions
 
