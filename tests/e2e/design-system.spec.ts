@@ -4,7 +4,7 @@ import AxeBuilder from "@axe-core/playwright";
 test("supports keyboard editing, selecting, reset and disclosure", async ({
   page,
 }) => {
-  await page.goto("/");
+  await page.goto("/design-system");
   const heading = page.getByRole("textbox", { name: "Heading text" });
   const body = page.getByRole("textbox", { name: "Body text" });
   const surface = page.getByRole("combobox", { name: "Preview surface" });
@@ -54,7 +54,7 @@ test("keeps long samples and expanded controls accessible on a narrow screen", a
 }) => {
   await page.setViewportSize({ width: 320, height: 740 });
   await page.emulateMedia({ reducedMotion: "reduce" });
-  await page.goto("/");
+  await page.goto("/design-system");
   await page
     .getByRole("textbox", { name: "Heading text" })
     .fill("BeyondBravion".repeat(10));

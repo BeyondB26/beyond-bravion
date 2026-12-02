@@ -1,6 +1,6 @@
 # M02 design system
 
-The temporary development page at `/` exercises the approved logo, heading and body faces, layout and controls. Its typography specimen lets reviewers edit sample text, switch surfaces and reset the example. Sample text stays in local component state for the current page visit.
+The unlisted design review page at `/design-system` exercises the approved logo, heading and body faces, layout and controls. Its typography specimen lets reviewers edit sample text, switch surfaces and reset the example. Sample text stays in local component state for the current page visit.
 
 ## Tokens
 
@@ -32,6 +32,12 @@ The neutral border, muted text and error color are proposed functional roles for
 | `SectionHeading`              | Defaults to h2. Choose h1 or h3 with the as prop to preserve the page hierarchy.                                                                                                                                                                                           |
 
 UI primitives live under `src/components/ui`, and layout primitives under `src/components/shared`. They accept native element props and local class overrides. Only the editable specimen needs its own client boundary.
+
+## Homepage art direction and motion
+
+The homepage pairs a midnight background and large Space Grotesk headings with original purple-glass and studio-material illustrations. Both WebP files live in `public/home`. They serve as editorial artwork. The approved logo remains the agency identifier. Use this visual direction as the reference for later page milestones.
+
+Use motion to show a change or draw attention to an action. The homepage uses a finite hero entrance, one-time section arrivals and short hover or focus transitions. Pointer movement affects only decorative artwork on fine pointers. Text is visible in the server HTML throughout. Reduced motion disables the effects and clears pointer offsets when the preference changes. Keep mobile controls usable without hover.
 
 ## Review
 

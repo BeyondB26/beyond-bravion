@@ -1,5 +1,11 @@
 # Implementation history
 
+## 2026-12-02 · M04 under review
+
+- Replaced the development landing page with the static agency homepage. Added original editorial artwork, linked service descriptions, a studio introduction, project process, FAQs and quote entry points.
+- Added finite hero and scroll entrances, pointer-responsive artwork and accessible interaction states. Preserved the M02 typography review at an unlisted route.
+- Added browser checks for homepage navigation, responsive layout, reduced motion, keyboard FAQ use and operation without JavaScript.
+
 ## 2026-12-02 · M03 under review
 
 - Integrated the accepted M02 branch with main and added shared responsive navigation, footer, skip navigation and branded 404 recovery.
