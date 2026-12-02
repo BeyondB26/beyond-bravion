@@ -1,6 +1,12 @@
 # Implementation history
 
-## 2026-12-02 · M06 under review
+## 2026-12-02 · M07 under review
+
+- Embedded Sanity Studio and added the SDD content schemas, generated query types and a local baseline export.
+- Connected published service and settings content to the public website. Added isolated service preview, signed cache invalidation and offline publishing tests.
+- Preserved pending legal pages. Documented required Sanity provisioning and the live acceptance checks.
+
+## 2026-12-02 · M06 implementation
 
 - Added prerendered About, Privacy Policy and Terms and Conditions pages, original amethyst-and-gold illustrations and descriptive metadata.
 - Reused the editorial hero and reduced-motion behavior across company, legal and service routes. Legal reading text stays still.

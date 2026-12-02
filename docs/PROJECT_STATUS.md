@@ -1,6 +1,17 @@
 # Project status
 
-**2026-12-02 · M06 implementation under review, content approval pending.** PR #5 merged into main. M06 starts from that merge. M07–M14 are pending.
+**2026-12-02 · M07 integration under review.** PR #6 merged into main. Live CMS acceptance and M06 content approval are pending. M08–M14 are pending.
+
+## M07 implementation and acceptance
+
+- The embedded Studio includes the SDD content schemas, service validation, a singleton settings editor and a separate preview workspace. Services, homepage FAQs, navigation and published contact details use server-side reads. The approved local baseline is available without a project.
+- Public queries always use the published perspective. Draft reads are uncached and require the Studio-authorized preview session. A signed publish/unpublish webhook expires the published cache and refreshes the affected routes. Project and blog UI remain scheduled for M08 and M09.
+- Privacy Policy and Terms continue to render publication notices. CMS legal drafts cannot replace the owner-approved M06 edition records.
+- The owner confirmed there is no Sanity project or staging dataset yet. Live Studio sign-in, role restrictions, protected preview, actual publication/unpublication and refresh within five minutes await provisioning. Follow the [Sanity guide](SANITY.md) for the exact live checks.
+
+### M07 verification
+
+The frozen install and strict peer dependency check, full dependency audit, formatting, ESLint, TypeScript, Next.js production build and separate Studio build passed locally. Sanity TypeGen compiled the schema and three GROQ projections with offline identifiers. All 39 unit tests and 81 Playwright tests passed across the unit suite and Chromium, Firefox and WebKit projects. The local baseline export produced 25 documents and no legal editions. Query tests resolved service and FAQ references from that export. Webhook tests used genuine signatures over fixture payloads. Live role enforcement and end-to-end publication timing are unverified without an account and dataset.
 
 ## M06 implementation and owner decisions
 
@@ -71,7 +82,7 @@ The feature branch includes the static development page and official logo, pinne
 ## Pending acceptance
 
 1. Link the approved Vercel Pro project and protect preview deployments with Vercel Authentication. Verify denial or a login challenge in a signed-out session and successful access for the reviewer. Record the URL and evidence.
-2. Review the M06 pull request and its hosted checks. The owner retains merge approval.
+2. Review the M07 pull request and its hosted checks. The owner retains merge approval.
 
 ## Outstanding owner decisions
 

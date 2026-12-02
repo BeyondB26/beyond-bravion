@@ -21,3 +21,10 @@ The first four records preserve SDD section 01. Changes affecting requirements o
 
 - Generate the five slug routes from a typed catalog keyed to the public service paths. Navigation imports only the short labels and paths. M07 can replace the server-side content source behind the detail template.
 - Use standard document navigation to the service directory and details. On the pinned stack, WebKit retained the previous title and description after client-side transitions. Loading each prerendered document preserves its unique head and also works with scripts disabled.
+
+## M07 implementation choices
+
+- Keep public reads on the published perspective and use an isolated, uncached `/preview` tree for drafts. Use Sanity-managed short-lived preview URL secrets. Only same-origin preview paths can be framed by Studio.
+- Use the local service catalog only when disconnected. A connected dataset is authoritative, including when a document is unpublished. Use explicit published cache tags, signed webhook invalidation and four-minute revalidation.
+- Keep the original brand identity and pending legal documents under the existing owner-approval process. The public legal renderer has no CMS body query.
+- Pin patched transitive releases for the Sanity CLI dependency tree. Recheck the overrides when upgrading the CLI. CI reproduces the dependency audit and regenerates query types.
