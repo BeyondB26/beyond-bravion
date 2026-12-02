@@ -1,6 +1,12 @@
 # Implementation history
 
-## 2026-12-02 · M05 under review
+## 2026-12-02 · M06 under review
+
+- Added prerendered About, Privacy Policy and Terms and Conditions pages, original amethyst-and-gold illustrations and descriptive metadata.
+- Reused the editorial hero and reduced-motion behavior across company, legal and service routes. Legal reading text stays still.
+- Added publication states for legal documents, fixtures for approved editions, and three-browser coverage for navigation, responsive layouts, accessibility, reduced motion and script-free reading.
+
+## 2026-12-02 · M05 services
 
 - Replaced the six service placeholders with a prerendered directory and five detail pages. Added contextual quote links, breadcrumbs, related services and unique page metadata.
 - Added five original, optimized illustrations and shared the homepage motion component across the service routes.

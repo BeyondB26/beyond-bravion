@@ -71,7 +71,9 @@ test("mobile menu, nested Escape, persistent quote link and resizing", async ({
   await expect(servicesMenu).toBeHidden();
   await menu.click();
   await header.getByRole("link", { name: "About", exact: true }).click();
-  await expect(page.getByRole("heading", { level: 1 })).toHaveText("About");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText(
+    "About BeyondBravion",
+  );
   await expect(servicesMenu).toBeHidden();
   await menu.click();
   await page.setViewportSize({ width: 1440, height: 900 });

@@ -1,6 +1,20 @@
 # Project status
 
-**2026-12-02 · M05 services under review.** PR #4 merged into main. M05 starts from that merge. M06–M14 are pending.
+**2026-12-02 · M06 implementation under review, content approval pending.** PR #5 merged into main. M06 starts from that merge. M07–M14 are pending.
+
+## M06 implementation and owner decisions
+
+- About uses approved studio and process language. The page includes the brand tagline and routes to services and quote. Team profiles, client logos and testimonials await verified material and permission.
+- The legal routes have dedicated titles, original artwork and publication notices. Approved editions render sectioned body copy, an effective date and supplied revision history. The owner confirmed that final policies, dates and formal mission, vision and values are unavailable. M06 content acceptance remains open.
+- Proposed company wording for owner review only:
+  - **Mission.** Give businesses a recognizable visual identity and build websites that make it easy for visitors to take their next step.
+  - **Vision.** A business should feel like the same brand wherever someone encounters it, from a printed card to a mobile screen.
+  - **Values.** Clarity in the brief, consistency across formats and care in how the finished work performs on real screens.
+- D-05 awaits the approved Privacy Policy, Terms and Conditions and an effective date for each. The drafts above and legal test fixtures are outside the public pages.
+
+### M06 verification
+
+The frozen install, dependency audit, formatting, lint, strict TypeScript, 26 unit tests and static production build passed locally. All 78 Playwright tests passed across Chromium, Firefox and WebKit. Each browser checked the three new routes at five design widths and reported zero axe violations in the 320 px scans. Verified footer and related navigation, single metadata titles and descriptions, pending publication, motion preferences and script-free use. Visually checked the three pages at 375 and 1440 px. Unit tests exercise approved paragraphs, effective dates and revision history with test-only content.
 
 ## M05 implementation and review
 
@@ -57,7 +71,7 @@ The feature branch includes the static development page and official logo, pinne
 ## Pending acceptance
 
 1. Link the approved Vercel Pro project and protect preview deployments with Vercel Authentication. Verify denial or a login challenge in a signed-out session and successful access for the reviewer. Record the URL and evidence.
-2. Review the M05 pull request and its hosted checks. The owner retains merge approval.
+2. Review the M06 pull request and its hosted checks. The owner retains merge approval.
 
 ## Outstanding owner decisions
 

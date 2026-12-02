@@ -41,6 +41,8 @@ Service pages use the same hero entrance and fine-pointer response. Each service
 
 Use motion to show a change or draw attention to an action. The homepage uses a finite hero entrance, one-time section arrivals and short hover or focus transitions. Pointer movement affects only decorative artwork on fine pointers. Text is visible in the server HTML throughout. Reduced motion disables the effects and clears pointer offsets when the preference changes. Keep mobile controls usable without hover.
 
+About and legal pages use the shared editorial hero and original WebP artwork in `public/company`. Legal motion is confined to decorative header artwork and the heading entrance. Document paragraphs and effective dates use a stable reading column.
+
 ## Review
 
 Run `pnpm test` for color-pair regression checks and `pnpm build` followed by `pnpm test:e2e` for keyboard, focus, reflow, reduced-motion and axe checks against the production build. Verify the logo, typography and proposed semantic roles with the owner. Broader manual screen-reader acceptance remains part of the project's accessibility review.
