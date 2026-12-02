@@ -1,3 +1,4 @@
+import { getServices, getSettings } from "@/sanity/lib/read";
 import type { ReactNode } from "react";
 import Image from "next/image";
 import { SiteLink } from "@/components/shared/site-link";
@@ -6,12 +7,7 @@ import { Container } from "@/components/shared/container";
 import { buttonVariants } from "@/components/ui/button";
 import { PrimaryNavigation } from "./primary-navigation";
 import { brand } from "@/config/brand";
-import {
-  primaryLinks,
-  services,
-  legalLinks,
-  quoteLink,
-} from "@/config/navigation";
+import { primaryLinks, legalLinks, quoteLink } from "@/config/navigation";
 import { cn } from "@/lib/utils";
 
 function FooterLinks({
@@ -37,7 +33,9 @@ function FooterLinks({
   );
 }
 
-export function SiteShell({ children }: { children: ReactNode }) {
+export async function SiteShell({ children }: { children: ReactNode }) {
+  const [list, settings] = await Promise.all([getServices(), getSettings()]);
+  const services = list.map(({ href, label }) => ({ href, label }));
   return (
     <>
       <a className="skip-link bb-focus" href="#main-content">
@@ -59,7 +57,7 @@ export function SiteShell({ children }: { children: ReactNode }) {
             />
             <span>{brand.name}</span>
           </Link>
-          <PrimaryNavigation />
+          <PrimaryNavigation services={services} />
           <Link
             className={cn(
               buttonVariants(),
@@ -69,7 +67,7 @@ export function SiteShell({ children }: { children: ReactNode }) {
           >
             {quoteLink.label}
           </Link>
-          <PrimaryNavigation mobile />
+          <PrimaryNavigation mobile services={services} />
         </Container>
       </header>
       <main id="main-content" tabIndex={-1}>
@@ -84,9 +82,38 @@ export function SiteShell({ children }: { children: ReactNode }) {
             >
               {brand.name}
             </Link>
-            <p className="mt-3 max-w-[23ch] text-surface">{brand.tagline}</p>
+            <p className="mt-3 max-w-[23ch] text-surface">
+              {settings?.tagline ?? brand.tagline}
+            </p>
+            {settings?.businessEmail && (
+              <a
+                href={`mailto:${settings.businessEmail}`}
+                className="footer-link bb-focus"
+              >
+                {settings.businessEmail}
+              </a>
+            )}
+            {settings?.phone && <p>{settings.phone}</p>}
+            {settings?.whatsapp && (
+              <a className="footer-link bb-focus" href={settings.whatsapp}>
+                WhatsApp
+              </a>
+            )}
+            {!!settings?.socialLinks?.length && (
+              <ul>
+                {settings.socialLinks.map(({ label, url }) => (
+                  <li key={url}>
+                    <a className="footer-link bb-focus" href={url}>
+                      {label}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            )}
           </div>
-          <FooterLinks title="Services" links={services} />
+          {services.length > 0 && (
+            <FooterLinks title="Services" links={services} />
+          )}
           <FooterLinks title="Explore" links={primaryLinks} />
           <FooterLinks title="Legal" links={legalLinks} />
         </Container>

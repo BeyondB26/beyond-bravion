@@ -6,7 +6,7 @@ import { Container } from "@/components/shared/container";
 import { SectionHeading } from "@/components/shared/section-heading";
 import { EditorialMotion } from "@/components/sections/editorial-motion";
 import { EditorialHero } from "@/components/sections/editorial-hero";
-import { catalog } from "@/features/services/catalog";
+import { getServices } from "@/sanity/lib/read";
 
 export const metadata: Metadata = {
   title: "Design, Development & Marketing Services | BeyondBravion",
@@ -14,7 +14,8 @@ export const metadata: Metadata = {
     "Compare BeyondBravion’s five services, from web development and brand identity to campaign design, SEO and ongoing website maintenance.",
 };
 
-export default function ServicesPage() {
+export default async function ServicesPage() {
+  const catalog = await getServices();
   return (
     <div className="agency-home service-pages">
       <EditorialHero
@@ -32,6 +33,9 @@ export default function ServicesPage() {
           <SectionHeading id="directory-heading" className="home-heading">
             What do you need?
           </SectionHeading>
+          {catalog.length === 0 && (
+            <p>Service details will appear here when published.</p>
+          )}
           <ul className="service-directory">
             {catalog.map((service) => (
               <li key={service.href} data-arrival="">
