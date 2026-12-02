@@ -34,20 +34,6 @@ body {
     transition: transform 150ms ease;
   }
 }
-.preview {
-  background: linear-gradient(
-    125deg,
-    var(--midnight) 12%,
-    var(--deep-purple) 100%
-  );
-  color: var(--background);
-}
-.preview-inner {
-  display: grid;
-  padding-block: clamp(3rem, 8vw, 7rem);
-  gap: clamp(2rem, 6vw, 6rem);
-  align-items: center;
-}
 .preview-label {
   display: flex;
   gap: 0.8rem;
@@ -61,23 +47,4 @@ body {
   width: 2.25rem;
   height: 2px;
   background: var(--gold);
-}
-.preview-mark {
-  width: min(100%, 18rem);
-  border-radius: 1rem;
-  overflow: hidden;
-  background: var(--background);
-}
-.preview-mark img {
-  display: block;
-  width: 100%;
-  height: auto;
-}
-@media (min-width: 50rem) {
-  .preview-inner {
-    grid-template-columns: minmax(0, 1fr) minmax(15rem, 22rem);
-  }
-  .preview-mark {
-    width: 100%;
-  }
 }
