@@ -1,5 +1,13 @@
 # Implementation history
 
+## 2026-12-02 · M08 portfolio implementation
+
+- Added category filters, homepage selected work, branded header artwork and animated project cards.
+- Added public and private-preview case-study templates, typed queries, scoped image delivery and category cache invalidation.
+- Linked four owner-confirmed client websites. Full case-study content awaits approved briefs, delivery details and imagery.
+
+- Verified the production build, 44 unit tests and 93 browser checks. The dependency audit reported no known vulnerabilities.
+
 ## 2026-12-02 · M07 under review
 
 - Embedded Sanity Studio and added the SDD content schemas, generated query types and a local baseline export.

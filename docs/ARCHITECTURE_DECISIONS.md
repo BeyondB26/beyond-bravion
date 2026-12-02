@@ -28,3 +28,9 @@ The first four records preserve SDD section 01. Changes affecting requirements o
 - Use the local service catalog only when disconnected. A connected dataset is authoritative, including when a document is unpublished. Use explicit published cache tags, signed webhook invalidation and four-minute revalidation.
 - Keep the original brand identity and pending legal documents under the existing owner-approval process. The public legal renderer has no CMS body query.
 - Pin patched transitive releases for the Sanity CLI dependency tree. Recheck the overrides when upgrading the CLI. CI reproduces the dependency audit and regenerates query types.
+
+## M08 · Portfolio publication and category filters
+
+The directory and category routes use static generation and four-minute revalidation. Ordinary links keep filters shareable and usable with JavaScript disabled. The listing requests summaries and one cover reference. Details use a separate parameterized read. Image optimization accepts the configured Sanity dataset’s image path. Project and category events refresh detail and filter pages.
+
+Four owner-confirmed external links supply the disconnected directory. A configured dataset controls the directory and its routes, including empty results and unpublication.

@@ -1,3 +1,6 @@
+import { getProjects } from "@/sanity/lib/projects";
+import { ProjectCards } from "@/features/portfolio/project-cards";
+import "./portfolio/portfolio.css";
 import { initialFaqs } from "@/features/company/home-faqs";
 import { getServices, getSettings } from "@/sanity/lib/read";
 import { sanityConfig } from "@/sanity/lib/config";
@@ -54,9 +57,10 @@ const serviceDetails = {
 };
 
 export default async function HomePage() {
-  const [services, settings] = await Promise.all([
+  const [services, settings, projects] = await Promise.all([
     getServices(),
     getSettings(),
+    getProjects(),
   ]);
   const faqs = sanityConfig()
     ? (settings?.faqs ?? []).filter((f) => f !== null)
@@ -142,6 +146,21 @@ export default async function HomePage() {
         </Container>
       </section>
 
+      {projects.length > 0 && (
+        <section className="home-block" aria-labelledby="work-title">
+          <Container>
+            <div className="portfolio-section-head">
+              <SectionHeading id="work-title" className="home-heading">
+                Selected work
+              </SectionHeading>
+              <SiteLink href="/portfolio" className="home-text-link bb-focus">
+                View portfolio
+              </SiteLink>
+            </div>
+            <ProjectCards entries={projects.slice(0, 2)} />
+          </Container>
+        </section>
+      )}
       <section className="studio-block" aria-labelledby="studio-title">
         <Container className="studio-layout">
           <div className="studio-visual">

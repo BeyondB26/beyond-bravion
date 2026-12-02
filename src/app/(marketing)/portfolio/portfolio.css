@@ -1,0 +1,200 @@
+.portfolio-section-head,
+.work-filters,
+.work-destination {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+.portfolio-section-head {
+  justify-content: space-between;
+  margin-bottom: clamp(1.5rem, 4vw, 3rem);
+}
+.work-filters {
+  gap: 0.5rem;
+}
+.work-filters a {
+  padding: 0.65rem 1rem;
+  border: 1px solid var(--border);
+  border-radius: 2rem;
+  color: var(--deep-purple);
+}
+.work-filters [aria-current] {
+  color: white;
+  background: var(--deep-purple);
+  border-color: var(--deep-purple);
+}
+.work-collection {
+  background: var(--surface);
+  scroll-margin-top: 6rem;
+}
+.work-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(1rem, 2vw, 2rem);
+  list-style: none;
+  padding: 0;
+}
+.work-grid li {
+  min-width: 0;
+  display: flex;
+}
+.work-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  isolation: isolate;
+  overflow: hidden;
+  width: 100%;
+  border-radius: var(--radius);
+  color: white;
+  background: linear-gradient(120deg, #20102d, #350064);
+}
+.work-card::before,
+.work-card::after {
+  content: "";
+  pointer-events: none;
+  position: absolute;
+  z-index: -1;
+  right: -4rem;
+  top: -7rem;
+  width: 17rem;
+  height: 17rem;
+  border: 1px solid #c8aad755;
+  transform: rotate(33deg);
+}
+.work-card::after {
+  right: -6rem;
+  top: -5rem;
+  border-color: #d49b1460;
+}
+.work-grid li:nth-child(even) .work-card {
+  background: linear-gradient(135deg, #160d22, #372c42);
+}
+.work-cover {
+  aspect-ratio: 16/10;
+  overflow: hidden;
+}
+.work-cover img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.work-card-body {
+  padding: clamp(1.6rem, 4vw, 3rem);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  flex: 1;
+}
+.work-meta {
+  font-size: 0.9rem;
+  font-weight: 550;
+  color: #ead6ff;
+}
+.work-card h3 {
+  font:
+    550 clamp(1.85rem, 3.5vw, 3rem)/1.08 var(--font-space-grotesk),
+    sans-serif;
+  letter-spacing: -0.045em;
+  overflow-wrap: anywhere;
+  margin: 1.45rem 0 2.5rem;
+}
+.work-destination {
+  margin-top: auto;
+  width: 100%;
+  padding-top: 1rem;
+  border-top: 1px solid #bb9ccc70;
+  justify-content: space-between;
+  font-size: 0.94rem;
+}
+.case-header {
+  background: var(--midnight);
+  color: white;
+  padding-block: clamp(2rem, 5vw, 5rem);
+}
+.case-header .home-kicker {
+  margin-top: 2.5rem;
+}
+.case-header .hero-title {
+  overflow-wrap: anywhere;
+}
+.case-cover img,
+.case-gallery img {
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius);
+}
+.case-cover {
+  margin-top: 2rem;
+}
+.case-body {
+  display: grid;
+  gap: 3rem;
+  padding-block: clamp(3rem, 7vw, 6.5rem);
+}
+.case-narrative {
+  display: grid;
+  gap: 2.5rem;
+}
+.case-narrative h2,
+.case-body aside h2 {
+  font:
+    550 clamp(1.5rem, 3vw, 2.2rem)/1.15 var(--font-space-grotesk),
+    sans-serif;
+  letter-spacing: -0.035em;
+}
+.case-narrative p {
+  white-space: pre-line;
+  max-width: 65ch;
+  margin-top: 0.85rem;
+  line-height: 1.75;
+  overflow-wrap: anywhere;
+}
+.case-body aside {
+  align-self: start;
+  border-top: 2px solid var(--gold);
+  padding-top: 1.4rem;
+  display: grid;
+  justify-items: start;
+}
+.case-body aside a {
+  gap: 0.5rem;
+}
+.case-gallery {
+  display: grid;
+  gap: 1.5rem;
+  padding-bottom: var(--home-gap);
+}
+@media (min-width: 800px) {
+  .work-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .case-body {
+    grid-template-columns: minmax(0, 2fr) minmax(12rem, 1fr);
+    gap: 8%;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .work-card::before,
+  .work-card::after,
+  .work-destination svg {
+    transition: transform 0.35s ease;
+  }
+  .work-card:is(:focus-visible, :hover)::before {
+    transform: translateY(0.75rem) rotate(39deg);
+  }
+  .work-card:is(:focus-visible, :hover)::after {
+    transform: rotate(27deg);
+  }
+  .work-card:is(:focus-visible, :hover) .work-destination svg {
+    transform: translate(2px, -2px);
+  }
+}
+
+.work-description {
+  color: #f6effa;
+  line-height: 1.55;
+  margin: -1.4rem 0 1.75rem;
+  max-width: 42ch;
+}
