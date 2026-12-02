@@ -33,9 +33,11 @@ The neutral border, muted text and error color are proposed functional roles for
 
 UI primitives live under `src/components/ui`, and layout primitives under `src/components/shared`. They accept native element props and local class overrides. Only the editable specimen needs its own client boundary.
 
-## Homepage art direction and motion
+## Homepage and service page art direction and motion
 
 The homepage pairs a midnight background and large Space Grotesk headings with original purple-glass and studio-material illustrations. Both WebP files live in `public/home`. They serve as editorial artwork. The approved logo remains the agency identifier. Use this visual direction as the reference for later page milestones.
+
+Service pages use the same hero entrance and fine-pointer response. Each service has a distinct purple-and-gold still life. Directory images scale on hover or keyboard focus when motion is enabled. Deliverables, process steps and FAQs use the same arrival treatment as the homepage.
 
 Use motion to show a change or draw attention to an action. The homepage uses a finite hero entrance, one-time section arrivals and short hover or focus transitions. Pointer movement affects only decorative artwork on fine pointers. Text is visible in the server HTML throughout. Reduced motion disables the effects and clears pointer offsets when the preference changes. Keep mobile controls usable without hover.
 

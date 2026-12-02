@@ -16,3 +16,8 @@ The first four records preserve SDD section 01. Changes affecting requirements o
 - Prerender the temporary marketing route without external services. Keep it noindex. Add Sanity, Resend, Turnstile, durable rate limiting and analytics at their designated milestones.
 - Declare the exact Node patch in `.nvmrc`, the Node major in `engines` and exact pnpm in `packageManager`. CI enforces the lockfile and strict peer compatibility. Use Next.js's ESLint presets and track upstream peer support before upgrading ESLint.
 - Use Vercel project-level access control for preview authentication. Repository build settings and robots metadata serve separate purposes.
+
+## M05 implementation choices
+
+- Generate the five slug routes from a typed catalog keyed to the public service paths. Navigation imports only the short labels and paths. M07 can replace the server-side content source behind the detail template.
+- Use standard document navigation to the service directory and details. On the pinned stack, WebKit retained the previous title and description after client-side transitions. Loading each prerendered document preserves its unique head and also works with scripts disabled.

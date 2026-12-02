@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import { SiteLink } from "@/components/shared/site-link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef } from "react";
 import { ChevronDown, Menu, X } from "lucide-react";
@@ -35,14 +35,14 @@ export function PrimaryNavigation({ mobile = false }: { mobile?: boolean }) {
 
   function link(href: string, label: string) {
     return (
-      <Link
+      <SiteLink
         href={href}
         className="nav-link bb-focus"
         aria-current={pathname === href ? "page" : undefined}
         onClick={closeAll}
       >
         {label}
-      </Link>
+      </SiteLink>
     );
   }
 

@@ -3,17 +3,15 @@
 import { useEffect, useRef } from "react";
 
 // Text and artwork render on the server. This island only enhances their movement.
-export function HomeMotion() {
+export function EditorialMotion() {
   const anchor = useRef<HTMLSpanElement>(null);
   useEffect(() => {
-    const home = anchor.current?.parentElement;
-    if (!home) return;
+    const root = anchor.current?.parentElement;
+    if (!root) return;
     const motion = window.matchMedia("(prefers-reduced-motion: no-preference)");
     const pointer = window.matchMedia("(hover: hover) and (pointer: fine)");
-    const art = home.querySelector<HTMLElement>(".hero-art");
-    const sections = home.querySelectorAll<HTMLElement>(
-      ".home-section-intro, .service-entry, .studio-copy, .home-process li, .home-faq, .contact-layout",
-    );
+    const art = root.querySelector<HTMLElement>(".hero-art");
+    const sections = root.querySelectorAll<HTMLElement>("[data-arrival]");
     let observer: IntersectionObserver | undefined;
 
     function resetArt() {
