@@ -23,8 +23,3 @@ export const legalLinks = [
   { href: "/privacy-policy", label: "Privacy Policy" },
   { href: "/terms-and-conditions", label: "Terms and Conditions" },
 ] as const;
-
-export const previewDestinations = [
-  ...primaryLinks.filter(({ href }) => href === "/contact"),
-  quoteLink,
-];
