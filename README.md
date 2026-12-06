@@ -72,7 +72,7 @@ Pull requests to main run the same quality checks on Ubuntu with read-only repos
 | `public/brand`                                     | Original owner-supplied assets                             |
 | `tests/{unit,e2e}`, `.github/workflows`            | Unit and production browser checks, CI                     |
 
-Tailwind 4 is configured through PostCSS and CSS theme mappings. The shadcn/ui manual setup uses `components.json`, the `@/*` alias and `cn` in `src/lib/utils.ts`. The eight M02 primitives and their accessibility contracts are documented in the [design system](docs/DESIGN_SYSTEM.md). Lead endpoints and analytics enter in their scheduled milestones.
+Tailwind 4 is configured through PostCSS and CSS theme mappings. The shadcn/ui manual setup uses `components.json`, the `@/*` alias and `cn` in `src/lib/utils.ts`. The eight M02 primitives and their accessibility contracts are documented in the [design system](docs/DESIGN_SYSTEM.md). Contact and Get a Quote use server-side delivery and a separate test inbox for previews. See the [inquiry setup and acceptance guide](docs/INQUIRIES.md).
 
 ## Environments and protected previews
 
@@ -84,7 +84,7 @@ In the owner-approved Vercel Pro team, link this repository as a Next.js project
 
 The marketing route group uses a shared header, main landmark and footer. Native disclosures support the service menu and compact navigation. The client navigation adds Escape dismissal, focus restoration and current-page state. The responsive header keeps the quote link visible while the mobile menu is closed.
 
-Edit `src/config/navigation.ts` to maintain the approved link destinations. During development, the catch-all marketing route prerenders only the entries in `previewDestinations`. When a milestone adds a dedicated page, remove its path from that preview list while retaining its navigation link. Unknown paths return HTTP 404. Keep contact addresses and optional social destinations hidden until verified.
+Edit `src/config/navigation.ts` to maintain the approved link destinations. Contact and Get a Quote have dedicated static pages. Unknown paths return HTTP 404. Keep contact addresses and optional social destinations hidden until verified.
 
 ## Project records
 

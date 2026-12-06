@@ -1,6 +1,13 @@
 # Project status
 
-**2026-12-02 · M09 implementation under review.** PR #8 merged. M10–M14 are pending.
+**2026-12-06 · M10 implementation in review.** PR #9 merged. Live inquiry delivery awaits staging configuration. M11–M14 are pending.
+
+## M10 implementation and acceptance
+
+- Contact and Get a Quote use static pages with client-side form islands. Quotes preserve selections and contact details between five steps. Both workflows share limits, validation, verification and idempotent email delivery.
+- The owner approved Upstash Redis REST, “Not decided” for budget and “Flexible” for timeline. The test inbox, verified Resend sender, Turnstile widget and staging store have yet to be configured.
+- Local unit verification passed 65 tests. Two Redis concurrency tests require a Unix socket and run in Linux CI. All 117 Playwright checks passed in Chromium, Firefox and WebKit, including axe checks on both new pages at 375 CSS pixels and reflow checks at five widths. Browser tests simulate external services. Lint, formatting, strict TypeScript and the production build passed. Next.js generated 23 pages. The full dependency audit reported zero known vulnerabilities after updating the minimatch pin.
+- Acceptance requires inbox receipt for both forms on a protected preview, confirmation of the live sender and recipient, and owner review. Privacy Policy and Terms copy and effective dates remain pending. See the [inquiry guide](INQUIRIES.md).
 
 ## M09 implementation and acceptance
 
@@ -102,7 +109,7 @@ The feature branch includes the static development page and official logo, pinne
 ## Pending acceptance
 
 1. Link the approved Vercel Pro project and protect preview deployments with Vercel Authentication. Verify denial or a login challenge in a signed-out session and successful access for the reviewer. Record the URL and evidence.
-2. Review the M09 pull request and its hosted checks. The owner retains merge approval.
+2. Review the M10 pull request and its hosted checks. The owner retains merge approval.
 
 ## Outstanding owner decisions
 

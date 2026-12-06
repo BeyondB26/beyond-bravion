@@ -1,5 +1,11 @@
 # Implementation history
 
+## 2026-12-06 · M10 contact and quote implementation
+
+- Replaced the contact and quote previews with accessible forms, service preselection, review and retry states.
+- Added validated inquiry endpoints, Cloudflare Turnstile verification, shared Upstash throttling and idempotent Resend delivery.
+- Added browser, provider and Redis concurrency checks. Verified 65 local unit tests, 117 browser checks and a production build. Updated minimatch to its patched version and verified a clean dependency audit. Live receipt verification awaits the staging integrations.
+
 ## 2026-12-02 · M09 blog implementation
 
 - Added the blog, paginated archive search, article reading layout and homepage latest articles. Introduced an original journal illustration and reduced-motion support.
