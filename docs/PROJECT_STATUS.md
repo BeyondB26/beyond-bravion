@@ -1,6 +1,16 @@
 # Project status
 
-**2026-12-02 · M08 implementation under review.** PR #7 merged. M09–M14 are pending.
+**2026-12-02 · M09 implementation under review.** PR #8 merged. M10–M14 are pending.
+
+## M09 implementation and acceptance
+
+- The blog directory supports published articles, search, topics, pagination and an informative empty state. Articles include a byline, UTC date, cover, rich text, related links and a quote CTA. The homepage displays recent published articles.
+- The owner requested an original article for review. The proposed website-brief article is held outside the public site, pending copy, author and publication approval.
+- Live Studio preview, publication and cache refresh await a Sanity staging dataset and protected hosted preview. M06 legal text and effective dates remain pending.
+
+### M09 verification
+
+Local verification passed the frozen install with strict peer dependencies, dependency audit, lint, strict TypeScript and production build. The build generated 23 pages. Sanity TypeGen regenerated eight queries. All 52 unit tests and 102 Playwright checks passed across the unit suite and Chromium, Firefox and WebKit. Query fixtures exercise publication timing, draft exclusion, search, stable pagination and related content. The public blog and private article proof passed the configured axe checks at 375 and 1440 CSS pixels. Live publication is pending a connected staging environment.
 
 ## M08 implementation and acceptance
 
@@ -92,7 +102,7 @@ The feature branch includes the static development page and official logo, pinne
 ## Pending acceptance
 
 1. Link the approved Vercel Pro project and protect preview deployments with Vercel Authentication. Verify denial or a login challenge in a signed-out session and successful access for the reviewer. Record the URL and evidence.
-2. Review the M08 pull request and its hosted checks. The owner retains merge approval.
+2. Review the M09 pull request and its hosted checks. The owner retains merge approval.
 
 ## Outstanding owner decisions
 

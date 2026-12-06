@@ -34,3 +34,7 @@ The first four records preserve SDD section 01. Changes affecting requirements o
 The directory and category routes use static generation and four-minute revalidation. Ordinary links keep filters shareable and usable with JavaScript disabled. The listing requests summaries and one cover reference. Details use a separate parameterized read. Image optimization accepts the configured Sanity dataset’s image path. Project and category events refresh detail and filter pages.
 
 Four owner-confirmed external links supply the disconnected directory. A configured dataset controls the directory and its routes, including empty results and unpublication.
+
+## M09 · Static blog and paginated search
+
+The blog landing page and article pages use static rendering and four-minute revalidation. A separate GET results route combines a literal title/excerpt search, category and page number. The query fetches six summaries plus one lookahead row. Editor-approved bylines and UTC publication dates are displayed consistently. The homepage uses the same published query. Sanity supplies Portable Text rendering, and project and article media share the dataset-scoped image resolver. Private draft rendering stays behind the existing preview session.

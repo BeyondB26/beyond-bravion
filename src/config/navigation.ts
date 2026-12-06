@@ -25,6 +25,6 @@ export const legalLinks = [
 ] as const;
 
 export const previewDestinations = [
-  ...primaryLinks.filter(({ href }) => href === "/blog" || href === "/contact"),
+  ...primaryLinks.filter(({ href }) => href === "/contact"),
   quoteLink,
 ];

@@ -24,3 +24,18 @@ export const PROJECT_QUERY =
   gallery[]{alt,decorative,"ref":asset._ref},"services":services[]->{title,"slug":slug.current},
   verifiedOutcome,externalUrl,seo{title,description,noIndex}
 }`);
+
+export const ARTICLE_PAGE_QUERY =
+  defineQuery(`*[_type == "post" && !(_id in path("drafts.**")) && !(_id in path("versions.**")) && dateTime(publishedAt) <= dateTime(now()) && defined(slug.current) && defined(author->name) && defined(category->slug.current) && defined(cover.asset._ref) && count(body)>0
+  && ($category == "" || category->slug.current == $category)
+  && ($q == "" || count(string::split(lower(title + " " + excerpt), $q)) > 1)
+  && slug.current != $exclude
+] | order(publishedAt desc, _id asc) [$start...$end]{title,"slug":slug.current,excerpt,publishedAt,"author":author->name,"category":category->{title,"slug":slug.current},cover{alt,decorative,"ref":asset._ref}}`);
+export const ARTICLE_CATEGORIES_QUERY = defineQuery(
+  `*[_type == "category" && _id in *[_type == "post" && !(_id in path("drafts.**")) && !(_id in path("versions.**")) && dateTime(publishedAt) <= dateTime(now()) && defined(slug.current) && defined(author->name) && defined(category->slug.current) && defined(cover.asset._ref) && count(body)>0].category._ref] | order(title asc){title,"slug":slug.current}`,
+);
+export const ARTICLE_QUERY =
+  defineQuery(`*[_type == "post" && slug.current == $slug && ($preview || (dateTime(publishedAt) <= dateTime(now()) && !(_id in path("drafts.**")) && !(_id in path("versions.**"))))][0]{
+  title,"slug":slug.current,excerpt,publishedAt,"author":author->name,"category":category->{title,"slug":slug.current},cover{alt,decorative,"ref":asset._ref},seo{title,description,noIndex},
+  body[]{_key,_type,_type=="block"=>{style,listItem,level,children[]{_key,_type,text,marks},markDefs[]{_key,_type,href}},_type=="accessibleImage"=>{alt,decorative,"ref":asset._ref}}
+}`);
