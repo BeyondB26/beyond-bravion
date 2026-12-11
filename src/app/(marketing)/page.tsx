@@ -69,9 +69,9 @@ export default async function HomePage() {
               <span>Brand identity.</span> <span>Web design.</span>
             </h1>
             <p className="hero-intro">
-              Bring your identity, website and marketing together.
-              BeyondBravion designs the visual details and builds the digital
-              experiences behind them.
+              Bring your identity, website and marketing together. BeyondBravion
+              designs the visual details and builds the digital experiences
+              behind them.
             </p>
             <div className="home-actions">
               <Link className="home-button bb-focus" href={quoteLink.href}>

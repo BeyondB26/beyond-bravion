@@ -86,6 +86,10 @@ The marketing route group uses a shared header, main landmark and footer. Native
 
 Edit `src/config/navigation.ts` to maintain the approved link destinations. Contact and Get a Quote have dedicated static pages. Unknown paths return HTTP 404. Keep contact addresses and optional social destinations hidden until verified.
 
+## SEO and analytics
+
+Canonical pages use the approved production origin. The search and measurement guide covers CMS overrides, the sitemap, GA4 consent settings, Search Console and the production-mode test suite. [Setup and acceptance](docs/SEO_ANALYTICS.md)
+
 ## Project records
 
 - [Requirements](docs/SRS.md) and [design](docs/SDD.md) transcribe the supplied v1.0 Word documents.

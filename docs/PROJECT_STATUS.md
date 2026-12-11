@@ -1,6 +1,14 @@
 # Project status
 
-**2026-12-06 · M10 implementation in review.** PR #9 merged. Live inquiry delivery awaits staging configuration. M11–M14 are pending.
+**2026-12-11 · M11 implementation in review.** PR #10 merged. The owner approved the production domain beyondbravion.com. M12–M14 are pending.
+
+## M11 implementation and acceptance
+
+- Marketing routes have canonical links, social cards and structured data. The sitemap uses published, indexable routes on the approved origin. Previews, pending legal editions, search results and private routes are excluded.
+- GA4 enablement requires an approved opt-in policy and a measurement ID. Tests cover grant, decline, withdrawal, sanitized page views and provider-accepted conversions. Live analytics, Search Console verification and sitemap submission await account configuration and launch.
+- The production-mode fixture crawl reached 14 unique canonical URLs and checked metadata, crawlable links, schema, exclusions, 404 responses and the permanent www redirect. Twelve production-mode browser checks passed across Chromium, Firefox and WebKit.
+- The frozen install, full dependency audit, lint, formatting, strict TypeScript, Sanity type generation, Studio build and Next.js build passed. The local suite passed 71 unit tests and 120 preview browser checks. Linux CI runs the two additional Redis socket tests.
+- Live CMS publication and M10 test-inbox delivery still require staging. The M06 legal documents await approved copy and dates. See the [search and measurement guide](SEO_ANALYTICS.md).
 
 ## M10 implementation and acceptance
 
@@ -109,8 +117,8 @@ The feature branch includes the static development page and official logo, pinne
 ## Pending acceptance
 
 1. Link the approved Vercel Pro project and protect preview deployments with Vercel Authentication. Verify denial or a login challenge in a signed-out session and successful access for the reviewer. Record the URL and evidence.
-2. Review the M10 pull request and its hosted checks. The owner retains merge approval.
+2. Review the M11 pull request and its hosted checks. The owner retains merge approval.
 
 ## Outstanding owner decisions
 
-The source decision register (SRS section 10) remains open. D-01 covers domain, hosting budget, business mailbox and sender. D-02 covers audience, service area, language and copy. D-03 covers accessible brand tokens, type and logo variants. D-04 covers verified portfolio, testimonials, team and optional links. D-05 covers legal text, data retention, consent and inquiry policy. D-06 covers CMS roles, monitoring, rate-limiter provider, backup schedule and operational owner. D-07 covers budget ranges, quality thresholds, browser coverage and acceptance exceptions.
+The source decision register (SRS section 10) remains open. The owner approved beyondbravion.com under D-01. DNS, hosting budget, business mailbox and sender remain open. D-02 covers audience, service area, language and copy. D-03 covers accessible brand tokens, type and logo variants. D-04 covers verified portfolio, testimonials, team and optional links. D-05 covers legal text, data retention, consent and inquiry policy. D-06 covers CMS roles, monitoring, rate-limiter provider, backup schedule and operational owner. D-07 covers budget ranges, quality thresholds, browser coverage and acceptance exceptions.

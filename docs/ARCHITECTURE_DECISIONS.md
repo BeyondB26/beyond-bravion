@@ -44,3 +44,9 @@ The blog landing page and article pages use static rendering and four-minute rev
 The owner approved Upstash Redis REST for durable throttling and the quote choices “Not decided” and “Flexible”. Both static pages use a client form and share validation with their Next.js Route Handlers. A runtime configuration endpoint exposes the Turnstile site key only when delivery is configured. Preview and local deployments require a separate test recipient.
 
 Atomic Redis scripts share the submission limit across both routes and reserve a short delivery lease. A stable Resend idempotency key handles uncertain outcomes. The application stores keyed digests and opaque identifiers in Redis. The agency mailbox receives the formatted inquiry and the same reference shown on acceptance. See [inquiry operations](INQUIRIES.md).
+
+## M11 · Canonical URLs and consent-controlled analytics
+
+Use https://beyondbravion.com for canonical metadata in every environment. Only the production deployment advertises indexable routes. The sitemap, page metadata, social cards and structured data use the same published page descriptions and index policy.
+
+Configure analytics only after owner approval. A first-party preference control loads the Google tag after opt-in in a dedicated document with a blank body. Only controlled event names, route families and inquiry type reach the tag. The document is removed on withdrawal. Accepted inquiry references are retained locally for deduplication. The application uses no analytics credentials or tag on ordinary local and preview builds.
