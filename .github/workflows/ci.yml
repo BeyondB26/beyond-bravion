@@ -72,3 +72,12 @@ jobs:
         run: |
           pnpm build
           pnpm exec playwright test --config playwright.measurement.config.ts
+      - name: Check mobile Lighthouse medians for home and quote
+        env:
+          VERCEL_ENV: production
+        run: |
+          node node_modules/next/dist/bin/next start --hostname 127.0.0.1 --port 3132 > "$RUNNER_TEMP/m12-next.log" 2>&1 &
+          server_pid=$!
+          trap 'kill "$server_pid" 2>/dev/null || true' EXIT
+          curl --fail --silent --retry 20 --retry-connrefused --retry-delay 1 http://127.0.0.1:3132/ > /dev/null
+          pnpm audit:mobile http://127.0.0.1:3132 / /get-a-quote
