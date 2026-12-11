@@ -6,11 +6,11 @@ export const SERVICE_LIST_QUERY = defineQuery(
 export const SERVICE_QUERY =
   defineQuery(`*[_type == "service" && slug.current == $slug][0]{
  title,"slug":slug.current,summary,overview,cta,deliverables[]{title,description},process[]{title,description},
- "faqs":faqs[]->{question,answer}, "related":related->slug.current,seo{title,description,noIndex}
+ "faqs":faqs[]->{question,answer}, "related":related->slug.current,seo{title,description,noIndex,canonical,socialImage{alt,decorative,"ref":asset._ref}}
 }`);
 export const SETTINGS_QUERY =
   defineQuery(`*[_type == "siteSettings" && _id == "siteSettings"][0]{
- tagline,businessEmail,phone,whatsapp,socialLinks[]{label,url},seo{title,description,noIndex},"faqs":homeFaqs[]->{question,answer}
+ tagline,businessEmail,phone,whatsapp,socialLinks[]{label,url},seo{title,description,noIndex,canonical,socialImage{alt,decorative,"ref":asset._ref}},"faqs":homeFaqs[]->{question,answer}
 }`);
 
 export const PROJECT_LIST_QUERY =
@@ -22,7 +22,7 @@ export const PROJECT_QUERY =
   defineQuery(`*[_type == "project" && slug.current == $slug][0]{
   title,"slug":slug.current,kind,"category":category->{title,"slug":slug.current},brief,solution,
   gallery[]{alt,decorative,"ref":asset._ref},"services":services[]->{title,"slug":slug.current},
-  verifiedOutcome,externalUrl,seo{title,description,noIndex}
+  verifiedOutcome,externalUrl,seo{title,description,noIndex,canonical,socialImage{alt,decorative,"ref":asset._ref}}
 }`);
 
 export const ARTICLE_PAGE_QUERY =
@@ -36,6 +36,6 @@ export const ARTICLE_CATEGORIES_QUERY = defineQuery(
 );
 export const ARTICLE_QUERY =
   defineQuery(`*[_type == "post" && slug.current == $slug && ($preview || (dateTime(publishedAt) <= dateTime(now()) && !(_id in path("drafts.**")) && !(_id in path("versions.**"))))][0]{
-  title,"slug":slug.current,excerpt,publishedAt,"author":author->name,"category":category->{title,"slug":slug.current},cover{alt,decorative,"ref":asset._ref},seo{title,description,noIndex},
+  title,"slug":slug.current,excerpt,publishedAt,"author":author->name,"category":category->{title,"slug":slug.current},cover{alt,decorative,"ref":asset._ref},seo{title,description,noIndex,canonical,socialImage{alt,decorative,"ref":asset._ref}},
   body[]{_key,_type,_type=="block"=>{style,listItem,level,children[]{_key,_type,text,marks},markDefs[]{_key,_type,href}},_type=="accessibleImage"=>{alt,decorative,"ref":asset._ref}}
 }`);

@@ -1,3 +1,4 @@
+import { editorSeo } from "@/lib/seo/editor";
 import { z } from "zod";
 import { contentImage, type Dataset } from "../../sanity/lib/image";
 
@@ -45,13 +46,7 @@ const inlineImage = z.object({
 });
 const articleSchema = z.object({
   body: z.array(z.discriminatedUnion("_type", [block, inlineImage])).min(1),
-  seo: z
-    .object({
-      title: text.nullish(),
-      description: text.nullish(),
-      noIndex: z.boolean().nullish(),
-    })
-    .nullish(),
+  seo: editorSeo,
 });
 
 export function articleCard(row: unknown, dataset: Dataset) {

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
 import { brand } from "@/config/brand";
-import { parseSiteOrigin } from "@/lib/env/site-origin";
+import { indexDeployment, siteOrigin } from "@/lib/seo/site";
 import "./globals.css";
 
 const heading = localFont({
@@ -18,9 +18,13 @@ const body = localFont({
 });
 
 export const metadata: Metadata = {
-  title: `${brand.name} | Development preview`,
+  title: brand.name,
   description: brand.tagline,
-  metadataBase: parseSiteOrigin(process.env.NEXT_PUBLIC_SITE_URL),
+  metadataBase: siteOrigin,
+  verification:
+    indexDeployment && process.env.GOOGLE_SITE_VERIFICATION
+      ? { google: process.env.GOOGLE_SITE_VERIFICATION }
+      : undefined,
   robots: { index: false, follow: false },
 };
 

@@ -21,7 +21,13 @@ export const getService = cache(async (slug: string) => {
   if (!base) return null;
   const client = publishedClient();
   if (!client)
-    return { ...base, seoTitle: null, seoDescription: null, noIndex: null };
+    return {
+      ...base,
+      seo: null,
+      seoTitle: null,
+      seoDescription: null,
+      noIndex: null,
+    };
   return serviceRecord(
     slug,
     await client.fetch(SERVICE_QUERY, { slug }, publishedCache),

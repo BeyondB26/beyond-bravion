@@ -1,4 +1,5 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo/pages";
+import { PageData } from "@/lib/seo/page-data";
 import { SiteLink } from "@/components/shared/site-link";
 import Image from "next/image";
 import { ArrowUpRight } from "lucide-react";
@@ -8,16 +9,15 @@ import { EditorialMotion } from "@/components/sections/editorial-motion";
 import { EditorialHero } from "@/components/sections/editorial-hero";
 import { getServices } from "@/sanity/lib/read";
 
-export const metadata: Metadata = {
-  title: "Design, Development & Marketing Services | BeyondBravion",
-  description:
-    "Compare BeyondBravion’s five services, from web development and brand identity to campaign design, SEO and ongoing website maintenance.",
-};
+export async function generateMetadata() {
+  return pageMetadata("/services");
+}
 
 export default async function ServicesPage() {
   const catalog = await getServices();
   return (
     <div className="agency-home service-pages">
+      <PageData path={"/services"} />
       <EditorialHero
         title="Services"
         intro="From the identity on your first business card to the site your customers use every day, find the right starting point for your project."

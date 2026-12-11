@@ -1,4 +1,5 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo/pages";
+import { PageData } from "@/lib/seo/page-data";
 import { notFound } from "next/navigation";
 import { getService, getServices } from "@/sanity/lib/read";
 import { ServiceDetail } from "@/features/services/service-detail";
@@ -9,13 +10,8 @@ export async function generateStaticParams() {
   return (await getServices()).map(({ slug }) => ({ slug }));
 }
 type Props = { params: Promise<{ slug: string }> };
-export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const service = (await getService((await params).slug)) ?? notFound();
-  return {
-    title: service.seoTitle ?? `${service.label} Services | BeyondBravion`,
-    description: service.seoDescription ?? service.summary,
-    ...(service.noIndex ? { robots: { index: false, follow: false } } : {}),
-  };
+export async function generateMetadata({ params }: Props) {
+  return pageMetadata("/services/" + (await params).slug);
 }
 export default async function ServicePage({ params }: Props) {
   const slug = (await params).slug;
@@ -24,5 +20,10 @@ export default async function ServicePage({ params }: Props) {
     getServices(),
   ]);
   if (!service) notFound();
-  return <ServiceDetail service={service} services={services} />;
+  return (
+    <>
+      <PageData path={service.href} />
+      <ServiceDetail service={service} services={services} />
+    </>
+  );
 }

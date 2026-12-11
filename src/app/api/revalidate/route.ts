@@ -48,6 +48,7 @@ export async function POST(request: NextRequest) {
   revalidateTag("sanity:published", { expire: 0 });
   revalidatePath("/");
   revalidatePath("/sitemap.xml");
+  revalidatePath("/share/[...parts]", "page");
   if (["service", "faq", "siteSettings"].includes(_type)) {
     revalidatePath("/services");
     revalidatePath("/services/[slug]", "page");

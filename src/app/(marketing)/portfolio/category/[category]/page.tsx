@@ -1,3 +1,5 @@
+import { pageMetadata } from "@/lib/seo/pages";
+import { PageData } from "@/lib/seo/page-data";
 import { notFound } from "next/navigation";
 import { getProjects } from "@/sanity/lib/projects";
 import { categories } from "@/features/portfolio/model";
@@ -14,13 +16,13 @@ async function selection(params: Props["params"]) {
   return { entries, selected };
 }
 export async function generateMetadata({ params }: Props) {
-  const { selected } = await selection(params);
-  return {
-    title: selected.title + " Portfolio | BeyondBravion",
-    description:
-      "Explore " + selected.title + " projects in the BeyondBravion portfolio.",
-  };
+  return pageMetadata("/portfolio/category/" + (await params).category);
 }
 export default async function CategoryPage({ params }: Props) {
-  return <PortfolioIndex {...await selection(params)} />;
+  return (
+    <>
+      <PageData path={"/portfolio/category/" + (await params).category} />
+      <PortfolioIndex {...await selection(params)} />
+    </>
+  );
 }

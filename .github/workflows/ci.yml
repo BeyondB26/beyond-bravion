@@ -63,3 +63,12 @@ jobs:
       - run: pnpm build
       - run: pnpm exec playwright install --with-deps chromium firefox webkit
       - run: pnpm test:e2e
+      - name: Verify production SEO and analytics with an intercepted test tag
+        env:
+          VERCEL_ENV: production
+          NEXT_PUBLIC_GA_ID: G-TESTM11000
+          ANALYTICS_CONSENT_MODE: opt-in
+          GOOGLE_SITE_VERIFICATION: offline-verification-fixture
+        run: |
+          pnpm build
+          pnpm exec playwright test --config playwright.measurement.config.ts

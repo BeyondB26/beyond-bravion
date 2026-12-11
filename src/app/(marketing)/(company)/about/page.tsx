@@ -1,4 +1,5 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo/pages";
+import { PageData } from "@/lib/seo/page-data";
 import Image from "next/image";
 import { ArrowRight } from "lucide-react";
 import { EditorialHero } from "@/components/sections/editorial-hero";
@@ -10,15 +11,14 @@ import { studioProcess } from "@/features/company/approach";
 import { brand } from "@/config/brand";
 import { quoteLink } from "@/config/navigation";
 
-export const metadata: Metadata = {
-  title: "About the Studio | BeyondBravion",
-  description:
-    "Explore how BeyondBravion brings brand identity, web design and digital marketing together, from a project brief to handover.",
-};
+export async function generateMetadata() {
+  return pageMetadata("/about");
+}
 
 export default function AboutPage() {
   return (
     <div className="agency-home about-page">
+      <PageData path={"/about"} />
       <EditorialHero
         title="About BeyondBravion"
         intro="Bring your identity, website and marketing together. BeyondBravion designs the visual details and builds the digital experiences behind them."

@@ -1,5 +1,11 @@
 # Implementation history
 
+## 2026-12-11 · M11 search and analytics implementation
+
+- Added canonical metadata, social images, structured data, robots rules and a published-content sitemap for the approved production domain.
+- Added consent-gated GA4 events and acceptance-only inquiry measurement. Created a production-mode crawl and cross-browser consent suite.
+- Patched three CSS parser advisories in the Sanity CLI dependency tree and verified the Studio build. Local verification passed 71 unit tests, 120 preview browser checks and 12 production-mode browser checks.
+
 ## 2026-12-06 · M10 contact and quote implementation
 
 - Replaced the contact and quote previews with accessible forms, service preselection, review and retry states.

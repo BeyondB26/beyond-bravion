@@ -4,6 +4,7 @@ import { useForm } from "react-hook-form";
 import { ArrowRight, Check } from "lucide-react";
 import { Input, Textarea, Select } from "@/components/ui/form-controls";
 import { SiteLink } from "@/components/shared/site-link";
+import { acceptedLead, measureAction } from "@/lib/analytics/measure";
 import { Challenge } from "./challenge";
 import {
   initialValues,
@@ -54,6 +55,7 @@ export function InquiryForm({ kind }: { kind: InquiryKind }) {
     [busy, setBusy] = useState(false),
     [notice, setNotice] = useState(""),
     [receipt, setReceipt] = useState("");
+  const started = useRef(false);
   const locked = useRef(false),
     attempt = useRef<{ body: string; id: string } | null>(null),
     heading = useRef<HTMLHeadingElement>(null),
@@ -122,6 +124,10 @@ export function InquiryForm({ kind }: { kind: InquiryKind }) {
       if (invalid(fields, messages)) return;
     }
     if (!last) {
+      if (!started.current) {
+        measureAction("quote_start");
+        started.current = true;
+      }
       move(step + 1);
       return;
     }
@@ -151,6 +157,7 @@ export function InquiryForm({ kind }: { kind: InquiryKind }) {
         result.ok === true &&
         typeof result.requestId === "string"
       ) {
+        acceptedLead(kind, result.requestId);
         attempt.current = null;
         setReceipt(result.requestId);
         return;

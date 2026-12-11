@@ -16,7 +16,10 @@ export function PortfolioIndex({
   return (
     <div className="agency-home">
       <EditorialHero
-        title="Portfolio"
+        title={selected?.title ?? "Portfolio"}
+        parent={
+          selected ? { href: "/portfolio", label: "Portfolio" } : undefined
+        }
         intro="Explore the websites and digital experiences in our studio’s portfolio."
         image="/portfolio/presentation.webp"
         action={{ href: "#projects", label: "Explore the work" }}
@@ -29,7 +32,7 @@ export function PortfolioIndex({
         <Container>
           <div className="portfolio-section-head">
             <SectionHeading className="home-heading" id="projects-title">
-              {selected?.title ?? "Selected projects"}
+              Selected projects
             </SectionHeading>
             {options.length > 0 && (
               <nav className="work-filters" aria-label="Project categories">
