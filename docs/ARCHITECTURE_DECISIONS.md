@@ -38,3 +38,9 @@ Four owner-confirmed external links supply the disconnected directory. A configu
 ## M09 · Static blog and paginated search
 
 The blog landing page and article pages use static rendering and four-minute revalidation. A separate GET results route combines a literal title/excerpt search, category and page number. The query fetches six summaries plus one lookahead row. Editor-approved bylines and UTC publication dates are displayed consistently. The homepage uses the same published query. Sanity supplies Portable Text rendering, and project and article media share the dataset-scoped image resolver. Private draft rendering stays behind the existing preview session.
+
+## M10 · Inquiry delivery and retries
+
+The owner approved Upstash Redis REST for durable throttling and the quote choices “Not decided” and “Flexible”. Both static pages use a client form and share validation with their Next.js Route Handlers. A runtime configuration endpoint exposes the Turnstile site key only when delivery is configured. Preview and local deployments require a separate test recipient.
+
+Atomic Redis scripts share the submission limit across both routes and reserve a short delivery lease. A stable Resend idempotency key handles uncertain outcomes. The application stores keyed digests and opaque identifiers in Redis. The agency mailbox receives the formatted inquiry and the same reference shown on acceptance. See [inquiry operations](INQUIRIES.md).

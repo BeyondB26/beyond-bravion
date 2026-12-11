@@ -8,6 +8,9 @@ export function SiteLink({ href, ...props }: SiteLinkProps) {
   // A document navigation replaces the full metadata head on editorial page changes in WebKit.
   if (
     href === "/about" ||
+    href === "/contact" ||
+    href === "/get-a-quote" ||
+    href.startsWith("/get-a-quote?") ||
     href === "/blog" ||
     href.startsWith("/blog#") ||
     href.startsWith("/blog/") ||
