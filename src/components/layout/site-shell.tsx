@@ -58,7 +58,7 @@ export async function SiteShell({ children }: { children: ReactNode }) {
             <span>{brand.name}</span>
           </Link>
           <PrimaryNavigation services={services} />
-          <Link
+          <SiteLink
             className={cn(
               buttonVariants(),
               "quote-link hover:bg-primary-hover",
@@ -66,7 +66,7 @@ export async function SiteShell({ children }: { children: ReactNode }) {
             href={quoteLink.href}
           >
             {quoteLink.label}
-          </Link>
+          </SiteLink>
           <PrimaryNavigation mobile services={services} />
         </Container>
       </header>

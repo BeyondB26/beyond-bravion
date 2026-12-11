@@ -56,8 +56,12 @@
 .lead-panel h2 {
   margin-bottom: 1.6rem;
 }
-.lead-panel h2:focus {
-  outline: none;
+.lead-panel h2:focus-visible {
+  outline: 3px solid var(--ring);
+  outline-offset: 3px;
+}
+.lead-panel code {
+  overflow-wrap: anywhere;
 }
 .lead-fields {
   display: grid;
@@ -123,7 +127,26 @@
 .lead-progress progress {
   width: min(8rem, 40%);
   height: 0.4rem;
+  appearance: none;
+  border: 0;
+  overflow: hidden;
+  border-radius: 1rem;
+  background: #e5dcee;
   accent-color: var(--brand-purple);
+}
+.lead-progress progress::-webkit-progress-bar {
+  background: #e5dcee;
+}
+.lead-progress progress::-webkit-progress-value {
+  background: var(--brand-purple);
+}
+.lead-progress progress::-moz-progress-bar {
+  background: var(--brand-purple);
+}
+@media (forced-colors: active) {
+  .lead-progress progress {
+    appearance: auto;
+  }
 }
 .lead-review {
   display: grid;

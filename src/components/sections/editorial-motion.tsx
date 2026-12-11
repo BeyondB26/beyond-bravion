@@ -2,7 +2,6 @@
 
 import { useEffect, useRef } from "react";
 
-// Text and artwork render on the server. This island only enhances their movement.
 export function EditorialMotion() {
   const anchor = useRef<HTMLSpanElement>(null);
   useEffect(() => {
@@ -13,55 +12,75 @@ export function EditorialMotion() {
     const art = root.querySelector<HTMLElement>(".hero-art");
     const sections = root.querySelectorAll<HTMLElement>("[data-arrival]");
     let observer: IntersectionObserver | undefined;
+    let frame: number | undefined;
+    let clientX = 0,
+      clientY = 0;
 
     function resetArt() {
+      if (frame !== undefined) cancelAnimationFrame(frame);
+      frame = undefined;
       art?.style.removeProperty("--art-x");
       art?.style.removeProperty("--art-y");
     }
-    function tilt(event: PointerEvent) {
-      if (
-        !art ||
-        !motion.matches ||
-        !pointer.matches ||
-        event.pointerType === "touch"
-      )
-        return;
-      const box = art.getBoundingClientRect();
+    function paint() {
+      frame = undefined;
+      if (!art) return;
+      const rect = art.getBoundingClientRect();
+      if (!rect.width || !rect.height) return;
       art.style.setProperty(
         "--art-x",
-        `${((event.clientX - box.left) / box.width - 0.5) * 16}px`,
+        `${((clientX - rect.left) / rect.width - 0.5) * 16}px`,
       );
       art.style.setProperty(
         "--art-y",
-        `${((event.clientY - box.top) / box.height - 0.5) * 12}px`,
+        `${((clientY - rect.top) / rect.height - 0.5) * 12}px`,
       );
     }
-    function configure() {
+    function tilt(event: PointerEvent) {
+      if (event.pointerType === "touch") return;
+      clientX = event.clientX;
+      clientY = event.clientY;
+      if (frame === undefined) frame = requestAnimationFrame(paint);
+    }
+    function release() {
       observer?.disconnect();
+      art?.removeEventListener("pointermove", tilt);
+      art?.removeEventListener("pointerleave", resetArt);
+      art?.removeEventListener("pointercancel", resetArt);
       resetArt();
-      if (!motion.matches || !("IntersectionObserver" in window)) return;
+    }
+    function configure() {
+      release();
+      if (!motion.matches || document.hidden) return;
+      if (pointer.matches) {
+        art?.addEventListener("pointermove", tilt, { passive: true });
+        art?.addEventListener("pointerleave", resetArt);
+        art?.addEventListener("pointercancel", resetArt);
+      }
+      if (!("IntersectionObserver" in window)) return;
       observer = new IntersectionObserver(
         (entries, current) => {
-          entries.forEach(({ target, isIntersecting }) => {
-            if (!isIntersecting) return;
-            target.classList.add("home-in-view");
-            current.unobserve(target);
-          });
+          for (const entry of entries) {
+            if (!entry.isIntersecting) continue;
+            entry.target.classList.add("home-in-view");
+            current.unobserve(entry.target);
+          }
         },
         { threshold: 0.12 },
       );
-      sections.forEach((section) => observer?.observe(section));
+      for (const section of sections)
+        if (!section.classList.contains("home-in-view"))
+          observer.observe(section);
     }
     configure();
     motion.addEventListener("change", configure);
-    art?.addEventListener("pointermove", tilt);
-    art?.addEventListener("pointerleave", resetArt);
+    pointer.addEventListener("change", configure);
+    document.addEventListener("visibilitychange", configure);
     return () => {
-      observer?.disconnect();
       motion.removeEventListener("change", configure);
-      art?.removeEventListener("pointermove", tilt);
-      art?.removeEventListener("pointerleave", resetArt);
-      resetArt();
+      pointer.removeEventListener("change", configure);
+      document.removeEventListener("visibilitychange", configure);
+      release();
     };
   }, []);
   return <span hidden ref={anchor} />;

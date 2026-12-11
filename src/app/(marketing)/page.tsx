@@ -1,3 +1,4 @@
+import { HeroArtwork } from "@/components/sections/hero-artwork";
 import { pageMetadata } from "@/lib/seo/pages";
 import { PageData } from "@/lib/seo/page-data";
 import { getArticlePage } from "@/sanity/lib/articles";
@@ -12,7 +13,6 @@ import { sanityConfig } from "@/sanity/lib/config";
 import { studioProcess } from "@/features/company/approach";
 import Image from "next/image";
 import { SiteLink } from "@/components/shared/site-link";
-import Link from "next/link";
 import { Code2, Fingerprint, Layers3, Search, Wrench } from "lucide-react";
 import { Container } from "@/components/shared/container";
 import { SectionHeading } from "@/components/shared/section-heading";
@@ -74,26 +74,19 @@ export default async function HomePage() {
               behind them.
             </p>
             <div className="home-actions">
-              <Link className="home-button bb-focus" href={quoteLink.href}>
+              <SiteLink className="home-button bb-focus" href={quoteLink.href}>
                 Discuss your project
-              </Link>
+              </SiteLink>
               <a className="home-text-link bb-focus" href="#services">
                 Explore services
               </a>
             </div>
           </div>
-          <div className="hero-art" aria-hidden="true">
-            <div className="hero-glass">
-              <Image
-                src="/home/amethyst-fold.webp"
-                alt=""
-                width={1440}
-                height={960}
-                sizes="(min-width: 800px) 55vw, 100vw"
-                preload
-              />
-            </div>
-          </div>
+          <HeroArtwork
+            src="/home/amethyst-fold.webp"
+            width={1440}
+            height={960}
+          />
         </Container>
       </section>
 
@@ -250,9 +243,9 @@ export default async function HomePage() {
             </SectionHeading>
             <p>Tell us what you want to launch, redesign or improve.</p>
           </div>
-          <Link className="home-button bb-focus" href={quoteLink.href}>
+          <SiteLink className="home-button bb-focus" href={quoteLink.href}>
             {quoteLink.label}
-          </Link>
+          </SiteLink>
         </Container>
       </section>
       <EditorialMotion />
