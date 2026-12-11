@@ -95,7 +95,11 @@ export async function SiteShell({ children }: { children: ReactNode }) {
             )}
             {settings?.phone && <p>{settings.phone}</p>}
             {settings?.whatsapp && (
-              <a className="footer-link bb-focus" href={settings.whatsapp}>
+              <a
+                className="footer-link bb-focus"
+                data-whatsapp=""
+                href={settings.whatsapp}
+              >
                 WhatsApp
               </a>
             )}

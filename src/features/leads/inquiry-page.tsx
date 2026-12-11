@@ -59,7 +59,11 @@ export async function InquiryPage({ kind }: { kind: InquiryKind }) {
                 )}
                 {settings.phone && <p>{settings.phone}</p>}
                 {settings.whatsapp && (
-                  <a className="bb-focus" href={settings.whatsapp}>
+                  <a
+                    className="bb-focus"
+                    data-whatsapp=""
+                    href={settings.whatsapp}
+                  >
                     WhatsApp
                   </a>
                 )}

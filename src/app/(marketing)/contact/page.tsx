@@ -1,8 +1,14 @@
+import { pageMetadata } from "@/lib/seo/pages";
+import { PageData } from "@/lib/seo/page-data";
 import { InquiryPage } from "@/features/leads/inquiry-page";
-export const metadata = {
-  title: "Contact | BeyondBravion",
-  description: "Send a general inquiry to the BeyondBravion studio.",
-};
+export async function generateMetadata() {
+  return pageMetadata("/contact");
+}
 export default function Page() {
-  return <InquiryPage kind="contact" />;
+  return (
+    <>
+      <PageData path={"/contact"} />
+      <InquiryPage kind="contact" />
+    </>
+  );
 }

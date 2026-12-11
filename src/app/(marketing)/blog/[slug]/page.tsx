@@ -1,3 +1,5 @@
+import { pageMetadata } from "@/lib/seo/pages";
+import { PageData } from "@/lib/seo/page-data";
 import { notFound } from "next/navigation";
 import { getArticle, getArticlePage } from "@/sanity/lib/articles";
 import { ArticleDetail } from "@/features/blog/article-detail";
@@ -8,14 +10,7 @@ export async function generateStaticParams() {
 }
 type Props = { params: Promise<{ slug: string }> };
 export async function generateMetadata({ params }: Props) {
-  const article = (await getArticle((await params).slug)) ?? notFound();
-  return {
-    title: article.seo?.title ?? article.title + " | BeyondBravion",
-    description: article.seo?.description ?? article.excerpt,
-    ...(article.seo?.noIndex
-      ? { robots: { index: false, follow: false } }
-      : {}),
-  };
+  return pageMetadata("/blog/" + (await params).slug);
 }
 export default async function ArticlePage({ params }: Props) {
   const article = (await getArticle((await params).slug)) ?? notFound();
@@ -26,6 +21,9 @@ export default async function ArticlePage({ params }: Props) {
     article.slug,
   );
   return (
-    <ArticleDetail article={article} related={related.articles.slice(0, 3)} />
+    <>
+      <PageData path={"/blog/" + article.slug} />
+      <ArticleDetail article={article} related={related.articles.slice(0, 3)} />
+    </>
   );
 }

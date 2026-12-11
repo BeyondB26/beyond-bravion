@@ -1,9 +1,14 @@
+import { pageMetadata } from "@/lib/seo/pages";
+import { PageData } from "@/lib/seo/page-data";
 import { InquiryPage } from "@/features/leads/inquiry-page";
-export const metadata = {
-  title: "Get a Quote | BeyondBravion",
-  description:
-    "Build your project brief and request a quote from BeyondBravion.",
-};
+export async function generateMetadata() {
+  return pageMetadata("/get-a-quote");
+}
 export default function Page() {
-  return <InquiryPage kind="quote" />;
+  return (
+    <>
+      <PageData path={"/get-a-quote"} />
+      <InquiryPage kind="quote" />
+    </>
+  );
 }

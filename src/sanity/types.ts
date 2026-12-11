@@ -513,7 +513,7 @@ export type SERVICE_LIST_QUERY_RESULT = Array<{
 
 // Source: src/sanity/lib/queries.ts
 // Variable: SERVICE_QUERY
-// Query: *[_type == "service" && slug.current == $slug][0]{ title,"slug":slug.current,summary,overview,cta,deliverables[]{title,description},process[]{title,description}, "faqs":faqs[]->{question,answer}, "related":related->slug.current,seo{title,description,noIndex}}
+// Query: *[_type == "service" && slug.current == $slug][0]{ title,"slug":slug.current,summary,overview,cta,deliverables[]{title,description},process[]{title,description}, "faqs":faqs[]->{question,answer}, "related":related->slug.current,seo{title,description,noIndex,canonical,socialImage{alt,decorative,"ref":asset._ref}}}
 export type SERVICE_QUERY_RESULT = {
   title: string;
   slug: string;
@@ -537,12 +537,18 @@ export type SERVICE_QUERY_RESULT = {
     title: string;
     description: string;
     noIndex: boolean | null;
+    canonical: string | null;
+    socialImage: {
+      alt: string | null;
+      decorative: boolean | null;
+      ref: string | null;
+    } | null;
   } | null;
 } | null;
 
 // Source: src/sanity/lib/queries.ts
 // Variable: SETTINGS_QUERY
-// Query: *[_type == "siteSettings" && _id == "siteSettings"][0]{ tagline,businessEmail,phone,whatsapp,socialLinks[]{label,url},seo{title,description,noIndex},"faqs":homeFaqs[]->{question,answer}}
+// Query: *[_type == "siteSettings" && _id == "siteSettings"][0]{ tagline,businessEmail,phone,whatsapp,socialLinks[]{label,url},seo{title,description,noIndex,canonical,socialImage{alt,decorative,"ref":asset._ref}},"faqs":homeFaqs[]->{question,answer}}
 export type SETTINGS_QUERY_RESULT = {
   tagline: string;
   businessEmail: string | null;
@@ -556,6 +562,12 @@ export type SETTINGS_QUERY_RESULT = {
     title: string;
     description: string;
     noIndex: boolean | null;
+    canonical: string | null;
+    socialImage: {
+      alt: string | null;
+      decorative: boolean | null;
+      ref: string | null;
+    } | null;
   } | null;
   faqs: Array<{
     question: string;
@@ -583,7 +595,7 @@ export type PROJECT_LIST_QUERY_RESULT = Array<{
 
 // Source: src/sanity/lib/queries.ts
 // Variable: PROJECT_QUERY
-// Query: *[_type == "project" && slug.current == $slug][0]{  title,"slug":slug.current,kind,"category":category->{title,"slug":slug.current},brief,solution,  gallery[]{alt,decorative,"ref":asset._ref},"services":services[]->{title,"slug":slug.current},  verifiedOutcome,externalUrl,seo{title,description,noIndex}}
+// Query: *[_type == "project" && slug.current == $slug][0]{  title,"slug":slug.current,kind,"category":category->{title,"slug":slug.current},brief,solution,  gallery[]{alt,decorative,"ref":asset._ref},"services":services[]->{title,"slug":slug.current},  verifiedOutcome,externalUrl,seo{title,description,noIndex,canonical,socialImage{alt,decorative,"ref":asset._ref}}}
 export type PROJECT_QUERY_RESULT = {
   title: string;
   slug: string;
@@ -609,6 +621,12 @@ export type PROJECT_QUERY_RESULT = {
     title: string;
     description: string;
     noIndex: boolean | null;
+    canonical: string | null;
+    socialImage: {
+      alt: string | null;
+      decorative: boolean | null;
+      ref: string | null;
+    } | null;
   } | null;
 } | null;
 
@@ -642,7 +660,7 @@ export type ARTICLE_CATEGORIES_QUERY_RESULT = Array<{
 
 // Source: src/sanity/lib/queries.ts
 // Variable: ARTICLE_QUERY
-// Query: *[_type == "post" && slug.current == $slug && ($preview || (dateTime(publishedAt) <= dateTime(now()) && !(_id in path("drafts.**")) && !(_id in path("versions.**"))))][0]{  title,"slug":slug.current,excerpt,publishedAt,"author":author->name,"category":category->{title,"slug":slug.current},cover{alt,decorative,"ref":asset._ref},seo{title,description,noIndex},  body[]{_key,_type,_type=="block"=>{style,listItem,level,children[]{_key,_type,text,marks},markDefs[]{_key,_type,href}},_type=="accessibleImage"=>{alt,decorative,"ref":asset._ref}}}
+// Query: *[_type == "post" && slug.current == $slug && ($preview || (dateTime(publishedAt) <= dateTime(now()) && !(_id in path("drafts.**")) && !(_id in path("versions.**"))))][0]{  title,"slug":slug.current,excerpt,publishedAt,"author":author->name,"category":category->{title,"slug":slug.current},cover{alt,decorative,"ref":asset._ref},seo{title,description,noIndex,canonical,socialImage{alt,decorative,"ref":asset._ref}},  body[]{_key,_type,_type=="block"=>{style,listItem,level,children[]{_key,_type,text,marks},markDefs[]{_key,_type,href}},_type=="accessibleImage"=>{alt,decorative,"ref":asset._ref}}}
 export type ARTICLE_QUERY_RESULT = {
   title: string;
   slug: string;
@@ -662,6 +680,12 @@ export type ARTICLE_QUERY_RESULT = {
     title: string;
     description: string;
     noIndex: boolean | null;
+    canonical: string | null;
+    socialImage: {
+      alt: string | null;
+      decorative: boolean | null;
+      ref: string | null;
+    } | null;
   } | null;
   body: Array<
     | {
@@ -705,13 +729,13 @@ export type ARTICLE_QUERY_RESULT = {
 declare global {
   interface SanityQueries {
     '*[_type == "service" && slug.current in $slugs]{title,"slug":slug.current,summary}': SERVICE_LIST_QUERY_RESULT;
-    '*[_type == "service" && slug.current == $slug][0]{\n title,"slug":slug.current,summary,overview,cta,deliverables[]{title,description},process[]{title,description},\n "faqs":faqs[]->{question,answer}, "related":related->slug.current,seo{title,description,noIndex}\n}': SERVICE_QUERY_RESULT;
-    '*[_type == "siteSettings" && _id == "siteSettings"][0]{\n tagline,businessEmail,phone,whatsapp,socialLinks[]{label,url},seo{title,description,noIndex},"faqs":homeFaqs[]->{question,answer}\n}': SETTINGS_QUERY_RESULT;
+    '*[_type == "service" && slug.current == $slug][0]{\n title,"slug":slug.current,summary,overview,cta,deliverables[]{title,description},process[]{title,description},\n "faqs":faqs[]->{question,answer}, "related":related->slug.current,seo{title,description,noIndex,canonical,socialImage{alt,decorative,"ref":asset._ref}}\n}': SERVICE_QUERY_RESULT;
+    '*[_type == "siteSettings" && _id == "siteSettings"][0]{\n tagline,businessEmail,phone,whatsapp,socialLinks[]{label,url},seo{title,description,noIndex,canonical,socialImage{alt,decorative,"ref":asset._ref}},"faqs":homeFaqs[]->{question,answer}\n}': SETTINGS_QUERY_RESULT;
     '*[_type == "project" && defined(slug.current) && length(brief) > 0 && length(solution) > 0] | order(title asc, _id asc) {\n  title, "slug": slug.current, kind, "category": category->{title, "slug":slug.current},\n  "cover": gallery[0]{alt, decorative, "ref":asset._ref}\n}': PROJECT_LIST_QUERY_RESULT;
-    '*[_type == "project" && slug.current == $slug][0]{\n  title,"slug":slug.current,kind,"category":category->{title,"slug":slug.current},brief,solution,\n  gallery[]{alt,decorative,"ref":asset._ref},"services":services[]->{title,"slug":slug.current},\n  verifiedOutcome,externalUrl,seo{title,description,noIndex}\n}': PROJECT_QUERY_RESULT;
+    '*[_type == "project" && slug.current == $slug][0]{\n  title,"slug":slug.current,kind,"category":category->{title,"slug":slug.current},brief,solution,\n  gallery[]{alt,decorative,"ref":asset._ref},"services":services[]->{title,"slug":slug.current},\n  verifiedOutcome,externalUrl,seo{title,description,noIndex,canonical,socialImage{alt,decorative,"ref":asset._ref}}\n}': PROJECT_QUERY_RESULT;
     '*[_type == "post" && !(_id in path("drafts.**")) && !(_id in path("versions.**")) && dateTime(publishedAt) <= dateTime(now()) && defined(slug.current) && defined(author->name) && defined(category->slug.current) && defined(cover.asset._ref) && count(body)>0\n  && ($category == "" || category->slug.current == $category)\n  && ($q == "" || count(string::split(lower(title + " " + excerpt), $q)) > 1)\n  && slug.current != $exclude\n] | order(publishedAt desc, _id asc) [$start...$end]{title,"slug":slug.current,excerpt,publishedAt,"author":author->name,"category":category->{title,"slug":slug.current},cover{alt,decorative,"ref":asset._ref}}': ARTICLE_PAGE_QUERY_RESULT;
     '*[_type == "category" && _id in *[_type == "post" && !(_id in path("drafts.**")) && !(_id in path("versions.**")) && dateTime(publishedAt) <= dateTime(now()) && defined(slug.current) && defined(author->name) && defined(category->slug.current) && defined(cover.asset._ref) && count(body)>0].category._ref] | order(title asc){title,"slug":slug.current}': ARTICLE_CATEGORIES_QUERY_RESULT;
-    '*[_type == "post" && slug.current == $slug && ($preview || (dateTime(publishedAt) <= dateTime(now()) && !(_id in path("drafts.**")) && !(_id in path("versions.**"))))][0]{\n  title,"slug":slug.current,excerpt,publishedAt,"author":author->name,"category":category->{title,"slug":slug.current},cover{alt,decorative,"ref":asset._ref},seo{title,description,noIndex},\n  body[]{_key,_type,_type=="block"=>{style,listItem,level,children[]{_key,_type,text,marks},markDefs[]{_key,_type,href}},_type=="accessibleImage"=>{alt,decorative,"ref":asset._ref}}\n}': ARTICLE_QUERY_RESULT;
+    '*[_type == "post" && slug.current == $slug && ($preview || (dateTime(publishedAt) <= dateTime(now()) && !(_id in path("drafts.**")) && !(_id in path("versions.**"))))][0]{\n  title,"slug":slug.current,excerpt,publishedAt,"author":author->name,"category":category->{title,"slug":slug.current},cover{alt,decorative,"ref":asset._ref},seo{title,description,noIndex,canonical,socialImage{alt,decorative,"ref":asset._ref}},\n  body[]{_key,_type,_type=="block"=>{style,listItem,level,children[]{_key,_type,text,marks},markDefs[]{_key,_type,href}},_type=="accessibleImage"=>{alt,decorative,"ref":asset._ref}}\n}': ARTICLE_QUERY_RESULT;
   }
 }
 // Lets @sanity/client releases that predate the global registry read it too

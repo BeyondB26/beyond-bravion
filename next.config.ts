@@ -16,6 +16,18 @@ const config: NextConfig = {
       : [],
   },
   poweredByHeader: false,
+  async redirects() {
+    return process.env.VERCEL_ENV === "production"
+      ? [
+          {
+            source: "/:path*",
+            has: [{ type: "host", value: "www\\.beyondbravion\\.com" }],
+            destination: "https://beyondbravion.com/:path*",
+            permanent: true,
+          },
+        ]
+      : [];
+  },
   async headers() {
     const framing = (preview: boolean) => [
       { key: "X-Frame-Options", value: preview ? "SAMEORIGIN" : "DENY" },
@@ -35,6 +47,18 @@ const config: NextConfig = {
             value: "camera=(), microphone=(), geolocation=()",
           },
           ...framing(false),
+        ],
+      },
+      {
+        source: "/:path*",
+        has: [{ type: "host", value: ".+\\.vercel\\.app" }],
+        headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }],
+      },
+      {
+        source: "/analytics/frame",
+        headers: [
+          ...framing(true),
+          { key: "Referrer-Policy", value: "no-referrer" },
         ],
       },
       ...["/preview/:path*", "/api/draft/:path*"].map((source) => ({

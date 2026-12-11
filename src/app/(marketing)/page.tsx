@@ -1,3 +1,5 @@
+import { pageMetadata } from "@/lib/seo/pages";
+import { PageData } from "@/lib/seo/page-data";
 import { getArticlePage } from "@/sanity/lib/articles";
 import { ArticleCards } from "@/features/blog/article-cards";
 import "./blog/blog.css";
@@ -8,7 +10,6 @@ import { initialFaqs } from "@/features/company/home-faqs";
 import { getServices, getSettings } from "@/sanity/lib/read";
 import { sanityConfig } from "@/sanity/lib/config";
 import { studioProcess } from "@/features/company/approach";
-import type { Metadata } from "next";
 import Image from "next/image";
 import { SiteLink } from "@/components/shared/site-link";
 import Link from "next/link";
@@ -20,20 +21,8 @@ import { EditorialMotion } from "@/components/sections/editorial-motion";
 import { quoteLink } from "@/config/navigation";
 import "./editorial.css";
 
-const defaultMetadata: Metadata = {
-  title: "BeyondBravion | Brand Design, Websites & Digital Marketing",
-  description:
-    "Explore BeyondBravion’s branding, web development, social media design, SEO and website maintenance services.",
-};
-
-export async function generateMetadata(): Promise<Metadata> {
-  const seo = (await getSettings())?.seo;
-  return {
-    ...defaultMetadata,
-    title: seo?.title ?? defaultMetadata.title,
-    description: seo?.description ?? defaultMetadata.description,
-    ...(seo?.noIndex ? { robots: { index: false, follow: false } } : {}),
-  };
+export async function generateMetadata() {
+  return pageMetadata("/");
 }
 
 const serviceDetails = {
@@ -71,6 +60,7 @@ export default async function HomePage() {
     : initialFaqs;
   return (
     <div className="agency-home">
+      <PageData path={"/"} />
       <section className="home-hero" aria-labelledby="home-title">
         <Container className="hero-grid">
           <div className="hero-copy">
@@ -79,9 +69,9 @@ export default async function HomePage() {
               <span>Brand identity.</span> <span>Web design.</span>
             </h1>
             <p className="hero-intro">
-              Bring your identity, website and marketing together. BeyondBravion
-              designs the visual details and builds the digital experiences
-              behind them.
+              Bring your identity, website and marketing together.
+              BeyondBravion designs the visual details and builds the digital
+              experiences behind them.
             </p>
             <div className="home-actions">
               <Link className="home-button bb-focus" href={quoteLink.href}>

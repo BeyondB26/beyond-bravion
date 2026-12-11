@@ -1,3 +1,4 @@
+import { editorSeo } from "@/lib/seo/editor";
 import {
   contentImage as image,
   imageRecord,
@@ -20,13 +21,7 @@ const project = summary.extend({
   services: z.array(label.nullable()).nullish(),
   externalUrl: z.url({ protocol: /^https?$/ }).nullish(),
   verifiedOutcome: text.nullish(),
-  seo: z
-    .object({
-      title: text.nullish(),
-      description: text.nullish(),
-      noIndex: z.boolean().nullish(),
-    })
-    .nullish(),
+  seo: editorSeo,
 });
 
 export type Entry = z.infer<typeof summary> & {

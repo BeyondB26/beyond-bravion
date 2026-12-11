@@ -1,3 +1,4 @@
+import { editorSeo } from "@/lib/seo/editor";
 import { z } from "zod";
 import { catalog } from "../../features/services/catalog";
 
@@ -16,13 +17,7 @@ const faq = z
     answer,
   ]);
 const secureUrl = z.url({ protocol: /^https$/ });
-const seo = z
-  .object({
-    title: text.nullish(),
-    description: text.nullish(),
-    noIndex: z.boolean().nullish(),
-  })
-  .nullish();
+const seo = editorSeo;
 export const settingsSchema = z
   .object({
     tagline: text.nullish(),
@@ -68,6 +63,7 @@ export function serviceRecord(slug: string, value: unknown) {
     faqs: (row.faqs ?? []).filter((f) => f !== null),
     cta: row.cta,
     related: catalog.find((s) => s.slug === row.related)?.href,
+    seo: row.seo,
     seoTitle: row.seo?.title,
     seoDescription: row.seo?.description,
     noIndex: row.seo?.noIndex,

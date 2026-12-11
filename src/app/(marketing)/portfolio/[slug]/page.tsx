@@ -1,3 +1,5 @@
+import { pageMetadata } from "@/lib/seo/pages";
+import { PageData } from "@/lib/seo/page-data";
 import { notFound } from "next/navigation";
 import { getProject, getProjects } from "@/sanity/lib/projects";
 import { ProjectDetail } from "@/features/portfolio/project-detail";
@@ -10,16 +12,14 @@ export async function generateStaticParams() {
 }
 type Props = { params: Promise<{ slug: string }> };
 export async function generateMetadata({ params }: Props) {
-  const project = (await getProject((await params).slug)) ?? notFound();
-  return {
-    title: project.seo?.title ?? project.title + " | BeyondBravion",
-    description: project.seo?.description ?? project.brief,
-    ...(project.seo?.noIndex
-      ? { robots: { index: false, follow: false } }
-      : {}),
-  };
+  return pageMetadata("/portfolio/" + (await params).slug);
 }
 export default async function CasePage({ params }: Props) {
   const project = (await getProject((await params).slug)) ?? notFound();
-  return <ProjectDetail project={project} />;
+  return (
+    <>
+      <PageData path={"/portfolio/" + project.slug} />
+      <ProjectDetail project={project} />
+    </>
+  );
 }
