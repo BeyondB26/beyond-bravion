@@ -50,3 +50,9 @@ Atomic Redis scripts share the submission limit across both routes and reserve a
 Use https://beyondbravion.com for canonical metadata in every environment. Only the production deployment advertises indexable routes. The sitemap, page metadata, social cards and structured data use the same published page descriptions and index policy.
 
 Configure analytics only after owner approval. A first-party preference control loads the Google tag after opt-in in a dedicated document with a blank body. Only controlled event names, route families and inquiry type reach the tag. The document is removed on withdrawal. Accepted inquiry references are retained locally for deduplication. The application uses no analytics credentials or tag on ordinary local and preview builds.
+
+## M12 · Responsive artwork and motion
+
+The homepage and editorial hero share one responsive image component. Its preload and width hints follow the stacked, two-column and capped desktop layouts. Standard links to the quote page avoid fetching the form while a visitor is still reading another page.
+
+The decorative artwork follows fine pointers at most once per animation frame. Reduced motion, pointer cancellation and document visibility changes clear pending work. The server-rendered heading, artwork and actions stay available throughout. The Lighthouse runner uses the lockfile's development-only Lighthouse release and Playwright's Chromium to repeat mobile audits against a production build.

@@ -1,6 +1,13 @@
 # Project status
 
-**2026-12-11 · M11 implementation in review.** PR #10 merged. The owner approved the production domain beyondbravion.com. M12–M14 are pending.
+**2026-12-11 · M12 implementation in review.** PR #11 merged. M13 and M14 are pending.
+
+## M12 implementation and acceptance
+
+- Refined tablet hero composition, responsive image selection, pointer and reduced-motion handling, and navigation at 200% default text size.
+- All eight local production routes met the mobile Lighthouse targets across three runs each. Median performance was 98–100, with zero median layout shift on every route. See the [measurement conditions, results and reproduction steps](PERFORMANCE.md).
+- Playwright passed 136 preview checks across three engines and all 12 production SEO and analytics checks. The browser-default text-size check uses Chromium’s DevTools protocol and skips the other two engines. Local unit verification passed 71 tests. Linux CI exercises the two Redis socket cases. Both Next.js builds passed. The dependency audit found no known vulnerabilities.
+- A protected Vercel preview, manual screen-reader and device review, and post-launch field data are pending. The legal pages still await approved text and effective dates.
 
 ## M11 implementation and acceptance
 
@@ -117,7 +124,7 @@ The feature branch includes the static development page and official logo, pinne
 ## Pending acceptance
 
 1. Link the approved Vercel Pro project and protect preview deployments with Vercel Authentication. Verify denial or a login challenge in a signed-out session and successful access for the reviewer. Record the URL and evidence.
-2. Review the M11 pull request and its hosted checks. The owner retains merge approval.
+2. Review the M12 pull request and its hosted checks. The owner retains merge approval.
 
 ## Outstanding owner decisions
 
