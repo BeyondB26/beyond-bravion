@@ -32,13 +32,19 @@ async function payload(request: Request) {
 export async function submitInquiry(kind: InquiryKind, request: Request) {
   const leaseId = randomUUID();
   let requestId: string = leaseId;
+  let stage: "configuration" | "throttle" | "verification" | "delivery" =
+    "configuration";
   function reply(
     status: number,
     code: string,
     extra: Record<string, unknown> = {},
     retry?: number,
+    failureStage?: typeof stage,
   ) {
-    console.info("inquiry", { kind, requestId, outcome: code });
+    const event = { kind, requestId, outcome: code };
+    if (failureStage)
+      console.error("inquiry", { ...event, stage: failureStage });
+    else console.info("inquiry", event);
     return Response.json(
       status === 201 ? { ok: true, requestId } : { ok: false, code, ...extra },
       {
@@ -62,13 +68,14 @@ export async function submitInquiry(kind: InquiryKind, request: Request) {
     if (Number(request.headers.get("content-length")) > maxBytes)
       return reply(413, "VALIDATION");
     const config = deliveryConfig();
-    if (!config) return reply(503, "TEMPORARY_FAILURE");
+    if (!config) return reply(503, "TEMPORARY_FAILURE", {}, undefined, stage);
     if (request.headers.get("origin") !== config.origin.origin)
       return reply(403, "ORIGIN");
     const ip =
       process.env.VERCEL === "1"
         ? request.headers.get("x-vercel-forwarded-for")?.trim()
         : undefined;
+    stage = "throttle";
     const retry = await throttle(config, ip && isIP(ip) ? ip : "shared");
     if (retry > 0) return reply(429, "RATE_LIMITED", {}, retry);
     let body;
@@ -92,8 +99,10 @@ export async function submitInquiry(kind: InquiryKind, request: Request) {
       }
       return reply(400, "VALIDATION", { fieldErrors });
     }
+    stage = "verification";
     if (!(await verify(config, kind, parsed.data.turnstileToken)))
       return reply(403, "CHALLENGE_FAILED");
+    stage = "delivery";
     const result = await deliver(config, kind, parsed.data, leaseId);
     if (result === "changed")
       return reply(400, "VALIDATION", {
@@ -105,6 +114,6 @@ export async function submitInquiry(kind: InquiryKind, request: Request) {
     requestId = parsed.data.submissionId;
     return reply(201, "ACCEPTED");
   } catch {
-    return reply(503, "TEMPORARY_FAILURE", {}, 30);
+    return reply(503, "TEMPORARY_FAILURE", {}, 30, stage);
   }
 }

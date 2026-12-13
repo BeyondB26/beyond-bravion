@@ -30,11 +30,11 @@ const config: NextConfig = {
       : [];
   },
   async headers() {
-    const framing = (preview: boolean) => [
+    const framing = (preview: boolean, extraDirectives = "") => [
       { key: "X-Frame-Options", value: preview ? "SAMEORIGIN" : "DENY" },
       {
         key: "Content-Security-Policy",
-        value: `frame-ancestors '${preview ? "self" : "none"}'; object-src 'none'; base-uri 'self'`,
+        value: `frame-ancestors '${preview ? "self" : "none"}'; object-src 'none'; base-uri 'self'${extraDirectives}`,
       },
     ];
     return [
@@ -47,7 +47,10 @@ const config: NextConfig = {
             key: "Permissions-Policy",
             value: "camera=(), microphone=(), geolocation=()",
           },
-          ...framing(false),
+          ...framing(
+            false,
+            "; form-action 'self'; frame-src 'self' https://challenges.cloudflare.com",
+          ),
         ],
       },
       {
@@ -73,7 +76,10 @@ const config: NextConfig = {
       })),
       {
         source: "/studio/:path*",
-        headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }],
+        headers: [
+          ...framing(false),
+          { key: "X-Robots-Tag", value: "noindex, nofollow" },
+        ],
       },
     ];
   },
