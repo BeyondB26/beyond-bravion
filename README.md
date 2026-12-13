@@ -98,4 +98,5 @@ Canonical pages use the approved production origin. The search and measurement g
 
 - [Requirements](docs/SRS.md) and [design](docs/SDD.md) transcribe the supplied v1.0 Word documents.
 - [Roadmap](docs/ROADMAP.md) and [project status](docs/PROJECT_STATUS.md) track scope, decisions and evidence.
+- The [release QA matrix and rehearsal guide](docs/RELEASE_QA.md) covers T-01 through T-06 and tracks checks that need staging access.
 - [Architecture decisions](docs/ARCHITECTURE_DECISIONS.md), [changelog](docs/CHANGELOG.md) and [engineering instructions](AGENTS.md) govern development.
