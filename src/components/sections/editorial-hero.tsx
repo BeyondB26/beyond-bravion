@@ -1,4 +1,4 @@
-import Image from "next/image";
+import { HeroArtwork } from "@/components/sections/hero-artwork";
 import { SiteLink } from "@/components/shared/site-link";
 import Link from "next/link";
 import { ArrowDown, ChevronRight } from "lucide-react";
@@ -47,9 +47,9 @@ export function EditorialHero({
           <p className="hero-intro">{intro}</p>
           {action && (
             <div className="home-actions">
-              <Link className="home-button bb-focus" href={action.href}>
+              <SiteLink className="home-button bb-focus" href={action.href}>
                 {action.label}
-              </Link>
+              </SiteLink>
               {secondaryAction && (
                 <a
                   className="home-text-link bb-focus"
@@ -61,18 +61,7 @@ export function EditorialHero({
             </div>
           )}
         </div>
-        <div className="hero-art" aria-hidden="true">
-          <div className="hero-glass">
-            <Image
-              src={image}
-              width={1280}
-              height={853}
-              alt=""
-              preload
-              sizes="(min-width: 800px) 55vw, 100vw"
-            />
-          </div>
-        </div>
+        <HeroArtwork src={image} width={1280} height={853} />
       </Container>
     </section>
   );

@@ -1,5 +1,10 @@
 # Implementation history
 
+## 2026-12-11 · M12 responsive, motion and performance refinement
+
+- Tuned the shared hero artwork and tablet layout, reduced pointer animation work and fixed navigation reflow at enlarged text sizes.
+- Added five-width browser coverage, a 200% text-size regression check and a repeatable mobile Lighthouse budget check for CI. Documented all eight local route medians in the [performance report](PERFORMANCE.md).
+
 ## 2026-12-11 · M11 search and analytics implementation
 
 - Added canonical metadata, social images, structured data, robots rules and a published-content sitemap for the approved production domain.

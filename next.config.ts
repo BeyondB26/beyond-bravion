@@ -4,6 +4,7 @@ import { sanityConfig } from "./src/sanity/lib/config";
 const cms = sanityConfig();
 const config: NextConfig = {
   images: {
+    imageSizes: [32, 48, 64, 96, 128, 256, 384, 480, 544],
     remotePatterns: cms
       ? [
           {

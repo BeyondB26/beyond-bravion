@@ -111,7 +111,12 @@ html {
   display: grid;
   gap: 2rem;
 }
+.footer-grid > * {
+  min-width: 0;
+}
 .footer-link {
+  max-width: 100%;
+  overflow-wrap: anywhere;
   display: inline-flex;
   align-items: center;
   min-height: 2.75rem;
@@ -177,5 +182,27 @@ html {
   }
   html {
     scroll-padding-top: 1rem;
+  }
+}
+
+/* At large user text settings, preserve room for the label and both controls. */
+@media (max-width: 19.99rem) {
+  .header-inner {
+    gap: 6px;
+    min-height: max(56px, 2.6em);
+  }
+  .brand-link img,
+  .menu-trigger {
+    width: 44px;
+    height: 44px;
+  }
+  .quote-link {
+    min-width: 0;
+    white-space: normal;
+    padding: 0.3em 0.45em;
+    line-height: 1.2;
+  }
+  .site-footer {
+    overflow-wrap: anywhere;
   }
 }

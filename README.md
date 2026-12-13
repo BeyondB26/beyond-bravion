@@ -59,6 +59,10 @@ On a fresh Linux runner, add `--with-deps` to the browser install command. Playw
 
 Pull requests to main run the same quality checks on Ubuntu with read-only repository permissions, including a Gitleaks history scan. Browser coverage includes Chromium, Firefox and WebKit, automated axe checks and the five SDD viewport widths.
 
+## Mobile performance verification
+
+Run a production-indexed build with analytics and provider credentials unset, then start it on loopback. With the pinned Playwright Chromium installed, run `pnpm audit:mobile http://127.0.0.1:3100` against that server. The command takes three independent mobile measurements per representative route and checks the four SRS category medians. To check selected routes, append paths such as `/ /get-a-quote`. CI exercises those two routes on each pull request. [M12 measurement conditions and results](docs/PERFORMANCE.md)
+
 ## Where code belongs
 
 | Path                                               | Responsibility                                             |
