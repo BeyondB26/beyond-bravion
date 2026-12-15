@@ -1,6 +1,7 @@
 import { expect, test } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
-import { legalLinks } from "../../src/config/navigation";
+import { privacy, terms } from "../../src/features/legal/documents";
+const legalLinks = [privacy, terms];
 
 const pages = [{ href: "/about", label: "About BeyondBravion" }, ...legalLinks];
 
@@ -47,7 +48,7 @@ test("footer and related links reach each document with its own head and publica
     .getByRole("navigation", { name: "Footer Legal" })
     .getByRole("link", { name: "Privacy Policy" })
     .click();
-  for (const { href, label } of legalLinks) {
+  for (const { href, label, approvedEdition } of legalLinks) {
     if (href === "/terms-and-conditions")
       await page
         .getByRole("navigation", { name: "Related pages" })
@@ -57,8 +58,15 @@ test("footer and related links reach each document with its own head and publica
     await expect(page).toHaveTitle(label + " | BeyondBravion");
     await expect(page.locator("head title")).toHaveCount(1);
     await expect(page.locator('head meta[name="description"]')).toHaveCount(1);
-    await expect(page.locator("main")).toContainText("once approved");
-    await expect(page.locator("main time, main article")).toHaveCount(0);
+    if (approvedEdition) {
+      await expect(page.locator(".legal-date time")).toHaveAttribute(
+        "datetime",
+        approvedEdition.effectiveDate,
+      );
+    } else {
+      await expect(page.locator("main")).toContainText("once approved");
+      await expect(page.locator("main time, main article")).toHaveCount(0);
+    }
   }
   await page
     .getByRole("navigation", { name: "Related pages" })

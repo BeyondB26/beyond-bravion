@@ -1,6 +1,6 @@
 import { test, expect } from "@playwright/test";
 
-test("the disconnected editorial routes keep drafts private and legal pages pending", async ({
+test("the disconnected editorial routes keep drafts private", async ({
   page,
   request,
 }) => {
@@ -21,9 +21,4 @@ test("the disconnected editorial routes keep drafts private and legal pages pend
     ).status(),
   ).toBe(503);
   expect((await request.post("/api/draft/disable")).status()).toBe(403);
-  for (const href of ["/privacy-policy", "/terms-and-conditions"]) {
-    await page.goto(href);
-    await expect(page.locator("main")).toContainText("once approved");
-    await expect(page.locator("main time")).toHaveCount(0);
-  }
 });

@@ -60,7 +60,10 @@ jobs:
       - run: pnpm test
         env:
           M10_TEST_REDIS_SOCKET: ${{ runner.temp }}/m10-redis.sock
-      - run: pnpm build
+      - name: Verify the preview build entry point
+        env:
+          VERCEL_ENV: preview
+        run: pnpm release:check && pnpm build
       - run: pnpm exec playwright install --with-deps chromium firefox webkit
       - run: pnpm test:e2e
       - name: Verify public artifacts, headers, production SEO and analytics
