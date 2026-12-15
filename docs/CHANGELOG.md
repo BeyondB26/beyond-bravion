@@ -1,5 +1,11 @@
 # Implementation history
 
+## 2026-12-15 · M14 release preparation
+
+- Added Vercel production configuration checks, a preview build rehearsal and read-only launch tests for the canonical domain.
+- Passed 80 local unit tests, 136 preview browser checks and 24 production-mode browser checks. The release check correctly blocked incomplete production settings.
+- Recorded the [deployment and handover steps](LAUNCH.md). Hosting, legal and provider acceptance remain open.
+
 ## 2026-12-13 · M13 release QA
 
 - Restricted form and frame destinations on public documents and verified the response headers on public, private and missing pages.

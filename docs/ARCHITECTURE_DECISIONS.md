@@ -62,3 +62,9 @@ The decorative artwork follows fine pointers at most once per animation frame. R
 Public documents restrict native form submissions to the same origin. They permit same-origin frames for the consent-controlled analytics document and Cloudflare's challenge origin for verification. Studio, private preview and the analytics document retain their dedicated framing policies. The production fixture checks the headers returned by the built application. [CSP form destinations](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Content-Security-Policy/form-action) · [Turnstile frame requirements](https://developers.cloudflare.com/turnstile/reference/content-security-policy/)
 
 Inquiry configuration, throttle-store, verification and delivery failures emit error-level events with the stage, form kind, request ID and outcome. A concurrent reservation takes the informational path. The API preserves its existing public response shape. The [QA guide](RELEASE_QA.md) describes configuring alerts and demonstrating operator receipt on staging.
+
+## M14 · Production build checks and verification
+
+The Vercel build command runs a Node 24 configuration check before the Next.js build. It reads the same Sanity settings, inquiry configuration and legal editions as the application. A preview can build without connected providers. The production check reports missing settings by purpose and omits credential values.
+
+A standalone Playwright configuration targets the approved domain for read-only smoke tests. The production-mode CI suite exercises the same checks against loopback with disconnected services, local host routing and the current legal publication records. Real inbox receipt, operator sign-off and Search Console submission are tracked separately in the [launch guide](LAUNCH.md).
