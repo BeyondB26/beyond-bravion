@@ -1,5 +1,11 @@
 # Implementation history
 
+## 2026-12-13 · M13 release QA
+
+- Restricted form and frame destinations on public documents and verified the response headers on public, private and missing pages.
+- Added synthetic server-value checks to the production build, privacy-preserving inquiry failure signals, and accessibility assertions for contact errors and receipts.
+- Added the [release evidence matrix and operations rehearsals](RELEASE_QA.md). Hosted acceptance awaits protected staging.
+
 ## 2026-12-11 · M12 responsive, motion and performance refinement
 
 - Tuned the shared hero artwork and tablet layout, reduced pointer animation work and fixed navigation reflow at enlarged text sizes.

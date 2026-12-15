@@ -47,6 +47,7 @@ beforeEach(() => {
     vi.stubEnv(name, value);
   network.mockReset();
   vi.stubGlobal("fetch", network);
+  vi.spyOn(console, "error").mockImplementation(() => {});
   vi.spyOn(console, "info").mockImplementation(() => {});
 });
 afterEach(() => {
@@ -193,6 +194,39 @@ it("fails closed on store, verification or mail outages and preserves the provid
   expect(mail).toHaveLength(2);
   expect(mail[0]?.[1]?.headers).toEqual(mail[1]?.[1]?.headers);
   expect(mail[0]?.[1]?.body).toBe(mail[1]?.[1]?.body);
+});
+it.each(["configuration", "throttle", "verification", "delivery"] as const)(
+  "emits an operator signal with an allowlisted shape for %s outages",
+  async (stage) => {
+    if (stage === "configuration") vi.stubEnv("LEAD_TEST_TO_EMAIL", "");
+    if (stage === "verification") queue({ result: 0 });
+    if (stage === "delivery") queue({ result: 0 }, pass, { result: 1 });
+    network.mockRejectedValueOnce(new Error(lead.description));
+    const response = await contact(request());
+    expect(response.status).toBe(503);
+    expect(await response.json()).toEqual({
+      ok: false,
+      code: "TEMPORARY_FAILURE",
+    });
+    expect(vi.mocked(console.error).mock.calls).toEqual([
+      [
+        "inquiry",
+        {
+          kind: "contact",
+          requestId: expect.stringMatching(/^[a-f0-9-]{36}$/),
+          outcome: "TEMPORARY_FAILURE",
+          stage,
+        },
+      ],
+    ]);
+  },
+);
+it("keeps a concurrent delivery reservation out of the outage signal", async () => {
+  queue({ result: 0 }, pass, { result: 0 });
+  const response = await contact(request());
+  expect(response.status).toBe(503);
+  expect(response.headers.get("Retry-After")).toBe("30");
+  expect(console.error).not.toHaveBeenCalled();
 });
 it("includes multiple services, budget and timeline in quote mail", () => {
   const mail = makeMail(deliveryConfig()!, "quote", {

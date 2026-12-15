@@ -29,7 +29,10 @@ test("contact preserves details on uncertain delivery and retries once with the 
   await page.goto("/contact");
   await page.getByRole("button", { name: "Verify test challenge" }).click();
   await page.getByRole("button", { name: "Send inquiry" }).click();
-  await expect(page.getByLabel("Name", { exact: true })).toBeFocused();
+  const name = page.getByRole("textbox", { name: "Name", exact: true });
+  await expect(name).toBeFocused();
+  await expect(name).toHaveAccessibleDescription("Enter your name.");
+  await expect(name).toHaveAttribute("aria-invalid", "true");
   await page.getByLabel("Name", { exact: true }).fill("Example Person");
   await page.getByLabel("Email", { exact: true }).fill("visitor@example.test");
   await page.getByLabel("Service (optional)").selectOption("seo");
@@ -46,6 +49,9 @@ test("contact preserves details on uncertain delivery and retries once with the 
   await expect(
     page.getByRole("heading", { name: "Your inquiry was accepted" }),
   ).toBeVisible();
+  await expect(
+    page.getByRole("heading", { name: "Your inquiry was accepted" }),
+  ).toBeFocused();
   expect(sent).toHaveLength(2);
   expect(sent[0]?.submissionId).toBe(sent[1]?.submissionId);
   expect(sent[0]?.service).toEqual(["seo"]);

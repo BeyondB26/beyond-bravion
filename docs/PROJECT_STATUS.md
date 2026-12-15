@@ -1,6 +1,13 @@
 # Project status
 
-**2026-12-11 · M12 implementation in review.** PR #11 merged. M13 and M14 are pending.
+**2026-12-13 · M13 implementation in review.** PR #12 merged. M14 awaits owner authorization.
+
+## M13 implementation and acceptance
+
+- Added release checks for server-only values in public build artifacts, actual HTTP headers, inquiry failure diagnostics, and accessible form errors and confirmations.
+- Local verification passed 76 unit tests, 136 preview browser checks and 15 production-mode checks. Two Redis tests require the isolated Linux socket and two Chromium-only font checks skip on the other browser engines. Both builds, frozen install, lint, formatting and typecheck passed. The dependency audit found no known vulnerabilities. The production scan checked 390 public files against 11 synthetic server-only values and found no matches.
+- The [release QA matrix](RELEASE_QA.md) maps T-01 through T-06 to evidence and gives the operator steps for notifications, application rollback and a Sanity restore.
+- The owner reconfirmed that protected staging is unavailable. Live CMS roles and publication, inbox and alert receipt, HTTPS, rollback and restore rehearsals remain open. Manual assistive-technology and device review, approved legal copy and effective dates, and post-launch field measurements also remain open.
 
 ## M12 implementation and acceptance
 
@@ -124,7 +131,7 @@ The feature branch includes the static development page and official logo, pinne
 ## Pending acceptance
 
 1. Link the approved Vercel Pro project and protect preview deployments with Vercel Authentication. Verify denial or a login challenge in a signed-out session and successful access for the reviewer. Record the URL and evidence.
-2. Review the M12 pull request and its hosted checks. The owner retains merge approval.
+2. Review the M13 pull request and its hosted checks. The owner retains merge approval.
 
 ## Outstanding owner decisions
 
