@@ -38,10 +38,10 @@ test("launch routes render on the expected host with canonical links and crawlab
     );
     expect(page.url()).toBe(baseURL + href);
     await expect(page.locator("main h1")).toBeVisible();
-    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
-      "href",
-      canonical,
-    );
+    const published = await page
+      .locator('link[rel="canonical"]')
+      .getAttribute("href");
+    expect(new URL(published ?? "").href, href).toBe(canonical);
     await expect(page.locator('meta[name="robots"]')).toHaveAttribute(
       "content",
       /^index,/,
