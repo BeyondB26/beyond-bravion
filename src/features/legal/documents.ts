@@ -1,4 +1,4 @@
-import { legalLinks } from "@/config/navigation";
+import { legalLinks } from "../../config/navigation.ts";
 
 type LegalSection = {
   heading: string;

@@ -94,6 +94,10 @@ Edit `src/config/navigation.ts` to maintain the approved link destinations. Cont
 
 Canonical pages use the approved production origin. The search and measurement guide covers CMS overrides, the sitemap, GA4 consent settings, Search Console and the production-mode test suite. [Setup and acceptance](docs/SEO_ANALYTICS.md)
 
+## Production release
+
+The [launch and handover guide](docs/LAUNCH.md) records the hosting status, deployment prerequisites and owner sign-off. Vercel runs `pnpm release:check` before building. Run `pnpm release:smoke` only when the approved build serves beyondbravion.com. It contacts the production domains directly.
+
 ## Project records
 
 - [Requirements](docs/SRS.md) and [design](docs/SDD.md) transcribe the supplied v1.0 Word documents.

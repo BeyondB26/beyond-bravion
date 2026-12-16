@@ -15,4 +15,4 @@ export const initialFaqs = [
     "Can you help after the website launches?",
     "Website maintenance covers updates, fixes, content changes and performance improvements. The scope can be agreed around your existing site.",
   ],
-];
+] as const;

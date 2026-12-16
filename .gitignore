@@ -5,17 +5,37 @@ dist/
 coverage/
 playwright-report/
 test-results/
+blob-report/
+playwright/.cache/
+.turbo/
+.cache/
+.lighthouseci/
 .env*
 !.env.example
 .vercel/
 *.pem
 *.key
+*.p12
+*.pfx
 *.tsbuildinfo
 next-env.d.ts
 *.log
 .pnpm-store/
 .DS_Store
 Thumbs.db
+desktop.ini
+*.tmp
+*.bak
+*.swp
+*.swo
+*~
 
-# Local Sanity CLI extraction and runtime state
+# Local Sanity CLI extraction, runtime state, and dataset backups
 .sanity/
+*.tar.gz
+*.ndjson
+
+# Local editor settings
+.vscode/*
+!.vscode/extensions.json
+.idea/

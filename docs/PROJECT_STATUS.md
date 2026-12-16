@@ -1,6 +1,13 @@
 # Project status
 
-**2026-12-13 · M13 implementation in review.** PR #12 merged. M14 awaits owner authorization.
+**2026-12-15 · M14 release preparation in progress.** PR #13 merged. Production is on hold.
+
+## M14 implementation and acceptance
+
+- Vercel reports the Beyond Bravion team on Hobby. The owner confirmed Pro is unavailable. The repository has no linked Vercel project. Vercel reports both beyondbravion.com and www.beyondbravion.com as misconfigured.
+- Added a production configuration check and read-only smoke tests. The disconnected rehearsal blocked production as expected with pending legal editions, missing origin settings, Sanity and inquiry configuration. The preview path passed.
+- Local checks passed the frozen install, lint, strict types, both Next.js builds, 80 unit tests, 136 preview checks and 24 production-mode checks. The two Redis tests run on Linux. The default-font regression runs on Chromium only. All 390 public artifacts passed the synthetic credential scan. The dependency audit found no known vulnerabilities. The production domain smoke tests were rehearsed on loopback.
+- Protected hosting, DNS and TLS, approved copy and dated legal documents, live Sanity publication, real form receipt, consent and measurement approval, accessibility review, alerts, backup and rollback rehearsals remain open. Search Console submission and the release tag follow verified launch. See the [launch and handover guide](LAUNCH.md).
 
 ## M13 implementation and acceptance
 
@@ -131,7 +138,7 @@ The feature branch includes the static development page and official logo, pinne
 ## Pending acceptance
 
 1. Link the approved Vercel Pro project and protect preview deployments with Vercel Authentication. Verify denial or a login challenge in a signed-out session and successful access for the reviewer. Record the URL and evidence.
-2. Review the M13 pull request and its hosted checks. The owner retains merge approval.
+2. Review the M14 pull request and its hosted checks. The owner retains merge approval.
 
 ## Outstanding owner decisions
 

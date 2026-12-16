@@ -16,8 +16,9 @@ import { SiteLink } from "@/components/shared/site-link";
 import { Code2, Fingerprint, Layers3, Search, Wrench } from "lucide-react";
 import { Container } from "@/components/shared/container";
 import { SectionHeading } from "@/components/shared/section-heading";
-import { Accordion } from "@/components/ui/accordion";
 import { EditorialMotion } from "@/components/sections/editorial-motion";
+import { FaqSection } from "@/components/sections/faq-section";
+import { ProcessSection } from "@/components/sections/process-section";
 import { quoteLink } from "@/config/navigation";
 import "./editorial.css";
 
@@ -181,27 +182,12 @@ export default async function HomePage() {
         </Container>
       </section>
 
-      <section
+      <ProcessSection
         className="home-block process-block"
-        aria-labelledby="process-title"
-      >
-        <Container>
-          <SectionHeading className="home-heading" id="process-title">
-            From brief to launch
-          </SectionHeading>
-          <ol className="home-process">
-            {studioProcess.map(([title, copy], i) => (
-              <li key={title} data-arrival="">
-                <span className="process-step" aria-hidden>
-                  0{i + 1}
-                </span>
-                <h3>{title}</h3>
-                <p>{copy}</p>
-              </li>
-            ))}
-          </ol>
-        </Container>
-      </section>
+        headingId="process-title"
+        title="From brief to launch"
+        items={studioProcess}
+      />
 
       {latest.articles.length > 0 && (
         <section className="home-block" aria-labelledby="insights-title">
@@ -218,22 +204,7 @@ export default async function HomePage() {
           </Container>
         </section>
       )}
-      {faqs.length > 0 && (
-        <section className="home-block faq-block" aria-labelledby="faq-title">
-          <Container className="services-layout">
-            <SectionHeading id="faq-title" className="home-heading">
-              Project questions
-            </SectionHeading>
-            <div data-arrival="" className="home-faq">
-              {faqs.map(([question, answer]) => (
-                <Accordion key={question} title={question}>
-                  <p>{answer}</p>
-                </Accordion>
-              ))}
-            </div>
-          </Container>
-        </section>
-      )}
+      <FaqSection className="home-block faq-block" items={faqs} />
 
       <section className="home-contact" aria-labelledby="contact-title">
         <Container data-arrival="" className="contact-layout">

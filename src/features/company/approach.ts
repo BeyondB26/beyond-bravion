@@ -11,4 +11,4 @@ export const studioProcess = [
     "Prepare for launch",
     "Check the work on real screen sizes, review the content and agree on what needs care after handover.",
   ],
-];
+] as const;

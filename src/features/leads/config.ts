@@ -1,15 +1,15 @@
 import "server-only";
 import { z } from "zod";
-import { parseSiteOrigin } from "@/lib/env/site-origin";
+import { parseSiteOrigin } from "../../lib/env/site-origin.ts";
 const configSchema = z.object({
-  siteKey: z.string().min(1),
-  turnstile: z.string().min(1),
-  resend: z.string().min(1),
+  siteKey: z.string().trim().min(1),
+  turnstile: z.string().trim().min(1),
+  resend: z.string().trim().min(1),
   from: z.email(),
   to: z.email(),
   store: z.url({ protocol: /^https$/ }),
-  storeToken: z.string().min(1),
-  key: z.string().min(32),
+  storeToken: z.string().trim().min(1),
+  key: z.string().trim().min(32),
 });
 export function deliveryConfig() {
   const result = configSchema.safeParse({

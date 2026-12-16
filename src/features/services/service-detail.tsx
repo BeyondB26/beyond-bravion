@@ -1,11 +1,10 @@
 import { SiteLink } from "@/components/shared/site-link";
-import Link from "next/link";
-
 import { ArrowRight } from "lucide-react";
 import { Container } from "@/components/shared/container";
 import { SectionHeading } from "@/components/shared/section-heading";
-import { Accordion } from "@/components/ui/accordion";
 import { EditorialMotion } from "@/components/sections/editorial-motion";
+import { FaqSection } from "@/components/sections/faq-section";
+import { ProcessSection } from "@/components/sections/process-section";
 import type { getService, getServices } from "@/sanity/lib/read";
 import { EditorialHero } from "@/components/sections/editorial-hero";
 import { quoteLink } from "@/config/navigation";
@@ -54,43 +53,13 @@ export function ServiceDetail({
           </dl>
         </Container>
       </section>
-      <section
+      <ProcessSection
         className="home-block service-process"
-        aria-labelledby="process-title"
-      >
-        <Container>
-          <SectionHeading id="process-title" className="home-heading">
-            How we work
-          </SectionHeading>
-          <ol className="home-process">
-            {service.process.map(([title, description], i) => (
-              <li key={title} data-arrival="">
-                <span className="process-step" aria-hidden>
-                  0{i + 1}
-                </span>
-                <h3>{title}</h3>
-                <p>{description}</p>
-              </li>
-            ))}
-          </ol>
-        </Container>
-      </section>
-      {service.faqs.length > 0 && (
-        <section className="home-block" aria-labelledby="faq-title">
-          <Container className="services-layout">
-            <SectionHeading id="faq-title" className="home-heading">
-              Project questions
-            </SectionHeading>
-            <div className="home-faq" data-arrival="">
-              {service.faqs.map(([question, answer]) => (
-                <Accordion key={question} title={question}>
-                  <p>{answer}</p>
-                </Accordion>
-              ))}
-            </div>
-          </Container>
-        </section>
-      )}
+        headingId="process-title"
+        title="How we work"
+        items={service.process}
+      />
+      <FaqSection items={service.faqs} />
       <section className="home-contact" aria-labelledby="contact-title">
         <Container className="contact-layout" data-arrival="">
           <div>
@@ -107,9 +76,9 @@ export function ServiceDetail({
               </SiteLink>
             )}
           </div>
-          <Link href={action.href} className="home-button bb-focus">
+          <SiteLink href={action.href} className="home-button bb-focus">
             {action.label}
-          </Link>
+          </SiteLink>
         </Container>
       </section>
       <EditorialMotion key={service.slug} />

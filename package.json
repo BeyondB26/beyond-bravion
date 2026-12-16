@@ -11,6 +11,8 @@
     "cms:baseline": "node scripts/export-sanity-baseline.mts",
     "dev": "next dev",
     "build": "next build",
+    "release:check": "node --conditions=react-server scripts/check-release.mts",
+    "release:smoke": "playwright test --config playwright.release.config.ts",
     "start": "next start",
     "lint": "eslint . --max-warnings=0",
     "typecheck": "next typegen && tsc --noEmit",
