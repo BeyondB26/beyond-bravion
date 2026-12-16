@@ -1,5 +1,5 @@
 import { services } from "@/config/navigation";
-export type Action =
+type Action =
   | "quote_start"
   | "quote_submit"
   | "generate_lead"

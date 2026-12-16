@@ -4,6 +4,7 @@ import Image from "next/image";
 import { ArrowRight } from "lucide-react";
 import { EditorialHero } from "@/components/sections/editorial-hero";
 import { EditorialMotion } from "@/components/sections/editorial-motion";
+import { ProcessSection } from "@/components/sections/process-section";
 import { Container } from "@/components/shared/container";
 import { SectionHeading } from "@/components/shared/section-heading";
 import { SiteLink } from "@/components/shared/site-link";
@@ -52,28 +53,13 @@ export default function AboutPage() {
           </div>
         </Container>
       </section>
-      <section
+      <ProcessSection
         id="approach"
         className="home-block company-approach"
-        aria-labelledby="approach-title"
-      >
-        <Container>
-          <SectionHeading id="approach-title" className="home-heading">
-            From brief to launch
-          </SectionHeading>
-          <ol className="home-process">
-            {studioProcess.map(([title, copy], i) => (
-              <li key={title} data-arrival="">
-                <span className="process-step" aria-hidden>
-                  0{i + 1}
-                </span>
-                <h3>{title}</h3>
-                <p>{copy}</p>
-              </li>
-            ))}
-          </ol>
-        </Container>
-      </section>
+        headingId="approach-title"
+        title="From brief to launch"
+        items={studioProcess}
+      />
       <section className="home-contact" aria-labelledby="project-title">
         <Container className="contact-layout" data-arrival="">
           <SectionHeading id="project-title" className="home-heading">

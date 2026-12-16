@@ -1,4 +1,4 @@
-export const apiVersion = "2025-02-19";
+const apiVersion = "2025-02-19";
 
 // Next.js inlines these public identifiers in Studio. Tokens belong only in server modules.
 export function sanityConfig() {
