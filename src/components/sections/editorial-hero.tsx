@@ -1,7 +1,7 @@
 import { HeroArtwork } from "@/components/sections/hero-artwork";
 import { SiteLink } from "@/components/shared/site-link";
 import Link from "next/link";
-import { ArrowDown, ChevronRight } from "lucide-react";
+import { ArrowDown, ArrowRight, ChevronRight } from "lucide-react";
 import { Container } from "@/components/shared/container";
 
 type HeroLink = { href: string; label: string };
@@ -48,7 +48,10 @@ export function EditorialHero({
           {action && (
             <div className="home-actions">
               <SiteLink className="home-button bb-focus" href={action.href}>
-                {action.label}
+                <span>{action.label}</span>
+                <span className="btn-badge" aria-hidden="true">
+                  <ArrowRight size={15} />
+                </span>
               </SiteLink>
               {secondaryAction && (
                 <a

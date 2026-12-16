@@ -14,18 +14,20 @@
   gap: 0.5rem;
 }
 .work-filters a {
-  padding: 0.65rem 1rem;
-  border: 1px solid var(--border);
-  border-radius: 2rem;
-  color: var(--deep-purple);
+  padding: 0.65rem 1.1rem;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  border-radius: 9999px;
+  color: #f3e6ff;
+  font-weight: 600;
 }
 .work-filters [aria-current] {
   color: white;
-  background: var(--deep-purple);
-  border-color: var(--deep-purple);
+  background: var(--brand-purple);
+  border-color: var(--brand-purple);
 }
 .work-collection {
-  background: var(--surface);
+  background: #0b0b0e;
+  color: white;
   scroll-margin-top: 6rem;
 }
 .work-grid {
@@ -46,9 +48,11 @@
   isolation: isolate;
   overflow: hidden;
   width: 100%;
-  border-radius: var(--radius);
+  border-radius: 1.25rem;
   color: white;
-  background: linear-gradient(120deg, #20102d, #350064);
+  background: linear-gradient(145deg, #171222, #120c1b);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-bottom: 4px solid var(--brand-purple);
 }
 .work-card::before,
 .work-card::after {
@@ -88,9 +92,14 @@
   flex: 1;
 }
 .work-meta {
-  font-size: 0.9rem;
-  font-weight: 550;
-  color: #ead6ff;
+  display: inline-block;
+  padding: 0.3rem 0.8rem;
+  border-radius: 9999px;
+  background: rgba(121, 11, 196, 0.35);
+  border: 1px solid rgba(190, 96, 255, 0.45);
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #f3e6ff;
 }
 .work-card h3 {
   font:
@@ -113,11 +122,24 @@
   color: white;
   padding-block: clamp(2rem, 5vw, 5rem);
 }
+.case-header .editorial-crumb,
+.case-header .home-kicker {
+  color: #e4c7ff;
+}
+.case-header .editorial-crumb svg {
+  color: var(--gold);
+}
 .case-header .home-kicker {
   margin-top: 2.5rem;
 }
+.case-header .home-kicker::before {
+  background: #be60ff;
+}
 .case-header .hero-title {
   overflow-wrap: anywhere;
+}
+.case-header .hero-title span {
+  color: white;
 }
 .case-cover img,
 .case-gallery img {

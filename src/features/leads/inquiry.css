@@ -47,11 +47,11 @@
   font-weight: 650;
 }
 .lead-panel {
-  padding: clamp(1.15rem, 3.7vw, 3rem);
+  padding: clamp(1.25rem, 3.7vw, 3rem);
   background: white;
-  border-radius: var(--radius);
-  border-top: 3px solid var(--gold);
-  box-shadow: 0 1rem 3.5rem #3500640d;
+  border-radius: 1.35rem;
+  border-top: 4px solid var(--brand-purple);
+  box-shadow: 0 1.25rem 3.5rem rgba(19, 5, 31, 0.08);
 }
 .lead-panel h2 {
   margin-bottom: 1.6rem;
@@ -185,12 +185,12 @@
   display: inline-flex;
   align-items: center;
   gap: 0.65rem;
-  border-radius: var(--radius);
-  background: var(--deep-purple);
+  border-radius: 9999px;
+  background: linear-gradient(100deg, var(--brand-purple) 15%, #6131e8 100%);
   color: white;
-  padding: 0.7rem 1.25rem;
+  padding: 0.7rem 1.5rem;
   min-height: 3rem;
-  font-weight: 600;
+  font-weight: 700;
 }
 .lead-send:disabled {
   background: #62596b;

@@ -49,24 +49,26 @@ export async function SiteShell({ children }: { children: ReactNode }) {
             href="/"
           >
             <Image
-              src={brand.logo}
+              src={brand.headerLogo}
               alt=""
-              width={48}
-              height={48}
-              sizes="48px"
+              width={861}
+              height={229}
+              sizes="(max-width: 25rem) 140px, 196px"
+              priority
             />
-            <span>{brand.name}</span>
           </Link>
-          <PrimaryNavigation services={services} />
-          <SiteLink
-            className={cn(
-              buttonVariants(),
-              "quote-link hover:bg-primary-hover",
-            )}
-            href={quoteLink.href}
-          >
-            {quoteLink.label}
-          </SiteLink>
+          <div className="header-pill">
+            <PrimaryNavigation services={services} />
+            <SiteLink
+              className={cn(
+                buttonVariants(),
+                "quote-link hover:bg-primary-hover",
+              )}
+              href={quoteLink.href}
+            >
+              {quoteLink.label}
+            </SiteLink>
+          </div>
           <PrimaryNavigation mobile services={services} />
         </Container>
       </header>
