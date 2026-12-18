@@ -1,7 +1,7 @@
 import { privacy, terms } from "../src/features/legal/documents.ts";
 import { releaseBlockers } from "./release-readiness.mts";
 
-if (process.env.VERCEL_ENV === "preview") {
+if ((process.env.APP_ENV || process.env.VERCEL_ENV) === "preview") {
   console.log("Preview build. Production acceptance checks are deferred.");
 } else {
   const blockers = releaseBlockers([privacy, terms]);

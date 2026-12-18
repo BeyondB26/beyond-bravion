@@ -101,19 +101,30 @@ export default async function HomePage() {
             </div>
           </div>
           <div className="hero-showcase">
+            <span className="hero-orb hero-orb-1" aria-hidden="true" />
+            <span className="hero-orb hero-orb-2" aria-hidden="true" />
+            <div className="hero-sticker" aria-hidden="true">
+              <Image
+                src="/home/idea-sticker.webp"
+                alt=""
+                width={225}
+                height={132}
+                sizes="190px"
+              />
+            </div>
             <HeroArtwork
-              src="/home/amethyst-fold.webp"
-              width={1440}
-              height={960}
+              src="/home/founder-hero.webp"
+              width={900}
+              height={928}
             />
-            <div className="hero-expertise-card" aria-hidden="true">
-              <p className="hero-expertise-title">Our Expertise</p>
-              <div className="hero-expertise-tags">
-                <span>Web</span>
-                <span>Brand</span>
-                <span>Social</span>
-                <span>SEO</span>
-              </div>
+            <div className="hero-expertise-badge" aria-hidden="true">
+              <Image
+                src="/home/expertise-card.webp"
+                alt=""
+                width={332}
+                height={222}
+                sizes="(max-width: 40rem) 220px, 280px"
+              />
             </div>
           </div>
         </Container>
@@ -197,13 +208,14 @@ export default async function HomePage() {
               About BeyondBravion
             </SiteLink>
           </div>
-          <div className="studio-visual-wrap">
+          <div className="studio-visual-wrap" data-arrival="">
+            <div className="studio-ring" aria-hidden="true" />
             <div className="studio-visual">
               <Image
                 src="/home/studio-materials.webp"
                 alt=""
-                width={1440}
-                height={960}
+                width={1280}
+                height={853}
                 sizes="(min-width: 800px) 48vw, 100vw"
               />
             </div>

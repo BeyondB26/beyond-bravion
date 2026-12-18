@@ -71,10 +71,13 @@ export async function submitInquiry(kind: InquiryKind, request: Request) {
     if (!config) return reply(503, "TEMPORARY_FAILURE", {}, undefined, stage);
     if (request.headers.get("origin") !== config.origin.origin)
       return reply(403, "ORIGIN");
-    const ip =
+    const ip = (
       process.env.VERCEL === "1"
-        ? request.headers.get("x-vercel-forwarded-for")?.trim()
-        : undefined;
+        ? request.headers.get("x-vercel-forwarded-for")
+        : process.env.TRUST_PROXY === "1"
+          ? request.headers.get("x-forwarded-for")?.split(",")[0]
+          : undefined
+    )?.trim();
     stage = "throttle";
     const retry = await throttle(config, ip && isIP(ip) ? ip : "shared");
     if (retry > 0) return reply(429, "RATE_LIMITED", {}, retry);

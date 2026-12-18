@@ -20,8 +20,8 @@ const edition = z.object({
 
 export function releaseBlockers(documents: readonly LegalDocument[]) {
   const issues: string[] = [];
-  if (process.env.VERCEL_ENV !== "production")
-    issues.push("Run with VERCEL_ENV=production to check production settings.");
+  if ((process.env.APP_ENV || process.env.VERCEL_ENV) !== "production")
+    issues.push("Run with APP_ENV=production to check production settings.");
   if (process.env.NEXT_PUBLIC_SITE_URL?.trim().replace(/\/$/, "") !== origin)
     issues.push("Set NEXT_PUBLIC_SITE_URL to " + origin + ".");
   for (const document of documents) {

@@ -31,11 +31,11 @@
   align-items: center;
   gap: clamp(1.75rem, 4vw, 3.5rem);
   position: relative;
-  padding-block: clamp(2.4rem, 5vw, 5rem);
+  padding-block: clamp(2rem, 4.5vw, 4.25rem);
 }
 .hero-copy {
   position: relative;
-  z-index: 1;
+  z-index: 2;
   max-width: 42rem;
 }
 .home-kicker {
@@ -133,15 +133,72 @@
 .hero-showcase {
   position: relative;
   min-width: 0;
+  display: grid;
+  justify-items: center;
+  padding-top: 1rem;
+}
+.hero-orb {
+  position: absolute;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 30%, #ff8a5b, #ff4757);
+  opacity: 0.9;
+  pointer-events: none;
+  z-index: 0;
+}
+.hero-orb-1 {
+  width: clamp(2.5rem, 4.5vw, 3.75rem);
+  height: clamp(2.5rem, 4.5vw, 3.75rem);
+  left: 6%;
+  top: 22%;
+}
+.hero-orb-2 {
+  width: clamp(3.25rem, 5.5vw, 4.75rem);
+  height: clamp(3.25rem, 5.5vw, 4.75rem);
+  right: 4%;
+  top: 32%;
+}
+.hero-sticker {
+  position: relative;
+  z-index: 3;
+  align-self: start;
+  justify-self: start;
+  margin-bottom: -1.5rem;
+  width: min(11.5rem, 48%);
+  aspect-ratio: 225 / 132;
+}
+.hero-sticker img {
+  display: block;
+  width: 100%;
+  height: 100%;
 }
 .hero-art {
   min-width: 0;
   position: relative;
+  z-index: 1;
+  pointer-events: auto;
+}
+.editorial-hero .hero-art {
   overflow: hidden;
   border-radius: 1.5rem;
   border: 1px solid rgba(121, 11, 196, 0.14);
   box-shadow: 0 24px 54px rgba(19, 5, 31, 0.13);
-  pointer-events: auto;
+}
+.home-hero:not(.editorial-hero) .hero-art {
+  width: min(100%, 30rem);
+  aspect-ratio: 900 / 928;
+}
+.home-hero:not(.editorial-hero) .hero-art::before {
+  content: "";
+  position: absolute;
+  inset: 14% 8% 4%;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(190, 96, 255, 0.22),
+    rgba(252, 234, 215, 0.45) 60%,
+    transparent 75%
+  );
+  z-index: -1;
 }
 .hero-glass img,
 .studio-visual img {
@@ -149,34 +206,23 @@
   width: 100%;
   height: auto;
 }
-.hero-expertise-card {
-  margin-top: 1rem;
-  background: var(--background);
-  border: 1px solid rgba(121, 11, 196, 0.14);
-  border-radius: 1.15rem;
-  padding: 0.85rem 1.05rem;
-  box-shadow: 0 14px 32px rgba(19, 5, 31, 0.08);
+.editorial-hero .hero-glass img {
+  object-fit: cover;
+  object-position: top;
 }
-.hero-expertise-title {
-  font-family: var(--font-space-grotesk), sans-serif;
-  font-weight: 700;
-  font-size: 0.88rem;
-  color: var(--deep-purple);
-  margin-bottom: 0.5rem;
+.hero-expertise-badge {
+  position: relative;
+  z-index: 3;
+  margin-top: -1.75rem;
+  width: min(17.5rem, 78%);
+  aspect-ratio: 332 / 222;
 }
-.hero-expertise-tags {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.45rem;
-}
-.hero-expertise-tags span {
-  font-size: 0.8rem;
-  font-weight: 650;
-  padding: 0.28rem 0.65rem;
-  border-radius: 9999px;
-  background: var(--surface);
-  color: var(--deep-purple);
-  border: 1px solid rgba(121, 11, 196, 0.16);
+.hero-expertise-badge img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 1rem;
+  box-shadow: 0 18px 34px rgba(19, 5, 31, 0.14);
 }
 .highlight-strip {
   list-style: none;
@@ -187,7 +233,7 @@
   background: var(--background);
   border: 1px solid rgba(121, 11, 196, 0.14);
   border-radius: 1.35rem;
-  box-shadow: 0 16px 40px rgba(19, 5, 31, 0.07);
+  box-shadow: 0 16px 40px rgba(19, 5, 31, 0.08);
 }
 .highlight-strip li {
   display: grid;
@@ -222,7 +268,7 @@
   display: grid;
   justify-items: center;
   gap: 0.85rem;
-  margin-bottom: clamp(2.25rem, 5vw, 3.75rem);
+  margin-bottom: clamp(2.25rem, 5vw, 4rem);
 }
 .services-head .home-heading {
   max-width: 22ch;
@@ -235,7 +281,7 @@
 .service-index {
   list-style: none;
   display: grid;
-  gap: 1.35rem;
+  gap: 1.5rem;
   grid-template-columns: minmax(0, 1fr);
 }
 .service-entry {
@@ -245,8 +291,8 @@
   text-align: center;
   gap: 1rem;
   height: 100%;
-  padding: 2.35rem 1.5rem 1.75rem;
-  border-radius: 9rem 9rem 1.35rem 1.35rem;
+  padding: 2.5rem 1.5rem 1.75rem;
+  border-radius: 9.5rem 9.5rem 1.35rem 1.35rem;
   background: linear-gradient(180deg, #1b1130 0%, #11091f 100%);
   border: 1px solid rgba(190, 96, 255, 0.2);
   color: var(--background);
@@ -255,7 +301,7 @@
 .service-icon {
   display: grid;
   place-items: center;
-  width: 3.4rem;
+  width: 3.6rem;
   aspect-ratio: 1;
   border-radius: 50%;
   background: rgba(121, 11, 196, 0.35);
@@ -282,8 +328,8 @@
   margin-top: auto;
   display: grid;
   place-items: center;
-  width: 2.5rem;
-  height: 2.5rem;
+  width: 2.6rem;
+  height: 2.6rem;
   border-radius: 50%;
   border: 1px solid rgba(255, 255, 255, 0.35);
   color: var(--background);
@@ -303,6 +349,7 @@
 .studio-block {
   background: var(--surface);
   padding-block: var(--home-gap);
+  overflow: clip;
 }
 .studio-layout {
   align-items: center;
@@ -312,7 +359,18 @@
   display: grid;
   gap: 1rem;
 }
+.studio-ring {
+  position: absolute;
+  right: -1.5rem;
+  top: -1.5rem;
+  width: 7rem;
+  height: 7rem;
+  border-radius: 50%;
+  border: 2px dashed rgba(121, 11, 196, 0.25);
+  pointer-events: none;
+}
 .studio-visual {
+  position: relative;
   border-radius: 1.35rem;
   overflow: hidden;
   aspect-ratio: 6/5;
@@ -323,6 +381,7 @@
   object-fit: cover;
 }
 .approach-card {
+  position: relative;
   background: var(--background);
   border: 1px solid rgba(121, 11, 196, 0.14);
   border-radius: 1.25rem;
@@ -508,13 +567,19 @@
 }
 @media (min-width: 50rem) {
   .hero-grid {
-    grid-template-columns: 1fr 1fr;
-    min-height: clamp(27rem, 40vw, 38rem);
+    grid-template-columns: 1.05fr 1fr;
+    min-height: clamp(29rem, 42vw, 40rem);
   }
-  .hero-expertise-card {
+  .hero-sticker {
     position: absolute;
-    left: -1.15rem;
-    bottom: 1.25rem;
+    left: -0.75rem;
+    top: 0.5rem;
+    margin-bottom: 0;
+  }
+  .hero-expertise-badge {
+    position: absolute;
+    left: -1.5rem;
+    bottom: 0.75rem;
     margin-top: 0;
   }
   .services-layout {
@@ -542,7 +607,12 @@
 @media (min-width: 64rem) {
   .service-index {
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 1.65rem;
+    gap: 1.75rem;
+    padding-block: 1rem;
+  }
+  .service-index li:nth-child(2) .service-entry,
+  .service-index li:nth-child(5) .service-entry {
+    margin-top: -1rem;
   }
 }
 @media (max-width: 49.99rem) {
@@ -581,10 +651,35 @@
     transition: transform 0.45s cubic-bezier(0.22, 0.68, 0.24, 1);
   }
   .hero-glass img {
-    animation: glass-arrive 1.15s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+    animation: glass-arrive 1.05s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+  }
+  .hero-showcase:hover .hero-sticker {
+    transform: translateY(-5px) rotate(-2deg);
+  }
+  .hero-showcase:hover .hero-expertise-badge {
+    transform: translateY(-4px);
+  }
+  .hero-showcase:hover .hero-orb-1 {
+    transform: translate3d(-4px, -8px, 0);
+  }
+  .hero-showcase:hover .hero-orb-2 {
+    transform: translate3d(5px, -10px, 0);
+  }
+  .hero-sticker,
+  .hero-expertise-badge,
+  .hero-orb {
+    transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
   }
   .home-in-view {
-    animation: home-rise 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+    animation: home-rise 0.65s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+  .service-index li:nth-child(2) .home-in-view,
+  .home-process li:nth-child(2).home-in-view {
+    animation-delay: 0.08s;
+  }
+  .service-index li:nth-child(3) .home-in-view,
+  .home-process li:nth-child(3).home-in-view {
+    animation-delay: 0.16s;
   }
   .home-process .home-in-view::before {
     animation: draw-rule 0.8s ease-out;
@@ -593,22 +688,42 @@
   .service-icon,
   .service-arrow,
   .home-button,
+  .btn-badge,
+  .home-process li,
+  .approach-card,
+  .highlight-strip,
   .studio-visual img {
     transition:
-      transform 0.35s ease,
-      border-color 0.25s ease,
-      background-color 0.25s ease,
-      color 0.25s ease;
+      transform 0.38s cubic-bezier(0.22, 1, 0.36, 1),
+      box-shadow 0.38s ease,
+      border-color 0.28s ease,
+      background-color 0.28s ease,
+      color 0.28s ease;
   }
   .service-entry:is(:hover, :focus-visible) {
+    transform: translateY(-8px);
+    box-shadow: 0 26px 52px rgba(121, 11, 196, 0.24);
+  }
+  .service-entry:is(:hover, :focus-visible) .service-icon {
+    transform: scale(1.1) rotate(-6deg);
+  }
+  .service-entry:is(:hover, :focus-visible) .service-arrow {
+    transform: translate(2px, -2px) scale(1.06);
+  }
+  .home-process li:hover {
     transform: translateY(-4px);
+    border-color: rgba(212, 155, 20, 0.48);
   }
   .home-button:is(:hover, :focus-visible) {
     transform: translateY(-2px);
     background: var(--deep-purple);
+    box-shadow: 0 16px 32px rgba(53, 0, 100, 0.28);
+  }
+  .home-button:is(:hover, :focus-visible) .btn-badge {
+    transform: translateX(3px);
   }
   .studio-visual:hover img {
-    transform: scale(1.035);
+    transform: scale(1.04);
   }
   @keyframes home-rise {
     from {
@@ -620,7 +735,7 @@
   }
   @keyframes glass-arrive {
     from {
-      transform: translateY(1rem) rotate(-2deg) scale(0.95);
+      transform: translateY(1.15rem) scale(0.95);
     }
     to {
       transform: none;

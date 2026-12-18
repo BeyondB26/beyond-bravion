@@ -32,7 +32,24 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       candidates.slice(start, start + 12).map(getPageInfo),
     );
     for (const page of pages)
-      if (page && indexable(page)) result.push({ url: absolute(page.path) });
+      if (page && indexable(page))
+        result.push({
+          url: absolute(page.path),
+          changeFrequency:
+            page.path === "/" ||
+            page.path === "/blog" ||
+            page.path === "/portfolio"
+              ? "weekly"
+              : "monthly",
+          priority:
+            page.path === "/"
+              ? 1
+              : page.path === "/services" || page.path.startsWith("/services/")
+                ? 0.9
+                : page.path === "/contact"
+                  ? 0.7
+                  : 0.8,
+        });
   }
   return result;
 }

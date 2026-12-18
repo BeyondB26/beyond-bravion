@@ -19,9 +19,7 @@ export async function InquiryPage({ kind }: { kind: InquiryKind }) {
             ? "Tell us what you want to build. Choose your services, outline the work and review your brief before sending."
             : "Have a question about working with BeyondBravion? Tell us what you have in mind."
         }
-        image={
-          quote ? "/home/studio-materials.webp" : "/home/amethyst-fold.webp"
-        }
+        image={quote ? "/home/studio-materials.webp" : "/company/privacy.webp"}
         action={{
           href: "#inquiry",
           label: quote ? "Start your brief" : "Write to the studio",

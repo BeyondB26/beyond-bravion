@@ -109,6 +109,9 @@
   overflow-wrap: anywhere;
   margin: 1.45rem 0 2.5rem;
 }
+.work-card h3:has(+ .work-description) {
+  margin-bottom: 0.75rem;
+}
 .work-destination {
   margin-top: auto;
   width: 100%;
@@ -198,10 +201,22 @@
   }
 }
 @media (prefers-reduced-motion: no-preference) {
+  .work-card,
+  .work-cover img,
   .work-card::before,
   .work-card::after,
   .work-destination svg {
-    transition: transform 0.35s ease;
+    transition:
+      transform 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+      box-shadow 0.35s ease,
+      border-color 0.3s ease;
+  }
+  .work-card:is(:focus-visible, :hover) {
+    transform: translateY(-5px);
+    box-shadow: 0 22px 44px rgba(121, 11, 196, 0.24);
+  }
+  .work-card:is(:focus-visible, :hover) .work-cover img {
+    transform: scale(1.04);
   }
   .work-card:is(:focus-visible, :hover)::before {
     transform: translateY(0.75rem) rotate(39deg);
@@ -210,13 +225,13 @@
     transform: rotate(27deg);
   }
   .work-card:is(:focus-visible, :hover) .work-destination svg {
-    transform: translate(2px, -2px);
+    transform: translate(3px, -3px);
   }
 }
 
 .work-description {
   color: #f6effa;
   line-height: 1.55;
-  margin: -1.4rem 0 1.75rem;
+  margin: 0 0 1.75rem;
   max-width: 42ch;
 }

@@ -199,6 +199,20 @@
 .lead-send:enabled:hover {
   background: var(--brand-purple);
 }
+@media (prefers-reduced-motion: no-preference) {
+  .lead-send,
+  .lead-services label {
+    transition:
+      transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+      background-color 0.22s ease,
+      border-color 0.22s ease,
+      box-shadow 0.25s ease;
+  }
+  .lead-send:enabled:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 24px rgba(121, 11, 196, 0.24);
+  }
+}
 @media (min-width: 720px) {
   .lead-layout {
     grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.5fr);

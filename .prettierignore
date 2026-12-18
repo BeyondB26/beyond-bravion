@@ -5,7 +5,6 @@ dist
 coverage
 test-results
 playwright-report
-.vercel
 pnpm-lock.yaml
 next-env.d.ts
 *.tsbuildinfo

@@ -53,7 +53,7 @@ export async function SiteShell({ children }: { children: ReactNode }) {
               alt=""
               width={861}
               height={229}
-              sizes="(max-width: 25rem) 140px, 196px"
+              sizes="(max-width: 40rem) 46vw, 336px"
               priority
             />
           </Link>

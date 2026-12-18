@@ -22,6 +22,9 @@ test("built pages and handler responses enforce their header contracts", async (
     expect(headers["permissions-policy"], path).toBe(
       "camera=(), microphone=(), geolocation=()",
     );
+    expect(headers["strict-transport-security"], path).toBe(
+      "max-age=31536000; includeSubDomains",
+    );
     const privatePreview = path === "/preview" || path === "/api/draft/enable";
     const embedded = privatePreview || path === "/analytics/frame";
     expect(headers["x-frame-options"], path).toBe(

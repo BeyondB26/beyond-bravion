@@ -9,6 +9,8 @@ type HeroProps = {
   title: string;
   intro: string;
   image: string;
+  width?: number;
+  height?: number;
   action?: HeroLink;
   parent?: HeroLink;
   secondaryAction?: HeroLink;
@@ -18,6 +20,8 @@ export function EditorialHero({
   title,
   intro,
   image,
+  width = 1280,
+  height = 853,
   action,
   parent,
   secondaryAction,
@@ -64,7 +68,7 @@ export function EditorialHero({
             </div>
           )}
         </div>
-        <HeroArtwork src={image} width={1280} height={853} />
+        <HeroArtwork src={image} width={width} height={height} />
       </Container>
     </section>
   );

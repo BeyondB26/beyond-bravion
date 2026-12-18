@@ -239,8 +239,18 @@
   }
 }
 @media (prefers-reduced-motion: no-preference) {
-  .journal-thumbnail img {
-    transition: transform 0.45s ease;
+  .journal-card,
+  .journal-thumbnail img,
+  .journal-search button,
+  .journal-pagination a {
+    transition:
+      transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+      box-shadow 0.35s ease,
+      background-color 0.25s ease;
+  }
+  .journal-card:is(:hover, :focus-visible) {
+    transform: translateY(-4px);
+    box-shadow: 0 20px 44px rgba(19, 5, 31, 0.12);
   }
   .journal-card:is(:hover, :focus-visible) img {
     transform: scale(1.035);
