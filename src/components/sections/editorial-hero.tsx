@@ -1,6 +1,5 @@
 import { HeroArtwork } from "@/components/sections/hero-artwork";
 import { SiteLink } from "@/components/shared/site-link";
-import Link from "next/link";
 import { ArrowDown, ArrowRight, ChevronRight } from "lucide-react";
 import { Container } from "@/components/shared/container";
 
@@ -31,9 +30,9 @@ export function EditorialHero({
       <Container className="hero-grid">
         <div className="hero-copy">
           <nav aria-label="Breadcrumb" className="editorial-crumb">
-            <Link className="bb-focus" href="/">
+            <SiteLink className="bb-focus" href="/">
               Home
-            </Link>
+            </SiteLink>
             <ChevronRight aria-hidden size={14} />
             {parent && (
               <>

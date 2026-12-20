@@ -11,7 +11,7 @@ export async function InquiryPage({ kind }: { kind: InquiryKind }) {
   const quote = kind === "quote";
   const settings = !quote ? await getSettings() : null;
   return (
-    <div className="agency-home">
+    <div className="agency-home inquiry-page">
       <EditorialHero
         title={quote ? "Get a Quote" : "Contact"}
         intro={

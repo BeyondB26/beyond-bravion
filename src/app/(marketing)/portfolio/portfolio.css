@@ -235,3 +235,32 @@
   margin: 0 0 1.75rem;
   max-width: 42ch;
 }
+
+.portfolio-index .hero-art {
+  --frame: 1.1rem;
+}
+.portfolio-index .hero-art::before {
+  rotate: 5deg;
+  inset: 0;
+  background: linear-gradient(125deg, #bc75ef, #510882);
+}
+.portfolio-index .hero-glass {
+  padding-top: 1.65rem;
+  background: white;
+}
+.portfolio-index .hero-glass::before {
+  content: "";
+  position: absolute;
+  top: 0.5rem;
+  left: 0.8rem;
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background: var(--brand-purple);
+  box-shadow:
+    0.85rem 0 var(--gold),
+    1.7rem 0 #dabdec;
+}
+.portfolio-index .hero-glass img {
+  aspect-ratio: 16/10;
+}

@@ -10,7 +10,20 @@ export function EditorialMotion() {
     const motion = window.matchMedia("(prefers-reduced-motion: no-preference)");
     const pointer = window.matchMedia("(hover: hover) and (pointer: fine)");
     const art = root.querySelector<HTMLElement>(".hero-art");
-    const sections = root.querySelectorAll<HTMLElement>("[data-arrival]");
+    // Observe the outer section once when headings or cards are nested.
+    const targets = [
+      "[data-arrival]",
+      ".home-heading",
+      ".studio-layout > .studio-visual",
+      ".portfolio-section-head",
+      ".document-links",
+      ".journal-related",
+      ".case-gallery > *",
+      ".lead-panel",
+    ].join(",");
+    const sections = Array.from(
+      root.querySelectorAll<HTMLElement>(targets),
+    ).filter((section) => !section.parentElement?.closest(targets));
     let observer: IntersectionObserver | undefined;
     let frame: number | undefined;
     let clientX = 0,
@@ -62,6 +75,9 @@ export function EditorialMotion() {
         (entries, current) => {
           for (const entry of entries) {
             if (!entry.isIntersecting) continue;
+            // Avoid replaying entrances near the top on reload or history restore.
+            if (entry.boundingClientRect.top > window.innerHeight * 0.55)
+              entry.target.classList.add("enter-section");
             entry.target.classList.add("home-in-view");
             current.unobserve(entry.target);
           }

@@ -2,7 +2,7 @@ import { getServices, getSettings } from "@/sanity/lib/read";
 import type { ReactNode } from "react";
 import Image from "next/image";
 import { SiteLink } from "@/components/shared/site-link";
-import Link from "next/link";
+import { ArrowUpRight } from "lucide-react";
 import { Container } from "@/components/shared/container";
 import { buttonVariants } from "@/components/ui/button";
 import { PrimaryNavigation } from "./primary-navigation";
@@ -43,7 +43,7 @@ export async function SiteShell({ children }: { children: ReactNode }) {
       </a>
       <header className="site-header">
         <Container className="header-inner">
-          <Link
+          <SiteLink
             className="brand-link bb-focus"
             aria-label="BeyondBravion home"
             href="/"
@@ -53,10 +53,10 @@ export async function SiteShell({ children }: { children: ReactNode }) {
               alt=""
               width={861}
               height={229}
-              sizes="(max-width: 40rem) 46vw, 336px"
+              sizes="(max-width: 40rem) 40vw, 224px"
               priority
             />
-          </Link>
+          </SiteLink>
           <div className="header-pill">
             <PrimaryNavigation services={services} />
             <SiteLink
@@ -66,7 +66,7 @@ export async function SiteShell({ children }: { children: ReactNode }) {
               )}
               href={quoteLink.href}
             >
-              {quoteLink.label}
+              {quoteLink.label} <ArrowUpRight aria-hidden size={17} />
             </SiteLink>
           </div>
           <PrimaryNavigation mobile services={services} />
@@ -78,12 +78,12 @@ export async function SiteShell({ children }: { children: ReactNode }) {
       <footer className="site-footer">
         <Container className="footer-grid">
           <div>
-            <Link
+            <SiteLink
               className="bb-focus inline-block font-heading text-2xl font-semibold"
               href="/"
             >
               {brand.name}
-            </Link>
+            </SiteLink>
             <p className="mt-3 max-w-[23ch] text-surface">
               {settings?.tagline ?? brand.tagline}
             </p>

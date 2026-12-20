@@ -209,3 +209,35 @@ test("200% default text size leaves the quote action, menu and content reachable
     ).toBe(width);
   }
 });
+
+test("hero layers respect motion preferences and service cards still lift after arrival", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1280, height: 820 });
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await page.goto("/");
+  const badge = page.locator(".hero-expertise-badge");
+  await expect(badge).toHaveCSS("animation-name", "float-in");
+  const card = page.locator(".service-entry").first();
+  await card.scrollIntoViewIfNeeded();
+  await expect(card).toHaveClass(/home-in-view/);
+  await card.hover();
+  await expect(card).toHaveCSS("transform", "matrix(1, 0, 0, 1, 0, -8)");
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await expect(card).toHaveCSS("transform", "none");
+  await expect(badge).toHaveCSS("animation-name", "none");
+  await expect(page.locator(".hero-sticker")).toHaveCSS(
+    "animation-name",
+    "none",
+  );
+});
+
+test("the portfolio hero follows the selected category", async ({ page }) => {
+  await page.goto("/portfolio/category/personal-websites");
+  const art = page.locator(".hero-glass img");
+  const first = page.locator(".work-cover img").first();
+  const original = (src: string) =>
+    new URL(src, "https://example.test").searchParams.get("url") ?? src;
+  const source = original((await first.getAttribute("src"))!);
+  expect(original((await art.getAttribute("src"))!)).toBe(source);
+});

@@ -14,7 +14,10 @@ import { studioProcess } from "@/features/company/approach";
 import Image from "next/image";
 import { SiteLink } from "@/components/shared/site-link";
 import {
+  ArrowDown,
   ArrowRight,
+  Compass,
+  Orbit,
   ArrowUpRight,
   Code2,
   Fingerprint,
@@ -58,9 +61,9 @@ const serviceDetails = {
 };
 
 const studioHighlights = [
-  ["Strategy First", "Goals guide every project"],
-  ["5 Core Services", "Web, brand, social, SEO & care"],
-  ["360° Digital Craft", "Cohesive identity across screens"],
+  [Compass, "Strategy First", "Goals guide every project"],
+  [Layers3, "5 Core Services", "Web, brand, social, SEO & care"],
+  [Orbit, "360° Digital Craft", "Cohesive identity across screens"],
 ] as const;
 
 export default async function HomePage() {
@@ -96,26 +99,29 @@ export default async function HomePage() {
                 </span>
               </SiteLink>
               <a className="home-text-link bb-focus" href="#services">
-                Explore services
+                Explore services <ArrowDown size={16} aria-hidden />
               </a>
             </div>
           </div>
           <div className="hero-showcase">
-            <span className="hero-orb hero-orb-1" aria-hidden="true" />
-            <span className="hero-orb hero-orb-2" aria-hidden="true" />
+            <div className="hero-orbit" aria-hidden="true">
+              <span className="hero-orb hero-orb-1" />
+              <span className="hero-orb hero-orb-2" />
+            </div>
             <div className="hero-sticker" aria-hidden="true">
               <Image
                 src="/home/idea-sticker.webp"
                 alt=""
                 width={225}
                 height={132}
-                sizes="190px"
+                sizes="(max-width: 42rem) 32vw, 176px"
               />
             </div>
             <HeroArtwork
               src="/home/founder-hero.webp"
               width={900}
               height={928}
+              sizes="(min-width: 80rem) 536px, (min-width: 42rem) 40vw, (min-width: 32rem) 432px, 83vw"
             />
             <div className="hero-expertise-badge" aria-hidden="true">
               <Image
@@ -123,15 +129,16 @@ export default async function HomePage() {
                 alt=""
                 width={332}
                 height={222}
-                sizes="(max-width: 40rem) 220px, 280px"
+                sizes="(max-width: 42rem) 44vw, (max-width: 72rem) 20vw, 248px"
               />
             </div>
           </div>
         </Container>
         <Container>
           <ul className="highlight-strip" aria-label="Studio principles">
-            {studioHighlights.map(([title, note]) => (
+            {studioHighlights.map(([Icon, title, note]) => (
               <li key={title}>
+                <Icon aria-hidden size={34} strokeWidth={1.45} />
                 <strong>{title}</strong>
                 <span>{note}</span>
               </li>
@@ -253,7 +260,7 @@ export default async function HomePage() {
           aria-labelledby="work-title"
         >
           <Container>
-            <div className="portfolio-section-head">
+            <div className="portfolio-section-head" data-arrival="">
               <div>
                 <p className="home-kicker home-kicker-light">Our portfolio</p>
                 <SectionHeading id="work-title" className="home-heading">

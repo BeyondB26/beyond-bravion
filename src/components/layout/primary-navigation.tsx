@@ -60,6 +60,11 @@ export function PrimaryNavigation({
             <details
               ref={submenu}
               className="service-disclosure"
+              data-current={
+                pathname === "/services" ||
+                pathname.startsWith("/services/") ||
+                undefined
+              }
               onBlur={(event) => {
                 if (
                   event.relatedTarget &&
