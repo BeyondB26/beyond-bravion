@@ -82,7 +82,12 @@ Tailwind 4 is configured through PostCSS and CSS theme mappings. The shadcn/ui m
 
 Use distinct credentials for local development, staging/preview and production. Only `NEXT_PUBLIC_*` values are browser-visible. The names reserved for later integrations are listed in `.env.example`. Never reuse production sender credentials or live recipients in staging or local environments.
 
-For Hostinger Node.js hosting (with Node 24.x and `main` as the production branch), set `APP_ENV=production`, `TRUST_PROXY=1`, and `NEXT_PUBLIC_SITE_URL=https://beyondbravion.com` in the production environment, install with `pnpm install --frozen-lockfile --strict-peer-dependencies`, build with `pnpm release:check && pnpm build`, and start with `pnpm start`. Keep staging/preview deployments protected with password or access control before sharing draft work.
+For Hostinger Node.js hosting (with Node 24.x and `main` as the production branch), set `APP_ENV=production`, `TRUST_PROXY=1`, `NEXT_PUBLIC_SITE_URL=https://beyondbravion.com`, and your Turnstile + Resend + Upstash Redis credentials in the production environment.
+
+- **Phase 1 deploy (CMS & Legal deferred):** Set `RELEASE_PHASE=1`, build with `pnpm release:check && pnpm build`, and start with `pnpm start`. Empty Blog and unapproved Legal links stay hidden from public navigation and `sitemap.xml` automatically until populated, while `/api/health` reports `{ ok: true, leadsReady: true, cmsConnected: false }`.
+- **Phase 2 deploy (Full Sanity CMS + Approved Legal):** Remove `RELEASE_PHASE=1`, populate Sanity credentials and approved editions in `src/features/legal/documents.ts`, and run `pnpm release:check && pnpm build`.
+
+Keep staging/preview deployments protected with password or access control before sharing draft work.
 
 ## Global layout and navigation
 

@@ -177,7 +177,6 @@
   border: 1px solid #fff;
   border-radius: 50%;
   background: linear-gradient(145deg, #ffffffa6, #eddaff77 54%, #dea9fb99);
-  box-shadow: inset -10px -12px 40px #ffffff6b;
 }
 .hero-orbit::before,
 .hero-orbit::after {
@@ -223,7 +222,6 @@
   width: clamp(0.6rem, 1.4vw, 1.35rem);
   aspect-ratio: 1;
   background: radial-gradient(circle at 30% 25%, #f8c6ff, #9837eb 46%, #350064);
-  box-shadow: 0 5px 12px #35006429;
 }
 .hero-orb-1 {
   left: 1%;
@@ -245,7 +243,6 @@
   top: 0;
   left: 0;
   width: min(11rem, 31%);
-  filter: drop-shadow(0 0.7rem 0.7rem #35006414);
 }
 .hero-sticker img,
 .hero-expertise-badge img,
@@ -771,75 +768,29 @@
   html:has(.home-hero) {
     scroll-behavior: smooth;
   }
-  @supports (animation-timeline: view()) {
-    .hero-showcase {
-      view-timeline-name: --portrait;
-    }
-    .hero-expertise-badge img,
-    .hero-sticker img {
-      animation: drift linear both;
-      animation-timeline: --portrait;
-      animation-range: exit 0% exit 100%;
-    }
-    .hero-sticker img {
-      --drift: -32%;
-    }
-    @keyframes drift {
-      to {
-        translate: 0 var(--drift, -22%);
-      }
-    }
-  }
-  @view-transition {
-    navigation: auto;
-  }
-  .site-header {
-    view-transition-name: site-header;
-  }
-  ::view-transition-group(site-header) {
-    z-index: 2;
-  }
-  ::view-transition-old(root) {
-    animation: page-out 260ms ease-in both;
-  }
-  ::view-transition-new(root) {
-    animation: page-in 420ms cubic-bezier(0.22, 1, 0.36, 1) both;
-  }
-  @keyframes page-out {
-    to {
-      opacity: 0;
-      translate: 0 -1rem;
-    }
-  }
-  @keyframes page-in {
-    from {
-      opacity: 0;
-      translate: 0 1.5rem;
-    }
-  }
   .home-hero::after {
     transform-origin: left;
     animation: draw-rule 1s var(--ease-out) backwards;
   }
   .hero-copy > :is(.home-kicker, .editorial-crumb) {
-    animation: kicker-in 750ms var(--ease-out) backwards;
+    animation: kicker-in 480ms var(--ease-out) backwards;
   }
   .hero-title span {
-    animation: home-rise 860ms var(--ease-out) backwards;
+    animation: home-rise 520ms var(--ease-out) backwards;
   }
   .hero-title span:nth-child(2) {
-    animation-delay: 90ms;
+    animation-delay: 60ms;
   }
   #home-title span:last-child::after {
     transform-origin: left;
-    animation: draw-rule 730ms 360ms var(--ease-out) backwards;
+    animation: draw-rule 480ms 200ms var(--ease-out) backwards;
   }
   .hero-intro,
   .hero-copy .home-actions {
-    animation: home-rise 800ms 150ms var(--ease-out) backwards;
+    animation: home-rise 500ms 90ms var(--ease-out) backwards;
   }
   .hero-copy .home-actions {
-    animation-delay: 220ms;
+    animation-delay: 140ms;
   }
   .hero-showcase .hero-glass,
   .portfolio-index .hero-glass,
@@ -851,19 +802,13 @@
     scale: 1.08;
   }
   .editorial-hero .hero-glass {
-    animation: unveil 950ms var(--ease-out) backwards;
-  }
-  .hero-showcase .hero-glass img {
-    animation: portrait-in 1050ms var(--ease-out) backwards;
+    animation: unveil 500ms var(--ease-out) backwards;
   }
   .hero-sticker {
-    animation: drop-in 940ms 180ms var(--ease-out) backwards;
+    animation: drop-in 520ms 100ms var(--ease-out) backwards;
   }
   .hero-expertise-badge {
-    animation: float-in 960ms 280ms var(--ease-out) backwards;
-  }
-  .hero-orbit {
-    animation: orbit-in 1400ms var(--ease-out) backwards;
+    animation: float-in 540ms 160ms var(--ease-out) backwards;
   }
   .hero-orbit,
   .hero-expertise-badge,
@@ -932,36 +877,21 @@
   }
   @keyframes unveil {
     from {
-      clip-path: inset(0 90% 0 0 round 2rem);
-    }
-    to {
-      clip-path: inset(0 -30% -30% -30% round 2rem);
-    }
-  }
-  @keyframes portrait-in {
-    from {
-      translate: 0 6%;
-      scale: 0.95;
+      opacity: 0;
+      translate: 0 1rem;
     }
   }
   @keyframes drop-in {
     from {
-      translate: 0 -35%;
-      rotate: -12deg;
+      translate: 0 -24%;
+      rotate: -8deg;
       opacity: 0;
     }
   }
   @keyframes float-in {
     from {
-      translate: -12% 25%;
-      rotate: 9deg;
-      opacity: 0;
-    }
-  }
-  @keyframes orbit-in {
-    from {
-      scale: 0.85;
-      rotate: -25deg;
+      translate: -8% 18%;
+      rotate: 6deg;
       opacity: 0;
     }
   }

@@ -1,4 +1,5 @@
 import { getServices, getSettings } from "@/sanity/lib/read";
+import { getArticlePage } from "@/sanity/lib/articles";
 import type { ReactNode } from "react";
 import Image from "next/image";
 import { SiteLink } from "@/components/shared/site-link";
@@ -8,6 +9,7 @@ import { buttonVariants } from "@/components/ui/button";
 import { PrimaryNavigation } from "./primary-navigation";
 import { brand } from "@/config/brand";
 import { primaryLinks, legalLinks, quoteLink } from "@/config/navigation";
+import { privacy, terms } from "@/features/legal/documents";
 import { cn } from "@/lib/utils";
 
 function FooterLinks({
@@ -34,8 +36,23 @@ function FooterLinks({
 }
 
 export async function SiteShell({ children }: { children: ReactNode }) {
-  const [list, settings] = await Promise.all([getServices(), getSettings()]);
+  const [list, settings, latest] = await Promise.all([
+    getServices(),
+    getSettings(),
+    getArticlePage("", "", 1),
+  ]);
   const services = list.map(({ href, label }) => ({ href, label }));
+  // Hide empty Blog and unapproved Legal links in Phase 1 until content/editions are supplied.
+  const visiblePrimary = latest.articles.length
+    ? primaryLinks
+    : primaryLinks.filter((item) => item.href !== "/blog");
+  const visibleLegal = legalLinks.filter((item) =>
+    item.href === privacy.href
+      ? Boolean(privacy.approvedEdition)
+      : item.href === terms.href
+        ? Boolean(terms.approvedEdition)
+        : false,
+  );
   return (
     <>
       <a className="skip-link bb-focus" href="#main-content">
@@ -58,7 +75,7 @@ export async function SiteShell({ children }: { children: ReactNode }) {
             />
           </SiteLink>
           <div className="header-pill">
-            <PrimaryNavigation services={services} />
+            <PrimaryNavigation services={services} links={visiblePrimary} />
             <SiteLink
               className={cn(
                 buttonVariants(),
@@ -69,7 +86,11 @@ export async function SiteShell({ children }: { children: ReactNode }) {
               {quoteLink.label} <ArrowUpRight aria-hidden size={17} />
             </SiteLink>
           </div>
-          <PrimaryNavigation mobile services={services} />
+          <PrimaryNavigation
+            mobile
+            services={services}
+            links={visiblePrimary}
+          />
         </Container>
       </header>
       <main id="main-content" tabIndex={-1}>
@@ -120,8 +141,10 @@ export async function SiteShell({ children }: { children: ReactNode }) {
           {services.length > 0 && (
             <FooterLinks title="Services" links={services} />
           )}
-          <FooterLinks title="Explore" links={primaryLinks} />
-          <FooterLinks title="Legal" links={legalLinks} />
+          <FooterLinks title="Explore" links={visiblePrimary} />
+          {visibleLegal.length > 0 && (
+            <FooterLinks title="Legal" links={visibleLegal} />
+          )}
         </Container>
       </footer>
     </>

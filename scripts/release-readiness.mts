@@ -18,28 +18,17 @@ const edition = z.object({
   revisions: z.array(z.object({ date: z.iso.date(), summary: requiredText })),
 });
 
-export function releaseBlockers(documents: readonly LegalDocument[]) {
+function environmentBlockers() {
   const issues: string[] = [];
   if ((process.env.APP_ENV || process.env.VERCEL_ENV) !== "production")
     issues.push("Run with APP_ENV=production to check production settings.");
   if (process.env.NEXT_PUBLIC_SITE_URL?.trim().replace(/\/$/, "") !== origin)
     issues.push("Set NEXT_PUBLIC_SITE_URL to " + origin + ".");
-  for (const document of documents) {
-    if (!edition.safeParse(document.approvedEdition).success)
-      issues.push(
-        document.label + " requires approved text and a valid effective date.",
-      );
-  }
-  try {
-    if (!sanityConfig())
-      issues.push("Configure the production Sanity project and dataset.");
-  } catch {
-    issues.push("Correct the Sanity project ID and dataset.");
-  }
-  for (const key of ["SANITY_API_READ_TOKEN", "SANITY_REVALIDATE_SECRET"]) {
-    if (!process.env[key]?.trim())
-      issues.push("Set " + key + " for production.");
-  }
+  return issues;
+}
+
+function leadAndAnalyticsBlockers() {
+  const issues: string[] = [];
   try {
     const config = deliveryConfig();
     if (!config)
@@ -68,4 +57,29 @@ export function releaseBlockers(documents: readonly LegalDocument[]) {
   )
     issues.push("Remove the offline measurement fixtures.");
   return issues;
+}
+
+export function phase1Blockers() {
+  return [...environmentBlockers(), ...leadAndAnalyticsBlockers()];
+}
+
+export function releaseBlockers(documents: readonly LegalDocument[]) {
+  const issues: string[] = [...environmentBlockers()];
+  for (const document of documents) {
+    if (!edition.safeParse(document.approvedEdition).success)
+      issues.push(
+        document.label + " requires approved text and a valid effective date.",
+      );
+  }
+  try {
+    if (!sanityConfig())
+      issues.push("Configure the production Sanity project and dataset.");
+  } catch {
+    issues.push("Correct the Sanity project ID and dataset.");
+  }
+  for (const key of ["SANITY_API_READ_TOKEN", "SANITY_REVALIDATE_SECRET"]) {
+    if (!process.env[key]?.trim())
+      issues.push("Set " + key + " for production.");
+  }
+  return [...issues, ...leadAndAnalyticsBlockers()];
 }
