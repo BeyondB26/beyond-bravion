@@ -17,7 +17,8 @@ test("crawl every disconnected launch URL and verify the canonical graph and exc
       ].map((el) => el.textContent),
     await sitemap.text(),
   );
-  expect(urls).toHaveLength(14);
+  expect(urls).toHaveLength(13);
+  expect(urls).not.toContain(site + "/blog");
   expect(new Set(urls).size).toBe(urls.length);
   const titles = new Set<string>(),
     descriptions = new Set<string>(),

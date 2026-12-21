@@ -9,7 +9,8 @@ if (siteOrigin.origin !== "https://beyondbravion.com")
   throw new Error(
     "Set NEXT_PUBLIC_SITE_URL to the approved canonical origin https://beyondbravion.com.",
   );
-export const indexDeployment = process.env.VERCEL_ENV === "production";
+export const indexDeployment =
+  (process.env.APP_ENV || process.env.VERCEL_ENV) === "production";
 export function absolute(path: string) {
   return new URL(path, siteOrigin).href;
 }
@@ -64,6 +65,7 @@ export function metadataFor(page: PageInfo): Metadata {
       title,
       description,
       url,
+      locale: "en_US",
       siteName: brand.name,
       images,
       ...(page.article
@@ -87,6 +89,7 @@ export function graphFor(page: PageInfo) {
         "@type": "Organization",
         "@id": org,
         name: brand.name,
+        description: brand.tagline,
         url,
         logo: absolute(brand.logo),
       },
@@ -94,6 +97,7 @@ export function graphFor(page: PageInfo) {
         "@type": "WebSite",
         "@id": absolute("/#website"),
         name: brand.name,
+        description: page.description,
         url,
         publisher: { "@id": org },
       },
@@ -121,6 +125,7 @@ export function graphFor(page: PageInfo) {
       "@type": "Service",
       url,
       name: page.label,
+      serviceType: page.label,
       description: page.description,
       provider: { "@type": "Organization", "@id": org, name: brand.name },
     });
@@ -130,10 +135,33 @@ export function graphFor(page: PageInfo) {
       headline: page.label,
       mainEntityOfPage: url,
       datePublished: page.article.publishedAt,
-      image: page.article.cover,
+      image: absolute(page.article.cover),
       author: { "@type": "Person", name: page.article.author },
       publisher: { "@type": "Organization", "@id": org, name: brand.name },
     });
+  if (page.path !== "/") {
+    const pageType =
+      page.path === "/about"
+        ? "AboutPage"
+        : page.path === "/contact"
+          ? "ContactPage"
+          : page.path === "/services" ||
+              page.path === "/portfolio" ||
+              page.path.startsWith("/portfolio/category/") ||
+              page.path === "/blog"
+            ? "CollectionPage"
+            : page.path.startsWith("/portfolio/")
+              ? "CreativeWork"
+              : "WebPage";
+    nodes.push({
+      "@type": pageType,
+      "@id": url + "#webpage",
+      url,
+      name: page.title,
+      description: page.description,
+      isPartOf: { "@id": absolute("/#website") },
+    });
+  }
   return { "@context": "https://schema.org", "@graph": nodes };
 }
 export function jsonLd(value: unknown) {

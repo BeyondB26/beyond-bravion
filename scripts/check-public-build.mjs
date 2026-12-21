@@ -19,7 +19,7 @@ const serverVariables = [
 ];
 const env = {
   ...process.env,
-  VERCEL_ENV: "production",
+  APP_ENV: "production",
   NEXT_PUBLIC_SANITY_PROJECT_ID: "",
   NEXT_PUBLIC_SANITY_DATASET: "",
   NEXT_PUBLIC_TURNSTILE_SITE_KEY: "",

@@ -7,6 +7,7 @@ type SiteLinkProps = ComponentPropsWithoutRef<"a"> & { href: string };
 export function SiteLink({ href, ...props }: SiteLinkProps) {
   // A document navigation replaces the full metadata head on editorial page changes in WebKit.
   if (
+    href === "/" ||
     href.startsWith("#") ||
     href === "/about" ||
     href === "/contact" ||

@@ -4,10 +4,12 @@ export function HeroArtwork({
   src,
   width,
   height,
+  sizes = "(min-width: 88rem) 768px, (min-width: 50rem) 55vw, (min-width: 42rem) 44vw, (min-width: 38rem) 544px, 90vw",
 }: {
   src: string;
   width: number;
   height: number;
+  sizes?: string;
 }) {
   return (
     <div className="hero-art" aria-hidden="true">
@@ -18,7 +20,7 @@ export function HeroArtwork({
           height={height}
           alt=""
           preload
-          sizes="(min-width: 88rem) 768px, (min-width: 50rem) 55vw, (min-width: 42rem) 44vw, (min-width: 38rem) 544px, 90vw"
+          sizes={sizes}
         />
       </div>
     </div>

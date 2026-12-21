@@ -9,9 +9,11 @@ import { primaryLinks } from "@/config/navigation";
 export function PrimaryNavigation({
   mobile = false,
   services,
+  links = primaryLinks,
 }: {
   mobile?: boolean;
   services: readonly { href: string; label: string }[];
+  links?: readonly { href: string; label: string }[];
 }) {
   const pathname = usePathname();
   const root = useRef<HTMLElement>(null);
@@ -54,12 +56,17 @@ export function PrimaryNavigation({
 
   const list = (
     <ul className="primary-links">
-      {primaryLinks.map(({ href, label }) => (
+      {links.map(({ href, label }) => (
         <li key={href}>
           {href === "/services" ? (
             <details
               ref={submenu}
               className="service-disclosure"
+              data-current={
+                pathname === "/services" ||
+                pathname.startsWith("/services/") ||
+                undefined
+              }
               onBlur={(event) => {
                 if (
                   event.relatedTarget &&

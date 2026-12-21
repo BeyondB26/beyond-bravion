@@ -78,11 +78,16 @@ Run a production-indexed build with analytics and provider credentials unset, th
 
 Tailwind 4 is configured through PostCSS and CSS theme mappings. The shadcn/ui manual setup uses `components.json`, the `@/*` alias and `cn` in `src/lib/utils.ts`. The eight M02 primitives and their accessibility contracts are documented in the [design system](docs/DESIGN_SYSTEM.md). Contact and Get a Quote use server-side delivery and a separate test inbox for previews. See the [inquiry setup and acceptance guide](docs/INQUIRIES.md).
 
-## Environments and protected previews
+## Environments and Hostinger deployment
 
-Use distinct credentials for local development, Vercel Preview and Production. Only `NEXT_PUBLIC_*` values are browser-visible. The names reserved for later integrations are listed in `.env.example`. Never reuse production sender credentials or live recipients in preview.
+Use distinct credentials for local development, staging/preview and production. Only `NEXT_PUBLIC_*` values are browser-visible. The names reserved for later integrations are listed in `.env.example`. Never reuse production sender credentials or live recipients in staging or local environments.
 
-In the owner-approved Vercel Pro team, link this repository as a Next.js project with Node 24.x. Use `main` as the production branch. Enable Vercel Authentication under **Settings → Deployment Protection** with coverage for preview deployments before creating or sharing the branch preview. The checked-in Vercel configuration supplies the frozen install and build commands. Verify that a signed-out private window is challenged and an authorized reviewer can load the homepage. Record that evidence and the preview URL in [project status](docs/PROJECT_STATUS.md). [Vercel Authentication documentation](https://vercel.com/docs/deployment-protection/methods-to-protect-deployments/vercel-authentication)
+For Hostinger Node.js hosting (with Node 24.x and `main` as the production branch), set `APP_ENV=production`, `TRUST_PROXY=1`, `NEXT_PUBLIC_SITE_URL=https://beyondbravion.com`, and your Turnstile + Resend + Upstash Redis credentials in the production environment.
+
+- **Phase 1 deploy (CMS & Legal deferred):** Set `RELEASE_PHASE=1`, build with `pnpm release:check && pnpm build`, and start with `pnpm start`. Empty Blog and unapproved Legal links stay hidden from public navigation and `sitemap.xml` automatically until populated, while `/api/health` reports `{ ok: true, leadsReady: true, cmsConnected: false }`.
+- **Phase 2 deploy (Full Sanity CMS + Approved Legal):** Remove `RELEASE_PHASE=1`, populate Sanity credentials and approved editions in `src/features/legal/documents.ts`, and run `pnpm release:check && pnpm build`.
+
+Keep staging/preview deployments protected with password or access control before sharing draft work.
 
 ## Global layout and navigation
 
@@ -96,7 +101,7 @@ Canonical pages use the approved production origin. The search and measurement g
 
 ## Production release
 
-The [launch and handover guide](docs/LAUNCH.md) records the hosting status, deployment prerequisites and owner sign-off. Vercel runs `pnpm release:check` before building. Run `pnpm release:smoke` only when the approved build serves beyondbravion.com. It contacts the production domains directly.
+The [launch and handover guide](docs/LAUNCH.md) records the deployment prerequisites and owner sign-off. Run `pnpm release:check && pnpm build` when preparing a production deployment on Hostinger (`APP_ENV=production`). Run `pnpm release:smoke` only when the approved build serves beyondbravion.com. It contacts the production domains directly.
 
 ## Project records
 
