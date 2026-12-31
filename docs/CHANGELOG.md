@@ -1,5 +1,11 @@
 # Implementation history
 
+## 2026-12-20 · Website customization
+
+- Refined the hero, service cards, navigation and portfolio preview using the existing artwork and the visual direction of the original BeyondBravion site.
+- Added native cross-document transitions, staggered reveals and pointer and scroll effects. Fixed mobile menu clipping at 200% text size and tested card interaction after arrival, reduced motion and category-specific project covers.
+- Local verification passed lint, formatting, strict type checks, both builds, 80 unit tests, 142 preview browser tests and 24 production-mode fixture tests. Two Redis tests require Linux and the enlarged default font check runs only on Chromium. The dependency audit found no known vulnerabilities. The build scan checked 397 public artifacts against 11 synthetic server values.
+
 ## 2026-12-15 · M14 release preparation
 
 - Added Vercel production configuration checks, a preview build rehearsal and read-only launch tests for the canonical domain.

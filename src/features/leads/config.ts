@@ -12,24 +12,22 @@ const configSchema = z.object({
   key: z.string().trim().min(32),
 });
 export function deliveryConfig() {
+  const isProduction =
+    (process.env.APP_ENV || process.env.VERCEL_ENV) === "production";
   const result = configSchema.safeParse({
     siteKey: process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY,
     turnstile: process.env.TURNSTILE_SECRET_KEY,
     resend: process.env.RESEND_API_KEY,
     from: process.env.LEAD_FROM_EMAIL,
-    to:
-      process.env.VERCEL_ENV === "production"
-        ? process.env.LEAD_TO_EMAIL
-        : process.env.LEAD_TEST_TO_EMAIL,
+    to: isProduction
+      ? process.env.LEAD_TO_EMAIL
+      : process.env.LEAD_TEST_TO_EMAIL,
     store: process.env.RATE_LIMIT_STORE_URL,
     storeToken: process.env.RATE_LIMIT_STORE_TOKEN,
     key: process.env.RATE_LIMIT_KEY_SECRET,
   });
   const origin = parseSiteOrigin(
-    process.env.LEAD_FORM_ORIGIN ||
-      (process.env.VERCEL_ENV === "preview" && process.env.VERCEL_URL
-        ? "https://" + process.env.VERCEL_URL
-        : process.env.NEXT_PUBLIC_SITE_URL),
+    process.env.LEAD_FORM_ORIGIN || process.env.NEXT_PUBLIC_SITE_URL,
   );
   return result.success && origin ? { ...result.data, origin } : null;
 }

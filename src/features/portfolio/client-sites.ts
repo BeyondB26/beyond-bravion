@@ -11,6 +11,12 @@ export const clientSites: Entry[] = [
     href: "https://thirdspacebuildcon.com/",
     category: business,
     description: "Explore Third Space’s luxury real estate projects.",
+    cover: {
+      src: "/portfolio/third-space.webp",
+      alt: "Third Space luxury real estate website",
+      width: 1280,
+      height: 800,
+    },
   },
   {
     title: "BlackCarbon Strive LLP",
@@ -19,6 +25,12 @@ export const clientSites: Entry[] = [
     category: business,
     description:
       "Discover the company’s precision industrial manufacturing work.",
+    cover: {
+      src: "/portfolio/black-carbon.webp",
+      alt: "BlackCarbon Strive LLP industrial engineering website",
+      width: 1280,
+      height: 800,
+    },
   },
   {
     title: "Tushar Patel",
@@ -27,6 +39,12 @@ export const clientSites: Entry[] = [
     category: personal,
     description:
       "Meet the entrepreneur and explore his manufacturing and sustainability ventures.",
+    cover: {
+      src: "/portfolio/tushar-patel.webp",
+      alt: "Tushar Patel personal ventures website",
+      width: 1280,
+      height: 800,
+    },
   },
   {
     title: "BuildWithKrishika",
@@ -35,5 +53,11 @@ export const clientSites: Entry[] = [
     category: personal,
     description:
       "Explore Krishika Raol’s web development services, skills and portfolio.",
+    cover: {
+      src: "/portfolio/buildwithkrishika.webp",
+      alt: "BuildWithKrishika developer portfolio website",
+      width: 1280,
+      height: 800,
+    },
   },
-].map((site) => ({ ...site, kind: "client", cover: null }));
+].map((site) => ({ ...site, kind: "client" }));

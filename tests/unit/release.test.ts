@@ -1,6 +1,9 @@
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
 import { randomUUID } from "node:crypto";
-import { releaseBlockers } from "../../scripts/release-readiness.mts";
+import {
+  phase1Blockers,
+  releaseBlockers,
+} from "../../scripts/release-readiness.mts";
 import {
   privacy,
   terms,
@@ -47,6 +50,15 @@ it("accepts complete settings with optional analytics off or configured together
   expect(releaseBlockers(approved)).toHaveLength(1);
   vi.stubEnv("ANALYTICS_CONSENT_MODE", "opt-in");
   expect(releaseBlockers(approved)).toEqual([]);
+});
+it("allows Phase 1 launch checks with lead delivery ready and CMS deferred", () => {
+  vi.stubEnv("NEXT_PUBLIC_SANITY_PROJECT_ID", "");
+  vi.stubEnv("NEXT_PUBLIC_SANITY_DATASET", "");
+  vi.stubEnv("SANITY_API_READ_TOKEN", "");
+  vi.stubEnv("SANITY_REVALIDATE_SECRET", "");
+  expect(phase1Blockers()).toEqual([]);
+  vi.stubEnv("RESEND_API_KEY", "");
+  expect(phase1Blockers()).toHaveLength(1);
 });
 it("requires an edition with readable text and a calendar date for both documents", () => {
   const invalid = { ...edition, effectiveDate: "2026-02-30" };

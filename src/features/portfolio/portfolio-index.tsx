@@ -13,15 +13,21 @@ export function PortfolioIndex({
   selected?: Entry["category"];
 }) {
   const options = categories(entries);
+  const visible = selected
+    ? entries.filter((entry) => entry.category.slug === selected.slug)
+    : entries;
+  const cover = visible.find((entry) => entry.cover)?.cover;
   return (
-    <div className="agency-home">
+    <div className="agency-home portfolio-index">
       <EditorialHero
         title={selected?.title ?? "Portfolio"}
         parent={
           selected ? { href: "/portfolio", label: "Portfolio" } : undefined
         }
         intro="Explore the websites and digital experiences in our studio’s portfolio."
-        image="/portfolio/presentation.webp"
+        image={cover?.src ?? "/portfolio/presentation.webp"}
+        width={cover?.width}
+        height={cover?.height}
         action={{ href: "#projects", label: "Explore the work" }}
       />
       <section
@@ -60,14 +66,8 @@ export function PortfolioIndex({
               </nav>
             )}
           </div>
-          {entries.length ? (
-            <ProjectCards
-              entries={
-                selected
-                  ? entries.filter((e) => e.category.slug === selected.slug)
-                  : entries
-              }
-            />
+          {visible.length ? (
+            <ProjectCards entries={visible} />
           ) : (
             <p>New projects will appear here as they are published.</p>
           )}

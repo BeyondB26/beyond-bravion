@@ -12,37 +12,37 @@ export const publicPages = {
   "/": [
     "Home",
     "BeyondBravion | Brand Design, Websites & Digital Marketing",
-    "Explore BeyondBravion’s branding, web development, social media design, SEO and website maintenance services.",
+    "BeyondBravion pairs brand identity, custom web development, social media design, SEO, and website maintenance to build cohesive digital growth.",
   ],
   "/services": [
     "Services",
     "Design, Development & Marketing Services | BeyondBravion",
-    "Compare BeyondBravion’s five services, from web development and brand identity to campaign design, SEO and ongoing website maintenance.",
+    "Compare BeyondBravion’s five services across custom web development, brand identity design, social media campaigns, SEO, and ongoing website maintenance.",
   ],
   "/portfolio": [
     "Portfolio",
     "Portfolio | BeyondBravion",
-    "Explore BeyondBravion’s client websites and published case studies.",
+    "Explore verified client websites and creative case studies designed and built by BeyondBravion across business and personal brands.",
   ],
   "/blog": [
     "Blog",
     "Blog | BeyondBravion",
-    "Practical articles on website planning, brand identity and digital content from BeyondBravion.",
+    "Read practical guides from BeyondBravion on brand strategy, custom website planning, technical SEO, and digital marketing.",
   ],
   "/about": [
     "About BeyondBravion",
     "About the Studio | BeyondBravion",
-    "Explore how BeyondBravion brings brand identity, web design and digital marketing together, from a project brief to handover.",
+    "Explore how BeyondBravion brings brand identity, custom web design, and digital marketing together from initial brief to launch and ongoing support.",
   ],
   "/contact": [
     "Contact",
     "Contact | BeyondBravion",
-    "Send a general inquiry to the BeyondBravion studio.",
+    "Contact the BeyondBravion studio to discuss brand identity, custom websites, social media design, or digital marketing support.",
   ],
   "/get-a-quote": [
     "Get a Quote",
     "Get a Quote | BeyondBravion",
-    "Build your project brief and request a quote from BeyondBravion.",
+    "Build your project brief and request a tailored quote from BeyondBravion for web development, branding, SEO, social media design, or maintenance.",
   ],
 } as const;
 export const getPageInfo = cache(
@@ -90,9 +90,9 @@ export const getPageInfo = cache(
               label: item.title,
               title: item.title + " Portfolio | BeyondBravion",
               description:
-                "Explore " +
-                item.title +
-                " projects in the BeyondBravion portfolio.",
+                "Browse " +
+                item.title.toLowerCase() +
+                " designed and developed by BeyondBravion with bespoke branding, responsive layouts, and clean performance.",
             }
           : null;
       }

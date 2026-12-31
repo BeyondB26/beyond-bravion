@@ -12,7 +12,6 @@ playwright/.cache/
 .lighthouseci/
 .env*
 !.env.example
-.vercel/
 *.pem
 *.key
 *.p12
@@ -39,3 +38,6 @@ desktop.ini
 .vscode/*
 !.vscode/extensions.json
 .idea/
+
+# Documentation
+docs/

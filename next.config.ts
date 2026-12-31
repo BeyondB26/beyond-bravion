@@ -2,6 +2,8 @@ import type { NextConfig } from "next";
 
 import { sanityConfig } from "./src/sanity/lib/config";
 const cms = sanityConfig();
+const isProduction =
+  (process.env.APP_ENV || process.env.VERCEL_ENV) === "production";
 const config: NextConfig = {
   images: {
     imageSizes: [32, 48, 64, 96, 128, 256, 384, 480, 544],
@@ -18,7 +20,7 @@ const config: NextConfig = {
   },
   poweredByHeader: false,
   async redirects() {
-    return process.env.VERCEL_ENV === "production"
+    return isProduction
       ? [
           {
             source: "/:path*",
@@ -47,16 +49,19 @@ const config: NextConfig = {
             key: "Permissions-Policy",
             value: "camera=(), microphone=(), geolocation=()",
           },
+          ...(isProduction
+            ? [
+                {
+                  key: "Strict-Transport-Security",
+                  value: "max-age=31536000; includeSubDomains",
+                },
+              ]
+            : []),
           ...framing(
             false,
             "; form-action 'self'; frame-src 'self' https://challenges.cloudflare.com",
           ),
         ],
-      },
-      {
-        source: "/:path*",
-        has: [{ type: "host", value: ".+\\.vercel\\.app" }],
-        headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }],
       },
       {
         source: "/analytics/frame",

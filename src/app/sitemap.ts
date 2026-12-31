@@ -20,11 +20,16 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       .filter((p) => p.href.startsWith("/portfolio/"))
       .map((p) => p.href),
   ]);
+  let hasArticles = false;
   for (let number = 1; ; number++) {
     const page = await getArticlePage("", "", number);
-    for (const article of page.articles) paths.add("/blog/" + article.slug);
+    for (const article of page.articles) {
+      hasArticles = true;
+      paths.add("/blog/" + article.slug);
+    }
     if (!page.hasNext) break;
   }
+  if (!hasArticles) paths.delete("/blog");
   const candidates = [...paths],
     result: MetadataRoute.Sitemap = [];
   for (let start = 0; start < candidates.length; start += 12) {
@@ -32,7 +37,24 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       candidates.slice(start, start + 12).map(getPageInfo),
     );
     for (const page of pages)
-      if (page && indexable(page)) result.push({ url: absolute(page.path) });
+      if (page && indexable(page))
+        result.push({
+          url: absolute(page.path),
+          changeFrequency:
+            page.path === "/" ||
+            page.path === "/blog" ||
+            page.path === "/portfolio"
+              ? "weekly"
+              : "monthly",
+          priority:
+            page.path === "/"
+              ? 1
+              : page.path === "/services" || page.path.startsWith("/services/")
+                ? 0.9
+                : page.path === "/contact"
+                  ? 0.7
+                  : 0.8,
+        });
   }
   return result;
 }

@@ -4,7 +4,11 @@ import { privacy, terms } from "../../src/features/legal/documents";
 
 test.use({ javaScriptEnabled: false });
 const production = "https://beyondbravion.com";
-const routes = [...primaryLinks, ...services, quoteLink];
+const routes = [
+  ...primaryLinks.filter((link) => link.href !== "/blog"),
+  ...services,
+  quoteLink,
+];
 
 test("launch routes render on the expected host with canonical links and crawlable content", async ({
   page,

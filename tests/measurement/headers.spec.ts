@@ -12,6 +12,7 @@ test("built pages and handler responses enforce their header contracts", async (
     ["/preview", 404],
     ["/api/draft/enable", 503],
     ["/api/inquiries/config", 200],
+    ["/api/health", 200],
     ["/missing-m13-page", 404],
   ] as const) {
     const response = await request.get(path);
@@ -21,6 +22,9 @@ test("built pages and handler responses enforce their header contracts", async (
     expect(headers["x-content-type-options"], path).toBe("nosniff");
     expect(headers["permissions-policy"], path).toBe(
       "camera=(), microphone=(), geolocation=()",
+    );
+    expect(headers["strict-transport-security"], path).toBe(
+      "max-age=31536000; includeSubDomains",
     );
     const privatePreview = path === "/preview" || path === "/api/draft/enable";
     const embedded = privatePreview || path === "/analytics/frame";
@@ -47,7 +51,7 @@ test("built pages and handler responses enforce their header contracts", async (
     expect(headers["referrer-policy"], path).toBe(
       embedded ? "no-referrer" : "strict-origin-when-cross-origin",
     );
-    if (embedded || path === "/api/inquiries/config")
+    if (embedded || path === "/api/inquiries/config" || path === "/api/health")
       expect(headers["cache-control"], path).toContain("no-store");
     if (embedded || path === "/studio")
       expect(headers["x-robots-tag"], path).toContain("noindex");

@@ -99,9 +99,18 @@ test("every published navigation destination resolves and missing routes return 
     .evaluateAll((links) => [
       ...new Set(links.map((link) => link.getAttribute("href"))),
     ]);
-  const destinations = [...primaryLinks, ...services, quoteLink, ...legalLinks];
+  const destinations = [
+    ...primaryLinks.filter((link) => link.href !== "/blog"),
+    ...services,
+    quoteLink,
+  ];
   expect(hrefs.sort()).toEqual(destinations.map((link) => link.href).sort());
-  for (const { href, label } of destinations) {
+  for (const { href, label } of [
+    ...primaryLinks,
+    ...services,
+    quoteLink,
+    ...legalLinks,
+  ]) {
     const res = await request.get(href);
     expect(res.status(), href).toBe(200);
     expect(await res.text()).toContain(label);

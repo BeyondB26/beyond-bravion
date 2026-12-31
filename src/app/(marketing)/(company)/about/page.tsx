@@ -24,6 +24,8 @@ export default function AboutPage() {
         title="About BeyondBravion"
         intro="Bring your identity, website and marketing together. BeyondBravion designs the visual details and builds the digital experiences behind them."
         image="/company/about.webp"
+        width={960}
+        height={800}
         action={{ href: "#approach", label: "See how we work" }}
       />
       <section className="home-block" aria-labelledby="studio-heading">

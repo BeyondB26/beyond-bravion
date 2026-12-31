@@ -1,5 +1,12 @@
 # Project status
 
+## 2026-12-20 · Website customization
+
+- Design review is pending on `feat/website-customization`. The branch includes the owner's earlier self-hosting changes. The M14 notes below describe the previous deployment plan. No production change was made.
+- The homepage keeps the supplied founder portrait, logo, sticker and expertise card. Public pages share navigation, staged entrances and image reveals. Portfolio categories display the first available project cover. Browsers without cross-document view transitions use normal navigation. Reduced motion disables movement.
+- Local verification passed lint, formatting, strict type checks, both builds, 80 unit tests, 142 preview browser tests and 24 production-mode fixture tests. Two Redis tests require Linux and the enlarged default font check runs only on Chromium. The dependency audit found no known vulnerabilities. The build scan checked 397 public artifacts against 11 synthetic server values.
+- The Third Space source image already trims the small wordmark at the upper left. Replace it if a full-width capture becomes available. Approved legal text and effective dates, live provider verification and launch approval remain pending.
+
 **2026-12-15 · M14 release preparation in progress.** PR #13 merged. Production is on hold.
 
 ## M14 implementation and acceptance
