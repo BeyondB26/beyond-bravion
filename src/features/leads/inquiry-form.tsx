@@ -39,6 +39,25 @@ const contactOrder: Field[] = [
   "description",
 ];
 const optional = new Set<Field>(["businessName", "phone", "website"]);
+const textInputs: Partial<
+  Record<Field, { type: string; autoComplete: string; maxLength: number }>
+> = {
+  name: { type: "text", autoComplete: "name", maxLength: 100 },
+  email: { type: "email", autoComplete: "email", maxLength: 254 },
+  phone: { type: "tel", autoComplete: "tel", maxLength: 30 },
+  businessName: {
+    type: "text",
+    autoComplete: "organization",
+    maxLength: 100,
+  },
+  website: { type: "url", autoComplete: "url", maxLength: 2048 },
+};
+const selectOptions: Partial<
+  Record<Field, readonly { value: string; label: string }[]>
+> = {
+  budget: budgetOptions,
+  timeline: timelineOptions,
+};
 export function InquiryForm({ kind }: { kind: InquiryKind }) {
   const quote = kind === "quote";
   const {
@@ -263,10 +282,10 @@ export function InquiryForm({ kind }: { kind: InquiryKind }) {
               </option>
             ))}
           </Select>
-        ) : name === "budget" || name === "timeline" ? (
+        ) : selectOptions[name] ? (
           <Select {...props} {...register(name)} required>
             <option value="">Choose an option</option>
-            {(name === "budget" ? budgetOptions : timelineOptions).map((o) => (
+            {selectOptions[name]!.map((o) => (
               <option key={o.value} value={o.value}>
                 {o.label}
               </option>
@@ -276,33 +295,7 @@ export function InquiryForm({ kind }: { kind: InquiryKind }) {
           <Input
             {...props}
             {...register(name)}
-            type={
-              name === "email"
-                ? "email"
-                : name === "phone"
-                  ? "tel"
-                  : name === "website"
-                    ? "url"
-                    : "text"
-            }
-            autoComplete={
-              {
-                email: "email",
-                name: "name",
-                phone: "tel",
-                businessName: "organization",
-                website: "url",
-              }[name]
-            }
-            maxLength={
-              {
-                name: 100,
-                email: 254,
-                phone: 30,
-                businessName: 100,
-                website: 2048,
-              }[name]
-            }
+            {...(textInputs[name] ?? { type: "text" })}
             required={!optional.has(name)}
           />
         )}

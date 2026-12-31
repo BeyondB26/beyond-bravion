@@ -13,16 +13,6 @@
     radial-gradient(ellipse at 68% 61%, #e0cafb 3%, transparent 55%),
     radial-gradient(ellipse at 4% 0%, #eed5fb, transparent 58%), #fcfaff;
 }
-@supports (animation-timeline: scroll()) {
-  .home-hero::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    background: var(--nav-wash);
-    mask-image: linear-gradient(black, transparent min(100%, 16rem));
-  }
-}
 .home-hero::after {
   content: "";
   position: absolute;
