@@ -17,10 +17,18 @@ export function ProcessSection({
 }) {
   return (
     <section id={id} className={className} aria-labelledby={headingId}>
-      <Container>
-        <SectionHeading id={headingId} className="home-heading">
-          {title}
-        </SectionHeading>
+      <Container className="process-layout">
+        <div className="process-intro">
+          <p className="home-kicker">Our process</p>
+          <SectionHeading id={headingId} className="home-heading">
+            {title}
+          </SectionHeading>
+          <div aria-hidden className="process-stack">
+            <span />
+            <span />
+            <span />
+          </div>
+        </div>
         <ol className="home-process">
           {items.map(([stepTitle, copy], i) => (
             <li key={stepTitle} data-arrival="">

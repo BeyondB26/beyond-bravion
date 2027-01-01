@@ -86,6 +86,15 @@ test.describe("service pages on a narrow screen", () => {
       await page
         .locator(".hero-art img")
         .evaluate((img) => (img as HTMLImageElement).decode());
+      if (href !== "/services") {
+        const imageURL = new URL(
+          await page
+            .locator(".hero-art img")
+            .evaluate((el: HTMLImageElement) => el.currentSrc),
+        );
+        expect(imageURL.searchParams.get("url")).toBe(href + ".webp");
+        expect(imageURL.searchParams.get("q")).toBe("90");
+      }
       for (const width of [1440, 1024, 768, 375, 320]) {
         await page.setViewportSize({ width, height: 800 });
         expect(

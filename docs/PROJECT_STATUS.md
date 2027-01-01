@@ -1,5 +1,12 @@
 # Project status
 
+## 2027-01-01 · Public page motion and responsive layouts
+
+- The current working tree on `codex/immersive-studio-hero` includes the owner's page updates. No deployment or legal publication was made.
+- The preview build, lint, formatting and strict type checks passed. Unit tests reported 81 passes and two skips. Chromium and WebKit reported 107 passes and one skip for the Chromium-only default font check. Firefox stopped at startup with a Windows registry error before loading the site.
+- After replacing the About, Services and Contact images, both Chromium and WebKit confirmed that the new assets decode on the intended pages. The focused browser run had 61 passes and one skip. The build, type checks, formatting, lint on the changed files and 81 unit tests passed with two unit tests skipped.
+- Review is still pending. The browser run used automated assertions without screenshots, video or traces.
+
 ## 2026-12-20 · Website customization
 
 - Design review is pending on `feat/website-customization`. The branch includes the owner's earlier self-hosting changes. The M14 notes below describe the previous deployment plan. No production change was made.

@@ -69,7 +69,7 @@ test("the tablet service hero places the artwork beside the brief and delivers a
   expect(image.candidate).toBeLessThan(image.width * image.dpr * 1.5);
   await expect(page.locator(".hero-copy .home-button")).toBeInViewport();
 });
-test("cancelled pointer movement clears its pending frame and reduced motion cancels the decorative rule", async ({
+test("cancelled pointer movement clears its pending frame and reduced motion stops the scene", async ({
   page,
 }) => {
   await page.setViewportSize({ width: 1280, height: 850 });
@@ -114,13 +114,14 @@ test("cancelled pointer movement clears its pending frame and reduced motion can
     ),
   ).toBe("");
   await page.emulateMedia({ reducedMotion: "reduce" });
-  await expect
-    .poll(() =>
-      page
-        .locator(".home-hero")
-        .evaluate((el) => getComputedStyle(el, "::after").animationName),
-    )
-    .toBe("none");
+  await expect(page.locator(".scene-model canvas")).not.toHaveAttribute(
+    "data-ready",
+    "",
+  );
+  await expect(page.locator(".scene-model .hero-glass")).toHaveCSS(
+    "transform",
+    "none",
+  );
 });
 test("short landscape navigation scrolls to the final link and restores keyboard focus on Escape", async ({
   page,
@@ -187,6 +188,18 @@ test("200% default text size leaves the quote action, menu and content reachable
       "/privacy-policy",
     ]) {
       await page.goto(path);
+      if (path === "/") {
+        await page.emulateMedia({ reducedMotion: "reduce" });
+        await page.locator(".scene-switch").click();
+        await expect(page.locator(".scene-service:visible")).toHaveCount(5);
+        const gaps = await page
+          .locator(".scene-service")
+          .evaluateAll((links) => {
+            const boxes = links.map((link) => link.getBoundingClientRect());
+            return boxes.slice(1).map((box, i) => box.top - boxes[i]!.bottom);
+          });
+        expect(Math.min(...gaps)).toBeGreaterThanOrEqual(0);
+      }
       await expect(page.locator("html")).toHaveCSS("font-size", "32px");
       await expect(page.locator(".quote-link")).toBeInViewport({ ratio: 1 });
       await expect(page.locator(".menu-trigger")).toBeInViewport({ ratio: 1 });
@@ -216,8 +229,8 @@ test("hero layers respect motion preferences and service cards still lift after 
   await page.setViewportSize({ width: 1280, height: 820 });
   await page.emulateMedia({ reducedMotion: "no-preference" });
   await page.goto("/");
-  const badge = page.locator(".hero-expertise-badge");
-  await expect(badge).toHaveCSS("animation-name", "float-in");
+  const title = page.locator("#home-title span").first();
+  await expect(title).toHaveCSS("animation-name", "scene-type");
   const card = page.locator(".service-entry").first();
   await card.scrollIntoViewIfNeeded();
   await expect(card).toHaveClass(/home-in-view/);
@@ -225,11 +238,7 @@ test("hero layers respect motion preferences and service cards still lift after 
   await expect(card).toHaveCSS("transform", "matrix(1, 0, 0, 1, 0, -8)");
   await page.emulateMedia({ reducedMotion: "reduce" });
   await expect(card).toHaveCSS("transform", "none");
-  await expect(badge).toHaveCSS("animation-name", "none");
-  await expect(page.locator(".hero-sticker")).toHaveCSS(
-    "animation-name",
-    "none",
-  );
+  await expect(title).toHaveCSS("animation-name", "none");
 });
 
 test("the portfolio hero follows the selected category", async ({ page }) => {
@@ -240,4 +249,89 @@ test("the portfolio hero follows the selected category", async ({ page }) => {
     new URL(src, "https://example.test").searchParams.get("url") ?? src;
   const source = original((await first.getAttribute("src"))!);
   expect(original((await art.getAttribute("src"))!)).toBe(source);
+});
+
+test("inner-page artwork follows scroll and stops when reduced motion is enabled", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1280, height: 840 });
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await page.goto("/services/branding");
+  const orbit = page.locator(".art-orbit");
+  await expect(orbit).toBeVisible();
+  await expect(page.locator(".scope-object")).toHaveCSS(
+    "background-image",
+    /branding\.webp/,
+  );
+  if (await page.evaluate(() => CSS.supports("animation-timeline: view()"))) {
+    const start = await orbit.evaluate((el) => getComputedStyle(el).transform);
+    await page.evaluate(() =>
+      window.scrollTo({ top: 340, behavior: "instant" }),
+    );
+    await expect
+      .poll(() => orbit.evaluate((el) => getComputedStyle(el).transform))
+      .not.toBe(start);
+  }
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  for (const selector of [
+    ".hero-art",
+    ".art-orbit",
+    ".scope-object",
+    ".hero-motif",
+  ]) {
+    await expect(page.locator(selector)).toHaveCSS("animation-name", "none");
+  }
+  await expect(page.locator(".hero-copy .home-button")).toHaveAttribute(
+    "href",
+    /service=branding/,
+  );
+});
+
+test("service cards and footer controls fit their containers", async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/services");
+  for (const width of [320, 375, 768, 800, 1024, 1440]) {
+    await page.setViewportSize({ width, height: 820 });
+    await page.evaluate(() => document.fonts.ready);
+    const clipped = await page
+      .locator(
+        ".directory-card,.directory-body,.footer-glass,.footer-signature,.footer-grid > div",
+      )
+      .evaluateAll((nodes) =>
+        nodes
+          .filter((node) => node.scrollWidth > node.clientWidth + 1)
+          .map((node) => node.className),
+      );
+    expect(clipped, "At " + width + "px").toEqual([]);
+  }
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  const card = page.locator(".directory-card").first();
+  await card.focus();
+  await expect(card.locator("h3")).toHaveCSS("color", "rgb(255, 255, 255)");
+  await page.keyboard.press("Enter");
+  await expect(page).toHaveURL(/\/services\/[a-z-]+$/);
+});
+
+test("About, Services and Contact load distinct studio illustrations", async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  for (const [path, selector, source] of [
+    ["/about", ".about-studio-wrap img", "studio-identity"],
+    ["/services", ".hero-glass img", "services-overview"],
+    ["/contact", ".hero-glass img", "contact-conversation"],
+  ] as const) {
+    await page.goto(path);
+    const artwork = page.locator(selector);
+    await artwork.scrollIntoViewIfNeeded();
+    const url = await artwork.evaluate(async (image: HTMLImageElement) => {
+      await image.decode();
+      return image.currentSrc;
+    });
+    const params = new URL(url).searchParams;
+    expect(params.get("url")).toBe("/illustrations/" + source + ".webp");
+    expect(params.get("q")).toBe("90");
+  }
 });

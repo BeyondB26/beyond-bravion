@@ -3,7 +3,7 @@ import { getArticlePage } from "@/sanity/lib/articles";
 import type { ReactNode } from "react";
 import Image from "next/image";
 import { SiteLink } from "@/components/shared/site-link";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUp, ArrowUpRight } from "lucide-react";
 import { Container } from "@/components/shared/container";
 import { buttonVariants } from "@/components/ui/button";
 import { PrimaryNavigation } from "./primary-navigation";
@@ -97,54 +97,68 @@ export async function SiteShell({ children }: { children: ReactNode }) {
         {children}
       </main>
       <footer className="site-footer">
-        <Container className="footer-grid">
-          <div>
-            <SiteLink
-              className="bb-focus inline-block font-heading text-2xl font-semibold"
-              href="/"
-            >
-              {brand.name}
-            </SiteLink>
-            <p className="mt-3 max-w-[23ch] text-surface">
-              {settings?.tagline ?? brand.tagline}
-            </p>
-            {settings?.businessEmail && (
+        <Container>
+          <div className="footer-glass">
+            <div className="footer-grid">
+              <div>
+                <SiteLink
+                  className="bb-focus inline-block font-heading text-2xl font-semibold"
+                  href="/"
+                >
+                  {brand.name}
+                </SiteLink>
+                <p className="mt-3 max-w-[23ch] text-surface">
+                  {settings?.tagline ?? brand.tagline}
+                </p>
+                {settings?.businessEmail && (
+                  <a
+                    href={`mailto:${settings.businessEmail}`}
+                    className="footer-link bb-focus"
+                  >
+                    {settings.businessEmail}
+                  </a>
+                )}
+                {settings?.phone && <p>{settings.phone}</p>}
+                {settings?.whatsapp && (
+                  <a
+                    className="footer-link bb-focus"
+                    data-whatsapp=""
+                    href={settings.whatsapp}
+                  >
+                    WhatsApp
+                  </a>
+                )}
+                {!!settings?.socialLinks?.length && (
+                  <ul>
+                    {settings.socialLinks.map(({ label, url }) => (
+                      <li key={url}>
+                        <a className="footer-link bb-focus" href={url}>
+                          {label}
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </div>
+              {services.length > 0 && (
+                <FooterLinks title="Services" links={services} />
+              )}
+              <FooterLinks title="Explore" links={visiblePrimary} />
+              {visibleLegal.length > 0 && (
+                <FooterLinks title="Legal" links={visibleLegal} />
+              )}
+            </div>
+            <div className="footer-signature">
+              <span aria-hidden="true">{brand.name}</span>
               <a
-                href={`mailto:${settings.businessEmail}`}
-                className="footer-link bb-focus"
+                className="bb-focus"
+                href="#main-content"
+                aria-label="Back to top"
               >
-                {settings.businessEmail}
+                <ArrowUp aria-hidden />
               </a>
-            )}
-            {settings?.phone && <p>{settings.phone}</p>}
-            {settings?.whatsapp && (
-              <a
-                className="footer-link bb-focus"
-                data-whatsapp=""
-                href={settings.whatsapp}
-              >
-                WhatsApp
-              </a>
-            )}
-            {!!settings?.socialLinks?.length && (
-              <ul>
-                {settings.socialLinks.map(({ label, url }) => (
-                  <li key={url}>
-                    <a className="footer-link bb-focus" href={url}>
-                      {label}
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            )}
+            </div>
           </div>
-          {services.length > 0 && (
-            <FooterLinks title="Services" links={services} />
-          )}
-          <FooterLinks title="Explore" links={visiblePrimary} />
-          {visibleLegal.length > 0 && (
-            <FooterLinks title="Legal" links={visibleLegal} />
-          )}
         </Container>
       </footer>
     </>

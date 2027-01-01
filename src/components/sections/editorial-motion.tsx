@@ -17,9 +17,15 @@ export function EditorialMotion() {
       ".studio-layout > .studio-visual",
       ".portfolio-section-head",
       ".document-links",
-      ".journal-related",
+      ".journal-related header",
       ".case-gallery > *",
-      ".lead-panel",
+      ".case-body aside",
+      ".contact-layout",
+      ".journal-prose > :is(h2,figure,blockquote)",
+      ".case-cover",
+      ".journal-cover",
+      ".legal-text section",
+      ".journal-index-head",
     ].join(",");
     const sections = Array.from(
       root.querySelectorAll<HTMLElement>(targets),

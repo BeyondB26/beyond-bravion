@@ -12,11 +12,18 @@ export function FaqSection({
 }) {
   if (items.length === 0) return null;
   return (
-    <section className={className} aria-labelledby="faq-title">
+    <section
+      className={`${className} questions-section`}
+      aria-labelledby="faq-title"
+    >
       <Container className="services-layout">
-        <SectionHeading id="faq-title" className="home-heading">
-          Project questions
-        </SectionHeading>
+        <div className="questions-intro" data-arrival="">
+          <p className="home-kicker">FAQ</p>
+          <SectionHeading id="faq-title" className="home-heading">
+            Project questions
+          </SectionHeading>
+          <div aria-hidden className="question-mark" />
+        </div>
         <div className="home-faq" data-arrival="">
           {items.map(([question, answer]) => (
             <Accordion key={question} title={question}>

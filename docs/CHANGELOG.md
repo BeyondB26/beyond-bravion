@@ -1,5 +1,13 @@
 # Implementation history
 
+## 2027-01-01 · Public page motion and responsive layouts
+
+- Added distinct WebP illustrations for the About studio section, Services overview and Contact hero. Get a Quote and Privacy retain their existing images.
+- Linked the five inner disks in the homepage exploded view to the published services. The two end caps stay decorative. Links use the poster projection when motion or WebGL is unavailable.
+- Replaced the five images under `public/services` with original 1536 × 1024 WebP illustrations. Service cards and detail pages use higher quality responsive image variants.
+- Extended the homepage lighting and scroll effects to service pages, the studio story, portfolio, blog and inquiry pages. Kept the owner's section designs and glass footer. Home and Services now share one principles component.
+- Added coverage for inner-page scroll motion, live reduced-motion preferences, keyboard navigation and card and footer sizing at six widths.
+
 ## 2026-12-20 · Website customization
 
 - Refined the hero, service cards, navigation and portfolio preview using the existing artwork and the visual direction of the original BeyondBravion site.

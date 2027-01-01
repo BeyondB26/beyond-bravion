@@ -1,6 +1,7 @@
 import { SectionHeading } from "@/components/shared/section-heading";
 import Image from "next/image";
 import { PortableText } from "next-sanity";
+import { ContactBand } from "@/components/sections/contact-band";
 import { ChevronRight } from "lucide-react";
 import { Container } from "@/components/shared/container";
 import { SiteLink } from "@/components/shared/site-link";
@@ -98,9 +99,12 @@ export function ArticleDetail({
       <section className="journal-related" aria-labelledby="next-read">
         <Container>
           <div className="portfolio-section-head">
-            <SectionHeading id="next-read" className="home-heading">
-              {related.length ? "Related articles" : "More from the studio"}
-            </SectionHeading>
+            <div>
+              <p className="home-kicker">Keep reading</p>
+              <SectionHeading id="next-read" className="home-heading">
+                {related.length ? "Related articles" : "More from the studio"}
+              </SectionHeading>
+            </div>
             <SiteLink className="home-text-link bb-focus" href="/blog">
               All articles
             </SiteLink>
@@ -114,16 +118,11 @@ export function ArticleDetail({
           )}
         </Container>
       </section>
-      <section className="home-contact" aria-labelledby="article-contact">
-        <Container className="contact-layout">
-          <SectionHeading id="article-contact" className="home-heading">
-            Planning your next project?
-          </SectionHeading>
-          <SiteLink className="home-button bb-focus" href="/get-a-quote">
-            Discuss your brief
-          </SiteLink>
-        </Container>
-      </section>
+      <ContactBand
+        headingId="article-contact"
+        title="Planning your next project?"
+        actionLabel="Discuss your brief"
+      />
       <EditorialMotion />
     </article>
   );
