@@ -69,7 +69,7 @@ test("the tablet service hero places the artwork beside the brief and delivers a
   expect(image.candidate).toBeLessThan(image.width * image.dpr * 1.5);
   await expect(page.locator(".hero-copy .home-button")).toBeInViewport();
 });
-test("cancelled pointer movement clears its pending frame and reduced motion cancels the decorative rule", async ({
+test("cancelled pointer movement clears its pending frame and reduced motion stops the scene", async ({
   page,
 }) => {
   await page.setViewportSize({ width: 1280, height: 850 });
@@ -114,13 +114,14 @@ test("cancelled pointer movement clears its pending frame and reduced motion can
     ),
   ).toBe("");
   await page.emulateMedia({ reducedMotion: "reduce" });
-  await expect
-    .poll(() =>
-      page
-        .locator(".home-hero")
-        .evaluate((el) => getComputedStyle(el, "::after").animationName),
-    )
-    .toBe("none");
+  await expect(page.locator(".scene-model canvas")).not.toHaveAttribute(
+    "data-ready",
+    "",
+  );
+  await expect(page.locator(".scene-model .hero-glass")).toHaveCSS(
+    "transform",
+    "none",
+  );
 });
 test("short landscape navigation scrolls to the final link and restores keyboard focus on Escape", async ({
   page,
@@ -216,8 +217,8 @@ test("hero layers respect motion preferences and service cards still lift after 
   await page.setViewportSize({ width: 1280, height: 820 });
   await page.emulateMedia({ reducedMotion: "no-preference" });
   await page.goto("/");
-  const badge = page.locator(".hero-expertise-badge");
-  await expect(badge).toHaveCSS("animation-name", "float-in");
+  const title = page.locator("#home-title span").first();
+  await expect(title).toHaveCSS("animation-name", "scene-type");
   const card = page.locator(".service-entry").first();
   await card.scrollIntoViewIfNeeded();
   await expect(card).toHaveClass(/home-in-view/);
@@ -225,11 +226,7 @@ test("hero layers respect motion preferences and service cards still lift after 
   await expect(card).toHaveCSS("transform", "matrix(1, 0, 0, 1, 0, -8)");
   await page.emulateMedia({ reducedMotion: "reduce" });
   await expect(card).toHaveCSS("transform", "none");
-  await expect(badge).toHaveCSS("animation-name", "none");
-  await expect(page.locator(".hero-sticker")).toHaveCSS(
-    "animation-name",
-    "none",
-  );
+  await expect(title).toHaveCSS("animation-name", "none");
 });
 
 test("the portfolio hero follows the selected category", async ({ page }) => {

@@ -20,6 +20,7 @@ export function PortfolioIndex({
   return (
     <div className="agency-home portfolio-index">
       <EditorialHero
+        motif="web-development"
         title={selected?.title ?? "Portfolio"}
         parent={
           selected ? { href: "/portfolio", label: "Portfolio" } : undefined

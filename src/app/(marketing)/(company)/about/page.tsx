@@ -21,6 +21,7 @@ export default function AboutPage() {
     <div className="agency-home about-page">
       <PageData path={"/about"} />
       <EditorialHero
+        motif="branding"
         title="About BeyondBravion"
         intro="Bring your identity, website and marketing together. BeyondBravion designs the visual details and builds the digital experiences behind them."
         image="/company/about.webp"

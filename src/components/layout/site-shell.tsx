@@ -3,7 +3,7 @@ import { getArticlePage } from "@/sanity/lib/articles";
 import type { ReactNode } from "react";
 import Image from "next/image";
 import { SiteLink } from "@/components/shared/site-link";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUp, ArrowUpRight } from "lucide-react";
 import { Container } from "@/components/shared/container";
 import { buttonVariants } from "@/components/ui/button";
 import { PrimaryNavigation } from "./primary-navigation";
@@ -145,6 +145,12 @@ export async function SiteShell({ children }: { children: ReactNode }) {
           {visibleLegal.length > 0 && (
             <FooterLinks title="Legal" links={visibleLegal} />
           )}
+        </Container>
+        <Container className="footer-signature">
+          <span aria-hidden="true">{brand.name}</span>
+          <a className="bb-focus" href="#main-content" aria-label="Back to top">
+            <ArrowUp aria-hidden />
+          </a>
         </Container>
       </footer>
     </>

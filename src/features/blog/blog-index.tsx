@@ -23,6 +23,7 @@ export function BlogIndex({ articles, categories, hasNext, filters }: Props) {
   return (
     <div className="agency-home">
       <EditorialHero
+        motif="seo"
         title="Blog"
         intro="Notes on planning a website, shaping a brand and creating the content that brings both to life."
         image="/blog/journal.webp"

@@ -24,6 +24,7 @@ export function ServiceDetail({
   return (
     <div className="agency-home service-pages">
       <EditorialHero
+        motif={service.slug}
         parent={{ href: "/services", label: "Services" }}
         secondaryAction={{ href: "#deliverables", label: "Explore the scope" }}
         title={service.label}

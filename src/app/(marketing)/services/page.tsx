@@ -19,6 +19,7 @@ export default async function ServicesPage() {
     <div className="agency-home service-pages">
       <PageData path={"/services"} />
       <EditorialHero
+        motif="social-media-design"
         title="Services"
         intro="From the identity on your first business card to the site your customers use every day, find the right starting point for your project."
         image="/home/studio-materials.webp"
@@ -53,6 +54,14 @@ export default async function ServicesPage() {
                     />
                   </div>
                   <div className="directory-copy">
+                    <Image
+                      className="directory-symbol"
+                      alt=""
+                      src={`/studio/${service.slug}.webp`}
+                      width={384}
+                      height={384}
+                      unoptimized
+                    />
                     <div>
                       <h3>{service.label}</h3>
                       <p>{service.summary}</p>

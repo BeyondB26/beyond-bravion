@@ -104,7 +104,13 @@ test("every published navigation destination resolves and missing routes return 
     ...services,
     quoteLink,
   ];
-  expect(hrefs.sort()).toEqual(destinations.map((link) => link.href).sort());
+  expect(hrefs.sort()).toEqual(
+    ["#main-content", ...destinations.map((link) => link.href)].sort(),
+  );
+  await expect(page.getByRole("link", { name: "Back to top" })).toHaveAttribute(
+    "href",
+    "#main-content",
+  );
   for (const { href, label } of [
     ...primaryLinks,
     ...services,

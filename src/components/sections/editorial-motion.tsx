@@ -20,6 +20,12 @@ export function EditorialMotion() {
       ".journal-related",
       ".case-gallery > *",
       ".lead-panel",
+      ".contact-layout",
+      ".journal-prose > :is(h2,figure,blockquote)",
+      ".case-cover",
+      ".journal-cover",
+      ".legal-text section",
+      ".journal-index-head",
     ].join(",");
     const sections = Array.from(
       root.querySelectorAll<HTMLElement>(targets),

@@ -5,6 +5,7 @@ import { Container } from "@/components/shared/container";
 
 type HeroLink = { href: string; label: string };
 type HeroProps = {
+  motif?: string;
   title: string;
   intro: string;
   image: string;
@@ -16,6 +17,7 @@ type HeroProps = {
 };
 
 export function EditorialHero({
+  motif = "orbit",
   title,
   intro,
   image,
@@ -27,6 +29,9 @@ export function EditorialHero({
 }: HeroProps) {
   return (
     <section className="home-hero editorial-hero" aria-labelledby="page-title">
+      <div className="editorial-type" aria-hidden="true">
+        {parent?.label ?? title}
+      </div>
       <Container className="hero-grid">
         <div className="hero-copy">
           <nav aria-label="Breadcrumb" className="editorial-crumb">
@@ -67,7 +72,7 @@ export function EditorialHero({
             </div>
           )}
         </div>
-        <HeroArtwork src={image} width={width} height={height} />
+        <HeroArtwork src={image} width={width} height={height} motif={motif} />
       </Container>
     </section>
   );

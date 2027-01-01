@@ -13,6 +13,7 @@ export async function InquiryPage({ kind }: { kind: InquiryKind }) {
   return (
     <div className="agency-home inquiry-page">
       <EditorialHero
+        motif="contact"
         title={quote ? "Get a Quote" : "Contact"}
         intro={
           quote

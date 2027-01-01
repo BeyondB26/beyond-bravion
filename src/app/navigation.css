@@ -1,6 +1,6 @@
 html {
   --header-height: 4.75rem;
-  --nav-wash: linear-gradient(90deg, #efd9fb, #f6e5f9 45%, #ffe4d8);
+  --nav-wash: linear-gradient(90deg, #f9f6ff, #eee5ff, #f6efff);
   scroll-padding-top: calc(var(--header-height) + 0.5rem);
 }
 .site-header {
@@ -152,10 +152,82 @@ html {
   transform: none;
 }
 .site-footer {
-  background: #0b0b0e;
+  background:
+    radial-gradient(ellipse at 50% 125%, #580a91, transparent 62%),
+    var(--midnight);
   color: var(--background);
   padding-block: clamp(2.75rem, 5vw, 5rem);
-  border-top: 3px solid var(--brand-purple);
+  border-top: 1px solid var(--gold);
+}
+body:has(.agency-home) .site-header {
+  background: #f9f6ff;
+  box-shadow: none;
+  border-bottom: 1px solid #35155e14;
+}
+body:has(.agency-home) .header-pill {
+  background: none;
+  border: 0;
+  box-shadow: none;
+  padding: 0;
+  gap: clamp(1.4rem, 4vw, 5rem);
+}
+body:has(.agency-home) .desktop-nav .primary-links {
+  gap: clamp(0.2rem, 1.65vw, 2rem);
+}
+body:has(.agency-home) .quote-link {
+  background: var(--midnight);
+  color: white;
+}
+body:has(.agency-home) .quote-link:hover {
+  background: var(--deep-purple);
+}
+
+.footer-signature {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-top: clamp(2rem, 4vw, 4rem);
+  padding-top: clamp(1.5rem, 4vw, 4rem);
+  border-top: 1px solid #ffffff38;
+}
+.footer-signature span {
+  font:
+    700 min(11vw, 150px)/1.15 var(--font-space-grotesk),
+    sans-serif;
+  letter-spacing: -0.075em;
+  user-select: none;
+  color: #edd9ff;
+}
+@media (forced-colors: none) {
+  .footer-signature span {
+    background: linear-gradient(165deg, #fff 18%, #e3caff 55%, #b478ec 85%);
+    background-clip: text;
+    color: transparent;
+  }
+}
+.footer-signature a {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: clamp(44px, 6vw, 80px);
+  aspect-ratio: 1;
+  color: var(--midnight);
+  background: #ffda84;
+  border-radius: 50%;
+}
+.footer-signature a:hover {
+  background: white;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .footer-signature a {
+    transition:
+      transform 0.35s ease,
+      background-color 0.35s ease;
+  }
+  .footer-signature a:is(:focus-visible, :hover) {
+    transform: translateY(-5px);
+  }
 }
 .footer-grid {
   display: grid;

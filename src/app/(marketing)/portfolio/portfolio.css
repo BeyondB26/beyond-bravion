@@ -26,7 +26,6 @@
   border-color: var(--brand-purple);
 }
 .work-collection {
-  background: #0b0b0e;
   color: white;
   scroll-margin-top: 6rem;
 }
@@ -48,36 +47,39 @@
   isolation: isolate;
   overflow: hidden;
   width: 100%;
-  border-radius: 1.25rem;
+
+  border-radius: 1.7rem;
   color: white;
-  background: linear-gradient(145deg, #171222, #120c1b);
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  border-bottom: 4px solid var(--brand-purple);
-}
-.work-card::before,
-.work-card::after {
-  content: "";
-  pointer-events: none;
-  position: absolute;
-  z-index: -1;
-  right: -4rem;
-  top: -7rem;
-  width: 17rem;
-  height: 17rem;
-  border: 1px solid #c8aad755;
-  transform: rotate(33deg);
-}
-.work-card::after {
-  right: -6rem;
-  top: -5rem;
-  border-color: #d49b1460;
+  background: linear-gradient(150deg, #71429d85, #221330 57%);
+  border: 1px solid #e6d4ff40;
 }
 .work-grid li:nth-child(even) .work-card {
-  background: linear-gradient(135deg, #160d22, #372c42);
+  background: linear-gradient(215deg, #98764275, #21102e 58%);
 }
 .work-cover {
+  position: relative;
+  margin: clamp(1rem, 2.3vw, 2rem) clamp(1rem, 2.3vw, 2rem) 0;
+  background: #f6f1ff;
+  border-radius: 1rem;
+  border: 1px solid white;
+  padding-top: 1.45rem;
+  box-shadow: 0 1rem 2rem #0a001d4f;
   aspect-ratio: 16/10;
   overflow: hidden;
+}
+.work-cover::before {
+  content: "";
+  position: absolute;
+  top: 0.5rem;
+  left: 0.85rem;
+  width: 0.42rem;
+  height: 0.42rem;
+  border-radius: 50%;
+  background: #790bc4;
+  box-shadow:
+    0.75rem 0 var(--gold),
+    1.5rem 0 #c7a2dd;
+  z-index: 1;
 }
 .work-cover img {
   width: 100%;
@@ -121,7 +123,9 @@
   font-size: 0.94rem;
 }
 .case-header {
-  background: var(--midnight);
+  background:
+    radial-gradient(ellipse at 90% 16%, #43077a, transparent 58%),
+    var(--midnight);
   color: white;
   padding-block: clamp(2rem, 5vw, 5rem);
 }
@@ -203,8 +207,6 @@
 @media (prefers-reduced-motion: no-preference) {
   .work-card,
   .work-cover img,
-  .work-card::before,
-  .work-card::after,
   .work-destination svg {
     transition:
       transform 0.4s cubic-bezier(0.22, 1, 0.36, 1),
@@ -217,12 +219,6 @@
   }
   .work-card:is(:focus-visible, :hover) .work-cover img {
     transform: scale(1.04);
-  }
-  .work-card:is(:focus-visible, :hover)::before {
-    transform: translateY(0.75rem) rotate(39deg);
-  }
-  .work-card:is(:focus-visible, :hover)::after {
-    transform: rotate(27deg);
   }
   .work-card:is(:focus-visible, :hover) .work-destination svg {
     transform: translate(3px, -3px);

@@ -1,4 +1,4 @@
-import { HeroArtwork } from "@/components/sections/hero-artwork";
+import { StudioScene } from "@/components/sections/studio-scene";
 import { pageMetadata } from "@/lib/seo/pages";
 import { PageData } from "@/lib/seo/page-data";
 import { getArticlePage } from "@/sanity/lib/articles";
@@ -19,11 +19,7 @@ import {
   Compass,
   Orbit,
   ArrowUpRight,
-  Code2,
-  Fingerprint,
   Layers3,
-  Search,
-  Wrench,
 } from "lucide-react";
 import { Container } from "@/components/shared/container";
 import { SectionHeading } from "@/components/shared/section-heading";
@@ -32,6 +28,7 @@ import { FaqSection } from "@/components/sections/faq-section";
 import { ProcessSection } from "@/components/sections/process-section";
 import { quoteLink } from "@/config/navigation";
 import "./editorial.css";
+import "./studio-scene.css";
 
 export async function generateMetadata() {
   return pageMetadata("/");
@@ -39,23 +36,18 @@ export async function generateMetadata() {
 
 const serviceDetails = {
   "/services/web-development": {
-    icon: Code2,
     copy: "Responsive business websites, landing pages and online stores.",
   },
   "/services/branding": {
-    icon: Fingerprint,
     copy: "Logos, color palettes and typography that give your business a recognizable identity.",
   },
   "/services/social-media-design": {
-    icon: Layers3,
     copy: "Campaign artwork, carousels and reusable templates for your social channels.",
   },
   "/services/seo": {
-    icon: Search,
     copy: "Technical audits, on-page improvements and clearer paths to your content.",
   },
   "/services/website-maintenance": {
-    icon: Wrench,
     copy: "Updates, fixes and ongoing care for the site you already have.",
   },
 };
@@ -79,63 +71,37 @@ export default async function HomePage() {
   return (
     <div className="agency-home">
       <PageData path={"/"} />
-      <section className="home-hero" aria-labelledby="home-title">
-        <Container className="hero-grid">
-          <div className="hero-copy">
-            <p className="home-kicker">Digital growth &amp; creative studio</p>
-            <h1 id="home-title" className="hero-title">
-              <span>Brand identity.</span> <span>Web design.</span>
-            </h1>
-            <p className="hero-intro">
-              Bring your identity, website and marketing together. BeyondBravion
-              designs the visual details and builds the digital experiences
-              behind them.
-            </p>
-            <div className="home-actions">
-              <SiteLink className="home-button bb-focus" href={quoteLink.href}>
-                <span>Discuss your project</span>
-                <span className="btn-badge" aria-hidden="true">
-                  <ArrowRight size={15} />
-                </span>
-              </SiteLink>
-              <a className="home-text-link bb-focus" href="#services">
-                Explore services <ArrowDown size={16} aria-hidden />
-              </a>
-            </div>
+      <StudioScene>
+        <div className="hero-copy scene-copy">
+          <p className="home-kicker">Digital growth &amp; creative studio</p>
+          <h1 id="home-title" className="hero-title">
+            <span>Brand identity.</span> <span>Web design.</span>
+          </h1>
+          <p className="hero-intro">
+            Bring your identity, website and marketing together. BeyondBravion
+            designs the visual details and builds the digital experiences behind
+            them.
+          </p>
+          <div className="home-actions">
+            <SiteLink className="home-button bb-focus" href={quoteLink.href}>
+              <span>Discuss your project</span>
+              <span className="btn-badge" aria-hidden="true">
+                <ArrowRight size={15} />
+              </span>
+            </SiteLink>
+            <a className="home-text-link bb-focus" href="#services">
+              Explore services <ArrowDown size={16} aria-hidden />
+            </a>
           </div>
-          <div className="hero-showcase">
-            <div className="hero-orbit" aria-hidden="true">
-              <span className="hero-orb hero-orb-1" />
-              <span className="hero-orb hero-orb-2" />
-            </div>
-            <div className="hero-sticker" aria-hidden="true">
-              <Image
-                src="/home/idea-sticker.webp"
-                alt=""
-                width={225}
-                height={132}
-                sizes="(max-width: 42rem) 32vw, 176px"
-              />
-            </div>
-            <HeroArtwork
-              src="/home/founder-hero.webp"
-              width={900}
-              height={928}
-              sizes="(min-width: 80rem) 536px, (min-width: 42rem) 40vw, (min-width: 32rem) 432px, 83vw"
-            />
-            <div className="hero-expertise-badge" aria-hidden="true">
-              <Image
-                src="/home/expertise-card.webp"
-                alt=""
-                width={332}
-                height={222}
-                sizes="(max-width: 42rem) 44vw, (max-width: 72rem) 20vw, 248px"
-              />
-            </div>
-          </div>
-        </Container>
+        </div>
+      </StudioScene>
+      <div className="studio-principles">
         <Container>
-          <ul className="highlight-strip" aria-label="Studio principles">
+          <ul
+            className="highlight-strip"
+            data-arrival=""
+            aria-label="Studio principles"
+          >
             {studioHighlights.map(([Icon, title, note]) => (
               <li key={title}>
                 <Icon aria-hidden size={34} strokeWidth={1.45} />
@@ -145,7 +111,7 @@ export default async function HomePage() {
             ))}
           </ul>
         </Container>
-      </section>
+      </div>
 
       <section
         id="services"
@@ -154,21 +120,25 @@ export default async function HomePage() {
       >
         <Container>
           <div data-arrival="" className="services-head">
-            <p className="home-kicker home-kicker-center">What we do</p>
-            <SectionHeading id="services-title" className="home-heading">
-              Our services
-            </SectionHeading>
-            <p className="services-subtitle">
-              Start with the part of your business that needs attention. Each
-              service can stand alone or work alongside the others.
-            </p>
-            <SiteLink className="home-text-link bb-focus" href="/services">
-              View all services
-            </SiteLink>
+            <div>
+              <p className="home-kicker home-kicker-center">What we do</p>
+              <SectionHeading id="services-title" className="home-heading">
+                Our services
+              </SectionHeading>
+            </div>
+            <div>
+              <p className="services-subtitle">
+                Start with the part of your business that needs attention. Each
+                service can stand alone or work alongside the others.
+              </p>
+              <SiteLink className="home-text-link bb-focus" href="/services">
+                View all services <ArrowUpRight size={17} aria-hidden />
+              </SiteLink>
+            </div>
           </div>
           <ul className="service-index">
-            {services.map(({ href, label, summary }) => {
-              const { icon: Icon, copy } = serviceDetails[href];
+            {services.map(({ href, label, summary, slug }, index) => {
+              const { copy } = serviceDetails[href];
               return (
                 <li key={href}>
                   <SiteLink
@@ -176,8 +146,17 @@ export default async function HomePage() {
                     className="service-entry bb-focus"
                     href={href}
                   >
-                    <span className="service-icon">
-                      <Icon aria-hidden size={24} strokeWidth={1.7} />
+                    <span className="service-number" aria-hidden>
+                      {String(index + 1).padStart(2, "0")}
+                    </span>
+                    <span className="service-icon" aria-hidden>
+                      <Image
+                        src={`/studio/${slug}.webp`}
+                        alt=""
+                        width={384}
+                        height={384}
+                        unoptimized
+                      />
                     </span>
                     <div className="service-entry-body">
                       <h3>{label}</h3>
@@ -219,10 +198,10 @@ export default async function HomePage() {
             <div className="studio-ring" aria-hidden="true" />
             <div className="studio-visual">
               <Image
-                src="/home/studio-materials.webp"
-                alt=""
-                width={1280}
-                height={853}
+                src="/home/founder-hero.webp"
+                alt="BeyondBravion founder"
+                width={900}
+                height={928}
                 sizes="(min-width: 800px) 48vw, 100vw"
               />
             </div>
@@ -280,7 +259,10 @@ export default async function HomePage() {
       )}
 
       {latest.articles.length > 0 && (
-        <section className="home-block" aria-labelledby="insights-title">
+        <section
+          className="home-block insights-block"
+          aria-labelledby="insights-title"
+        >
           <Container>
             <div className="portfolio-section-head">
               <div>
@@ -300,25 +282,21 @@ export default async function HomePage() {
 
       <FaqSection className="home-block faq-block" items={faqs} />
 
-      <section className="home-contact-band" aria-labelledby="contact-title">
-        <Container>
-          <div className="home-contact">
-            <div data-arrival="" className="contact-layout">
-              <div>
-                <p className="home-kicker">Contact us</p>
-                <SectionHeading id="contact-title" className="home-heading">
-                  What are you working on?
-                </SectionHeading>
-                <p>Tell us what you want to launch, redesign or improve.</p>
-              </div>
-              <SiteLink className="home-button bb-focus" href={quoteLink.href}>
-                <span>{quoteLink.label}</span>
-                <span className="btn-badge" aria-hidden="true">
-                  <ArrowRight size={15} />
-                </span>
-              </SiteLink>
-            </div>
+      <section className="home-contact" aria-labelledby="contact-title">
+        <Container className="contact-layout" data-arrival="">
+          <div>
+            <p className="home-kicker">Contact us</p>
+            <SectionHeading id="contact-title" className="home-heading">
+              What are you working on?
+            </SectionHeading>
+            <p>Tell us what you want to launch, redesign or improve.</p>
           </div>
+          <SiteLink className="home-button bb-focus" href={quoteLink.href}>
+            <span>{quoteLink.label}</span>
+            <span className="btn-badge" aria-hidden="true">
+              <ArrowRight size={15} />
+            </span>
+          </SiteLink>
         </Container>
       </section>
       <EditorialMotion />
