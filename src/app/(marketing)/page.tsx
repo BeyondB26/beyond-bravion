@@ -1,3 +1,4 @@
+import { StudioPrinciples } from "@/components/sections/studio-principles";
 import { StudioScene } from "@/components/sections/studio-scene";
 import { pageMetadata } from "@/lib/seo/pages";
 import { PageData } from "@/lib/seo/page-data";
@@ -13,14 +14,7 @@ import { sanityConfig } from "@/sanity/lib/config";
 import { studioProcess } from "@/features/company/approach";
 import Image from "next/image";
 import { SiteLink } from "@/components/shared/site-link";
-import {
-  ArrowDown,
-  ArrowRight,
-  Compass,
-  Orbit,
-  ArrowUpRight,
-  Layers3,
-} from "lucide-react";
+import { ArrowDown, ArrowRight, ArrowUpRight } from "lucide-react";
 import { Container } from "@/components/shared/container";
 import { SectionHeading } from "@/components/shared/section-heading";
 import { EditorialMotion } from "@/components/sections/editorial-motion";
@@ -52,12 +46,6 @@ const serviceDetails = {
   },
 };
 
-const studioHighlights = [
-  [Compass, "Strategy First", "Goals guide every project"],
-  [Layers3, "5 Core Services", "Web, brand, social, SEO & care"],
-  [Orbit, "360° Digital Craft", "Cohesive identity across screens"],
-] as const;
-
 export default async function HomePage() {
   const [services, settings, projects, latest] = await Promise.all([
     getServices(),
@@ -71,7 +59,9 @@ export default async function HomePage() {
   return (
     <div className="agency-home">
       <PageData path={"/"} />
-      <StudioScene>
+      <StudioScene
+        services={services.map(({ href, label }) => ({ href, label }))}
+      >
         <div className="hero-copy scene-copy">
           <p className="home-kicker">Digital growth &amp; creative studio</p>
           <h1 id="home-title" className="hero-title">
@@ -95,23 +85,7 @@ export default async function HomePage() {
           </div>
         </div>
       </StudioScene>
-      <div className="studio-principles">
-        <Container>
-          <ul
-            className="highlight-strip"
-            data-arrival=""
-            aria-label="Studio principles"
-          >
-            {studioHighlights.map(([Icon, title, note]) => (
-              <li key={title}>
-                <Icon aria-hidden size={34} strokeWidth={1.45} />
-                <strong>{title}</strong>
-                <span>{note}</span>
-              </li>
-            ))}
-          </ul>
-        </Container>
-      </div>
+      <StudioPrinciples label="Studio principles" />
 
       <section
         id="services"

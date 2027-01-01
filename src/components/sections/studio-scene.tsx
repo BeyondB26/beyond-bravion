@@ -1,5 +1,7 @@
 "use client";
 
+import { SiteLink } from "@/components/shared/site-link";
+import { alignPins, layerPins, projectPin } from "./layer-pins";
 import Image from "next/image";
 import { ArrowDown, Layers3, Orbit } from "lucide-react";
 import { useEffect, useRef, type ReactNode } from "react";
@@ -8,12 +10,25 @@ import type { createSculpture } from "./sculpture";
 type Sculpture = ReturnType<typeof createSculpture>;
 const clamp = (value: number) => Math.max(0, Math.min(value, 1));
 
-export function StudioScene({ children }: { children: ReactNode }) {
+export function StudioScene({
+  children,
+  services,
+}: {
+  children: ReactNode;
+  services: ReadonlyArray<{ href: string; label: string }>;
+}) {
+  const layers = layerPins.flatMap((layer, index) => {
+    const service = services[index];
+    return service ? [{ ...service, layer }] : [];
+  });
   const track = useRef<HTMLElement>(null);
   useEffect(() => {
     const section = track.current!;
     const stage = section.querySelector<HTMLElement>(".scene-stage")!;
     const model = section.querySelector<HTMLElement>(".hero-art")!;
+    const lines = model.querySelectorAll<SVGLineElement>(
+      ".scene-services line",
+    );
     const canvas = section.querySelector("canvas")!;
     const button = section.querySelector("button")!;
     const motion = matchMedia("(prefers-reduced-motion: no-preference)");
@@ -72,7 +87,11 @@ export function StudioScene({ children }: { children: ReactNode }) {
       if (animate && sculpture) {
         sculpture.draw(progress, x, y, width);
         canvas.dataset.ready = "";
-      } else delete canvas.dataset.ready;
+        if (open) alignPins(lines, progress, x, y);
+      } else {
+        delete canvas.dataset.ready;
+        if (open) alignPins(lines);
+      }
       if (progress !== target || x !== px || y !== py) queue();
     }
     function queue() {
@@ -131,6 +150,7 @@ export function StudioScene({ children }: { children: ReactNode }) {
     function lost(event: Event) {
       event.preventDefault();
       sculpture = undefined;
+      alignPins(lines);
       delete canvas.dataset.ready;
     }
     function restored() {
@@ -175,8 +195,8 @@ export function StudioScene({ children }: { children: ReactNode }) {
         <div className="scene-speck" aria-hidden="true" />
         <div className="scene-grid bb-container">
           {children}
-          <div className="hero-art scene-model" aria-hidden="true">
-            <div className="hero-glass">
+          <div className="hero-art scene-model">
+            <div className="hero-glass" aria-hidden="true">
               <canvas width={1} height={1} />
               <Image
                 alt=""
@@ -195,6 +215,60 @@ export function StudioScene({ children }: { children: ReactNode }) {
                 loading="lazy"
               />
             </div>
+            {services.length > 0 && (
+              <nav
+                aria-label="Exploded view services"
+                id="scene-services"
+                className="scene-services"
+              >
+                <svg aria-hidden="true" viewBox="0 0 100 100" focusable="false">
+                  <defs>
+                    <marker
+                      id="layer-pin"
+                      markerWidth="2.7"
+                      markerHeight="2.7"
+                      refX="1.35"
+                      refY="1.35"
+                      markerUnits="userSpaceOnUse"
+                    >
+                      <circle
+                        cx="1.35"
+                        cy="1.35"
+                        r="1.05"
+                        fill="#ffdd83"
+                        stroke="#350064"
+                        strokeWidth=".32"
+                      />
+                    </marker>
+                  </defs>
+                  {layers.map(({ href, layer }, index) => {
+                    const pin = projectPin(layer);
+                    return (
+                      <line
+                        key={href}
+                        x1={index < 2 ? 37 : 63}
+                        y1={layer.row}
+                        x2={pin.x}
+                        y2={pin.y}
+                        markerEnd="url(#layer-pin)"
+                        vectorEffect="non-scaling-stroke"
+                      />
+                    );
+                  })}
+                </svg>
+                {layers.map(({ href, label, layer }, index) => (
+                  <SiteLink
+                    key={href}
+                    className="scene-service bb-focus"
+                    href={href}
+                    style={{ top: layer.row + "%" }}
+                  >
+                    <span aria-hidden="true">0{index + 1}</span>
+                    {label}
+                  </SiteLink>
+                ))}
+              </nav>
+            )}
           </div>
         </div>
         <div className="scene-bar bb-container">
@@ -208,6 +282,7 @@ export function StudioScene({ children }: { children: ReactNode }) {
             hidden
             className="scene-switch bb-focus"
             aria-pressed="false"
+            aria-controls={services.length ? "scene-services" : undefined}
           >
             <span>
               <Layers3 aria-hidden size={18} />

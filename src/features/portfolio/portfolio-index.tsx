@@ -1,3 +1,4 @@
+import { ContactBand } from "@/components/sections/contact-band";
 import { EditorialHero } from "@/components/sections/editorial-hero";
 import { EditorialMotion } from "@/components/sections/editorial-motion";
 import { Container } from "@/components/shared/container";
@@ -38,9 +39,12 @@ export function PortfolioIndex({
       >
         <Container>
           <div className="portfolio-section-head">
-            <SectionHeading className="home-heading" id="projects-title">
-              Selected projects
-            </SectionHeading>
+            <div>
+              <p className="home-kicker home-kicker-light">Our portfolio</p>
+              <SectionHeading className="home-heading" id="projects-title">
+                Selected projects
+              </SectionHeading>
+            </div>
             {options.length > 0 && (
               <nav className="work-filters" aria-label="Project categories">
                 {[
@@ -74,16 +78,12 @@ export function PortfolioIndex({
           )}
         </Container>
       </section>
-      <section className="home-contact" aria-labelledby="portfolio-contact">
-        <Container className="contact-layout">
-          <SectionHeading id="portfolio-contact" className="home-heading">
-            Have a project in mind?
-          </SectionHeading>
-          <SiteLink className="home-button bb-focus" href="/get-a-quote">
-            Discuss your project
-          </SiteLink>
-        </Container>
-      </section>
+      <ContactBand
+        headingId="portfolio-contact"
+        title="Have a project in mind?"
+        description="Share what you want to launch, redesign or improve."
+        actionLabel="Discuss your project"
+      />
       <EditorialMotion />
     </div>
   );

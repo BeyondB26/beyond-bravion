@@ -1,7 +1,7 @@
+import { ContactBand } from "@/components/sections/contact-band";
 import { pageMetadata } from "@/lib/seo/pages";
 import { PageData } from "@/lib/seo/page-data";
 import Image from "next/image";
-import { ArrowRight } from "lucide-react";
 import { EditorialHero } from "@/components/sections/editorial-hero";
 import { EditorialMotion } from "@/components/sections/editorial-motion";
 import { ProcessSection } from "@/components/sections/process-section";
@@ -10,7 +10,6 @@ import { SectionHeading } from "@/components/shared/section-heading";
 import { SiteLink } from "@/components/shared/site-link";
 import { studioProcess } from "@/features/company/approach";
 import { brand } from "@/config/brand";
-import { quoteLink } from "@/config/navigation";
 
 export async function generateMetadata() {
   return pageMetadata("/about");
@@ -45,14 +44,18 @@ export default function AboutPage() {
               Explore our services
             </SiteLink>
           </div>
-          <div className="studio-visual">
-            <Image
-              src="/home/studio-materials.webp"
-              alt=""
-              width={1440}
-              height={960}
-              sizes="(min-width: 800px) 45vw, 100vw"
-            />
+          <div className="about-studio-wrap" data-arrival="">
+            <div className="about-studio-ring" aria-hidden="true" />
+            <div className="studio-visual">
+              <Image
+                src="/illustrations/studio-identity.webp"
+                alt=""
+                width={1536}
+                height={1024}
+                quality={90}
+                sizes="(min-width: 88rem) 768px, (min-width: 50rem) 55vw, 115vw"
+              />
+            </div>
           </div>
         </Container>
       </section>
@@ -63,19 +66,13 @@ export default function AboutPage() {
         title="From brief to launch"
         items={studioProcess}
       />
-      <section className="home-contact" aria-labelledby="project-title">
-        <Container className="contact-layout" data-arrival="">
-          <SectionHeading id="project-title" className="home-heading">
-            {brand.tagline}
-          </SectionHeading>
-          <SiteLink
-            href={quoteLink.href}
-            className="home-button bb-focus company-quote"
-          >
-            Discuss your project <ArrowRight aria-hidden size={18} />
-          </SiteLink>
-        </Container>
-      </section>
+      <ContactBand
+        headingId="project-title"
+        kicker="Elevating brands"
+        title={brand.tagline}
+        description="Tell us what you want to launch, redesign or improve across brand and web."
+        actionLabel="Discuss your project"
+      />
       <EditorialMotion />
     </div>
   );

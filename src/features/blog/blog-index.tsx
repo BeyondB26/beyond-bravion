@@ -3,6 +3,7 @@ import { EditorialHero } from "@/components/sections/editorial-hero";
 import { EditorialMotion } from "@/components/sections/editorial-motion";
 import { SiteLink } from "@/components/shared/site-link";
 import { SectionHeading } from "@/components/shared/section-heading";
+import { ContactBand } from "@/components/sections/contact-band";
 import { BookOpen, Search } from "lucide-react";
 import { ArticleCards } from "./article-cards";
 import {
@@ -40,9 +41,12 @@ export function BlogIndex({ articles, categories, hasNext, filters }: Props) {
       >
         <Container>
           <header className="journal-index-head">
-            <SectionHeading className="home-heading" id="articles-title">
-              {filtered ? "Search results" : "Latest articles"}
-            </SectionHeading>
+            <div>
+              <p className="home-kicker">{filtered ? "Search" : "Journal"}</p>
+              <SectionHeading className="home-heading" id="articles-title">
+                {filtered ? "Search results" : "Latest articles"}
+              </SectionHeading>
+            </div>
             {(categories.length > 0 || filtered || articles.length > 0) && (
               <form
                 role="search"
@@ -128,6 +132,7 @@ export function BlogIndex({ articles, categories, hasNext, filters }: Props) {
           )}
         </Container>
       </section>
+      <ContactBand headingId="blog-contact" />
       <EditorialMotion />
     </div>
   );

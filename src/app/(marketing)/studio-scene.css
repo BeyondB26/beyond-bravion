@@ -343,7 +343,7 @@
   .scene-model {
     position: absolute;
     right: -5.4%;
-    width: min(60%, 88svh);
+    width: min(60%, max(340px, 88svh));
     margin: 0;
     top: 50%;
     translate: 0 -48%;
@@ -463,7 +463,8 @@
   }
 }
 @media (prefers-reduced-motion: no-preference) {
-  .scene-model .hero-glass {
+  .scene-model .hero-glass,
+  .scene-services {
     transform: translate(var(--art-x, 0px), var(--art-y, 0px));
     transition: transform 0.45s ease-out;
   }
@@ -512,4 +513,126 @@
 .studio-visual-wrap .studio-visual img {
   object-fit: contain;
   object-position: center bottom;
+}
+
+/* Each link sits beside its corresponding disk. The leader tips follow
+   the WebGL camera, while the buttons remain stationary for touch. */
+.scene-services {
+  display: none;
+  position: absolute;
+  inset: 0;
+  container-type: inline-size;
+  pointer-events: none;
+}
+.scene-stage[data-open] .scene-services {
+  display: block;
+}
+.scene-services svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.scene-services line {
+  stroke: #5d287c;
+  stroke-width: 1.5;
+  filter: drop-shadow(0 1px 0 #fff9);
+}
+.scene-service {
+  position: absolute;
+  left: 62%;
+  translate: 0 -50%;
+  display: flex;
+  align-items: center;
+  gap: 0.55em;
+  width: max-content;
+  max-width: 33%;
+  min-height: clamp(36px, 8cqw, 48px);
+  padding: 0.55em 0.9em;
+  pointer-events: auto;
+  text-align: left;
+  border: 1px solid #fff;
+  background: #fffcfffa;
+  border-radius: 1.5em;
+  box-shadow:
+    0 0.45em 1.45em #35006424,
+    0 0 0 1px #43007715;
+  color: var(--midnight);
+  font:
+    650 clamp(0.75rem, 2.37cqw, 1.03rem)/1.13 var(--font-space-grotesk),
+    sans-serif;
+  letter-spacing: -0.025em;
+  overflow-wrap: anywhere;
+}
+.scene-service:nth-of-type(-n + 2) {
+  left: auto;
+  right: 62%;
+}
+.scene-service span {
+  font-size: 0.78em;
+  letter-spacing: 0.03em;
+  color: var(--brand-purple);
+}
+.scene-service:is(:hover, :focus-visible) {
+  background: var(--deep-purple);
+  color: white;
+  border-color: #ffd67a;
+}
+.scene-service:is(:hover, :focus-visible) span {
+  color: #ffd67a;
+}
+@container (max-width:36rem) {
+  .scene-service {
+    padding: 0.42em 0.6em;
+    border-radius: 1em;
+  }
+  .scene-service span {
+    display: none;
+  }
+}
+/* At high text zoom, use the full width of each layer. */
+@container (max-width: 18.5rem) {
+  .scene-services svg {
+    display: none;
+  }
+  .scene-service,
+  .scene-service:nth-of-type(-n + 2) {
+    left: 50%;
+    right: auto;
+    translate: -50% -50%;
+    max-width: 98%;
+    min-height: 1.5em;
+    padding: 0.12em 0.35em;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .scene-service {
+    animation: label-in 0.38s var(--ease-out) backwards;
+    transition:
+      background-color 0.18s ease,
+      color 0.18s ease,
+      box-shadow 0.2s ease;
+  }
+  .scene-service:nth-of-type(2) {
+    animation-delay: 40ms;
+  }
+  .scene-service:nth-of-type(3) {
+    animation-delay: 80ms;
+  }
+  .scene-service:nth-of-type(4) {
+    animation-delay: 120ms;
+  }
+  .scene-service:nth-of-type(5) {
+    animation-delay: 160ms;
+  }
+  .scene-service:focus-visible {
+    animation: none;
+  }
+  @keyframes label-in {
+    from {
+      opacity: 0;
+      scale: 0.88;
+    }
+  }
 }

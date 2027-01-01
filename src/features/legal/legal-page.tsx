@@ -25,12 +25,17 @@ export function LegalPage({ document }: { document: LegalDocument }) {
       <Container className="legal-reading">
         {approvedEdition && <LegalText edition={approvedEdition} />}
         <nav className="document-links" aria-labelledby="related-title">
-          <SectionHeading id="related-title">Related pages</SectionHeading>
+          <div className="document-links-head">
+            <p className="home-kicker">Also explore</p>
+            <SectionHeading id="related-title">Related pages</SectionHeading>
+          </div>
           {[...related, { href: "/about", label: "About BeyondBravion" }].map(
             (link) => (
               <SiteLink className="bb-focus" href={link.href} key={link.href}>
-                {link.label}
-                <ArrowUpRight aria-hidden size={19} />
+                <span>{link.label}</span>
+                <span className="document-arrow" aria-hidden="true">
+                  <ArrowUpRight size={17} />
+                </span>
               </SiteLink>
             ),
           )}

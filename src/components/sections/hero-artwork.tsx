@@ -15,9 +15,15 @@ export function HeroArtwork({
 }) {
   return (
     <div className="hero-art" aria-hidden="true">
+      <span className="art-orbit" />
       <div className="hero-glass">
         <Image
           src={src}
+          quality={
+            src.startsWith("/services/") || src.startsWith("/illustrations/")
+              ? 90
+              : undefined
+          }
           width={width}
           height={height}
           alt=""

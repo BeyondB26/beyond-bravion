@@ -133,10 +133,26 @@
   margin-top: 2rem;
   flex-wrap: wrap;
 }
+.journal-index-head .home-heading {
+  margin-top: 0.5rem;
+  color: var(--deep-purple);
+}
 .journal-masthead {
   color: white;
-  background: var(--midnight);
+  background:
+    radial-gradient(ellipse at 90% 16%, #43077a, transparent 58%),
+    var(--midnight);
   padding-block: clamp(2.2rem, 6vw, 5.8rem);
+}
+.journal-masthead .editorial-crumb,
+.journal-masthead .home-kicker {
+  color: #e4c7ff;
+}
+.journal-masthead .editorial-crumb svg {
+  color: var(--gold);
+}
+.journal-masthead .home-kicker::before {
+  background: #ffda84;
 }
 .journal-lead {
   display: grid;
@@ -155,10 +171,16 @@
   color: var(--surface);
   margin-top: 1.5rem;
 }
+.journal-cover {
+  border-radius: 1.5rem;
+  border: 3px solid #ffffffbd;
+  overflow: hidden;
+  box-shadow: 0 1.5rem 3.25rem #0a001d52;
+}
 .journal-cover img {
+  display: block;
   width: 100%;
   height: auto;
-  border-radius: var(--radius);
 }
 .journal-prose {
   max-width: 67ch;
@@ -221,8 +243,14 @@
   height: auto;
 }
 .journal-related {
-  background: var(--surface);
+  background:
+    radial-gradient(ellipse at 12% 26%, #efe0ff, transparent 45%),
+    linear-gradient(135deg, #fcfaff, #f7f3fc);
   padding-block: clamp(2.5rem, 6vw, 5rem);
+}
+.journal-related .home-heading {
+  margin-top: 0.5rem;
+  color: var(--deep-purple);
 }
 .journal-related header,
 .journal-related .portfolio-section-head {
@@ -267,5 +295,34 @@
       opacity: 1;
       transform: none;
     }
+  }
+}
+
+.journal-empty > div {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+@media (min-width: 50rem) {
+  .journal-empty {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    padding-right: 26%;
+  }
+  .journal-empty::after {
+    content: "";
+    position: absolute;
+    right: 5%;
+    top: 50%;
+    width: 17%;
+    aspect-ratio: 1;
+    translate: 0 -50%;
+    background: url(/studio/orbit.webp) center/contain no-repeat;
+    filter: drop-shadow(0 1.1rem 1rem #35006423);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .journal-empty.enter-section::after {
+    animation: object-arrive 0.95s var(--ease-out) backwards;
   }
 }

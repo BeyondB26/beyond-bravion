@@ -20,7 +20,13 @@ export async function InquiryPage({ kind }: { kind: InquiryKind }) {
             ? "Tell us what you want to build. Choose your services, outline the work and review your brief before sending."
             : "Have a question about working with BeyondBravion? Tell us what you have in mind."
         }
-        image={quote ? "/home/studio-materials.webp" : "/company/privacy.webp"}
+        image={
+          quote
+            ? "/home/studio-materials.webp"
+            : "/illustrations/contact-conversation.webp"
+        }
+        width={quote ? 1280 : 1536}
+        height={quote ? 853 : 1024}
         action={{
           href: "#inquiry",
           label: quote ? "Start your brief" : "Write to the studio",
@@ -29,6 +35,9 @@ export async function InquiryPage({ kind }: { kind: InquiryKind }) {
       <section id="inquiry" className="lead-section">
         <Container className="lead-layout">
           <div className="lead-intro" data-arrival="">
+            <p className="home-kicker">
+              {quote ? "Project brief" : "Studio inquiry"}
+            </p>
             <h2>{quote ? "Your project brief" : "Talk to the studio"}</h2>
             <p>
               {quote

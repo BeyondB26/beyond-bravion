@@ -542,14 +542,14 @@
   color: var(--muted-foreground);
 }
 .studio-copy p:not(.home-kicker),
-.home-section-intro p {
+.home-section-intro p:not(.home-kicker) {
   line-height: 1.7;
   color: var(--muted-foreground);
 }
 .home-section-intro {
   align-self: start;
 }
-.home-section-intro p {
+.home-section-intro p:not(.home-kicker) {
   margin-block: 1.15rem 0.8rem;
   max-width: 32ch;
 }
@@ -1067,9 +1067,6 @@
 .editorial-hero .hero-title {
   overflow-wrap: anywhere;
 }
-.editorial-hero .hero-title span {
-  color: var(--foreground);
-}
 .editorial-hero .home-text-link {
   gap: 0.45rem;
 }
@@ -1122,7 +1119,7 @@
   position: absolute;
   bottom: -10%;
   left: -9%;
-  width: 28%;
+  width: 32%;
   aspect-ratio: 1;
   pointer-events: none;
   background: center/contain no-repeat;
@@ -1134,6 +1131,21 @@
 }
 .editorial-hero .hero-title span {
   color: var(--midnight);
+  padding-bottom: 0.06em;
+}
+@media (forced-colors: none) {
+  .editorial-hero .hero-title span {
+    width: fit-content;
+    max-width: 100%;
+    background: linear-gradient(
+      110deg,
+      var(--midnight) 18%,
+      var(--deep-purple) 57%,
+      var(--brand-purple)
+    );
+    background-clip: text;
+    color: transparent;
+  }
 }
 .editorial-hero .hero-art {
   margin-bottom: 1.8rem;
@@ -1209,7 +1221,6 @@
 .agency-home .journal-index,
 .inquiry-page .lead-section,
 .legal-page .legal-reading,
-#service-directory,
 #deliverables {
   background:
     radial-gradient(ellipse at 12% 26%, #efe0ff, transparent 45%),
@@ -1237,24 +1248,12 @@
     sans-serif;
   color: var(--brand-purple);
 }
-.document-links a svg {
-  margin-left: auto;
-}
 .agency-home .journal-empty,
-.agency-home .lead-panel,
-.agency-home .directory-card,
 .agency-home .journal-card {
   border: 1px solid #e9d9f5;
   border-radius: 1.65rem;
   box-shadow: 0 1.4rem 3rem #3500640c;
   background: white;
-}
-.directory-card .directory-art {
-  position: relative;
-}
-.directory-card .directory-copy {
-  position: relative;
-  padding-top: 2.35rem;
 }
 .directory-symbol {
   position: absolute;
@@ -1279,9 +1278,6 @@
     background: url(/studio/contact.webp) center/contain no-repeat;
     filter: drop-shadow(0 1rem 1.25rem #35006421);
   }
-}
-.agency-home .lead-panel {
-  border-top: 4px solid var(--brand-purple);
 }
 .agency-home .journal-empty {
   border-left: 4px solid var(--gold);
@@ -1337,8 +1333,7 @@
   .directory-card,
   .journal-card,
   .home-faq details,
-  .document-links a,
-  .work-card {
+  .document-links a {
     transition:
       transform 0.48s var(--ease-out),
       box-shadow 0.35s ease,
@@ -1403,6 +1398,7 @@
     .question-mark,
     .studio-visual-wrap::after,
     .directory-symbol,
+    .scope-object,
     .lead-intro::after {
       animation: depth-drift linear both;
       animation-timeline: view();
@@ -1410,7 +1406,6 @@
     }
     @keyframes depth-drift {
       from {
-        margin-top: 0;
         rotate: -13deg;
         scale: 0.88;
       }
@@ -1424,19 +1419,22 @@
     .editorial-hero,
     .work-grid,
     .case-gallery,
-    .journal-cards {
+    .about-studio-wrap,
+    .case-header,
+    .journal-masthead {
       view-timeline: --surface block;
     }
+    .about-studio-ring,
     .studio-ring,
     .contact-layout::after,
     .editorial-type,
     .work-cover,
-    .journal-thumbnail img,
     .case-gallery img {
       animation: camera-pass linear both;
       animation-timeline: --surface;
       animation-range: entry 5% exit 90%;
     }
+    .about-studio-ring,
     .studio-ring {
       --shift: 15%;
       --turn: 25deg;
@@ -1450,7 +1448,6 @@
       --turn: 0deg;
     }
     .work-cover,
-    .journal-thumbnail img,
     .case-gallery img {
       --shift: 3%;
       --turn: 1.8deg;
@@ -1477,6 +1474,192 @@
       50% {
         scale: 1.25;
         color: #ffe0a8;
+      }
+    }
+  }
+}
+/* One rear orbit and one foreground object. The copy stays on the reading plane. */
+.editorial-hero,
+.case-header,
+.journal-masthead {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+}
+.editorial-hero {
+  background:
+    radial-gradient(ellipse at 81% 69%, #cfadff, transparent 46%),
+    radial-gradient(ellipse at 95% 34%, #ffecd3, transparent 33%),
+    linear-gradient(148deg, #f9f6ff 18%, #f3ebff 65%, #fdfaff);
+}
+.editorial-hero::before,
+.case-header::before,
+.journal-masthead::before {
+  content: "";
+  pointer-events: none;
+  position: absolute;
+  z-index: -1;
+  width: clamp(38rem, 94vw, 120rem);
+  aspect-ratio: 3.8;
+  right: -24%;
+  top: 20%;
+  border-radius: 50%;
+  border: 1px solid #be8e4169;
+  box-shadow:
+    0 0 0 1.25rem #ffffff15,
+    0 0 0 calc(1.25rem + 1px) #ffffff70;
+  rotate: -24deg;
+}
+.editorial-hero .hero-art {
+  isolation: isolate;
+}
+.art-orbit {
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+  inset: 16% -12%;
+  border: 1px solid #ab691c88;
+  border-radius: 50%;
+  rotate: -32deg;
+}
+.art-orbit::before,
+.art-orbit::after,
+.journal-masthead::after,
+.case-header::after {
+  content: "";
+  position: absolute;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  pointer-events: none;
+}
+.art-orbit::before {
+  width: clamp(1.15rem, 2.55vw, 3rem);
+  top: 50%;
+  right: 0;
+  translate: 50% -50%;
+  background: radial-gradient(
+    circle at 37% 25%,
+    white,
+    #ffe19b 12%,
+    #e0a538 32%,
+    #8f4704 65%,
+    #ffdf96 80%
+  );
+  box-shadow: 0 7px 14px #44056526;
+}
+.art-orbit::after,
+.journal-masthead::after,
+.case-header::after {
+  width: clamp(2.6rem, 5vw, 6rem);
+  background: radial-gradient(
+    circle at 33% 24%,
+    #ebbfff,
+    #a64ced 20%,
+    #46097a 60%,
+    #bd72ff
+  );
+  filter: blur(5px);
+}
+.art-orbit::after {
+  left: 22%;
+  top: -14%;
+}
+.journal-masthead::after,
+.case-header::after {
+  z-index: -1;
+  right: 8%;
+  top: 7%;
+  opacity: 0.58;
+}
+@media (min-width: 50rem) {
+  .editorial-hero .hero-grid {
+    padding-block: clamp(4rem, 6.2vw, 7rem);
+  }
+  .editorial-hero .hero-art {
+    margin-bottom: 0;
+  }
+  .editorial-hero .hero-motif {
+    bottom: -14%;
+    left: -11%;
+  }
+}
+@media (max-width: 41.99rem) {
+  .editorial-hero::before {
+    top: 65%;
+    right: -50%;
+  }
+  .editorial-type {
+    top: 67%;
+    left: 0;
+  }
+  .art-orbit {
+    inset: 13% -5%;
+  }
+  .art-orbit::after {
+    left: 33%;
+    top: -13%;
+    width: 2.2rem;
+  }
+}
+/* Keep transformed covers within their own frames. */
+@media (prefers-reduced-motion: no-preference) {
+  .art-orbit {
+    animation: orbit-entry 1100ms var(--ease-out) backwards;
+  }
+  @keyframes orbit-entry {
+    from {
+      opacity: 0;
+      rotate: -55deg;
+      scale: 0.75;
+    }
+  }
+  .highlight-strip.enter-section svg {
+    animation: object-arrive 0.8s var(--ease-out) backwards;
+  }
+  .highlight-strip.enter-section li:nth-child(2) svg {
+    animation-delay: 0.1s;
+  }
+  .highlight-strip.enter-section li:nth-child(3) svg {
+    animation-delay: 0.2s;
+  }
+  @supports (animation-timeline: view()) {
+    .editorial-hero::before,
+    .journal-masthead::before,
+    .case-header::before,
+    .art-orbit,
+    .editorial-hero .hero-art,
+    .journal-cover img,
+    .case-cover img {
+      animation: scene-depth linear both;
+      animation-timeline: --surface;
+      animation-range: exit 0% exit 100%;
+    }
+    .editorial-hero::before,
+    .journal-masthead::before,
+    .case-header::before {
+      --depth-travel: 25%;
+      --depth-rotation: 12deg;
+    }
+    .art-orbit {
+      --depth-travel: -17%;
+      --depth-rotation: -35deg;
+      --depth-scale: 1.16;
+    }
+    .editorial-hero .hero-art {
+      --depth-travel: 9%;
+      --depth-scale: 1.055;
+    }
+    .journal-cover img,
+    .case-cover img {
+      --depth-scale: 1.07;
+    }
+    @keyframes scene-depth {
+      from {
+        transform: translateY(0) rotate(0deg) scale(1);
+      }
+      to {
+        transform: translateY(var(--depth-travel, 0%))
+          rotate(var(--depth-rotation, 0deg)) scale(var(--depth-scale, 1));
       }
     }
   }

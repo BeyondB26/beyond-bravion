@@ -1,5 +1,42 @@
-.company-quote {
-  gap: 0.5rem;
+.about-page .home-block:has(.studio-layout) {
+  overflow: clip;
+}
+.about-studio-wrap {
+  position: relative;
+  isolation: isolate;
+}
+.about-studio-ring {
+  position: absolute;
+  inset: 12% -6%;
+  z-index: -1;
+  border: 1px solid #c78629aa;
+  border-radius: 50%;
+  rotate: -28deg;
+  pointer-events: none;
+}
+.about-studio-ring::before {
+  content: "";
+  position: absolute;
+  top: 40%;
+  right: -1rem;
+  width: 2rem;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at 31% 22%,
+    white,
+    #fadb87 12%,
+    #b3660f 56%,
+    #ffe589 80%
+  );
+}
+.about-page .studio-visual {
+  border: 3px solid #ffffffbd;
+  border-radius: 1.85rem;
+  box-shadow: 0 22px 50px #35006422;
+}
+.about-page .studio-copy .home-heading {
+  color: var(--deep-purple);
 }
 .legal-page .hero-grid {
   padding-block: clamp(2rem, 4vw, 4rem);
@@ -14,6 +51,11 @@
 .legal-text {
   max-width: 68ch;
   margin-bottom: clamp(3rem, 6vw, 5rem);
+  padding: clamp(1.5rem, 3.5vw, 3rem);
+  border-radius: 1.65rem;
+  border: 1px solid #e9d9f5;
+  background: #ffffffde;
+  box-shadow: 0 1.25rem 3rem #3500640a;
   line-height: 1.75;
 }
 .legal-date {
@@ -27,9 +69,10 @@
 .document-links h2 {
   font-family: var(--font-space-grotesk), sans-serif;
   font-size: clamp(1.5rem, 3vw, 2.4rem);
-  font-weight: 600;
-  line-height: 1.15;
-  letter-spacing: -0.035em;
+  font-weight: 700;
+  line-height: 1.12;
+  letter-spacing: -0.04em;
+  color: var(--midnight);
 }
 .legal-text section p,
 .legal-text section li {
@@ -37,26 +80,47 @@
 }
 .document-links {
   display: grid;
-  gap: 0;
+  gap: 1rem;
   max-width: 65rem;
 }
-.document-links h2 {
-  margin-bottom: 1.2rem;
+.document-links-head {
+  display: grid;
+  gap: 0.45rem;
+  margin-bottom: 0.5rem;
 }
 .document-links a {
   display: flex;
   align-items: center;
-  justify-content: space-between;
   gap: 1rem;
-  border-top: 1px solid var(--border);
-  min-height: 3.75rem;
-  padding: 0.7rem 0.15rem;
-  color: var(--primary);
-  font-weight: 600;
+  border: 1px solid #e8dcf2;
+  border-radius: 1.35rem;
+  background: #ffffffdc;
+  box-shadow: 0 0.75rem 1.8rem #35006408;
+  min-height: 4.5rem;
+  padding: 1rem 1.3rem;
+  color: var(--midnight);
+  font-weight: 650;
+}
+.document-arrow {
+  flex: none;
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 2.35rem;
+  height: 2.35rem;
+  margin-left: auto;
+  border-radius: 50%;
+  background: #f4e8ff;
+  color: var(--brand-purple);
 }
 .document-links a:is(:hover, :focus-visible) {
-  text-decoration: underline;
-  text-underline-offset: 0.2em;
+  border-color: #b78ed7;
+  background: #fff;
+  color: var(--deep-purple);
+}
+.document-links a:is(:hover, :focus-visible) .document-arrow {
+  background: #ffda84;
+  color: var(--midnight);
 }
 @media (min-width: 50rem) {
   .legal-page .hero-art {
@@ -66,15 +130,39 @@
   }
   .document-links {
     grid-template-columns: 1fr 1fr;
-    column-gap: clamp(2rem, 5vw, 4rem);
+    gap: 1.15rem clamp(1.25rem, 3vw, 2rem);
   }
-  .document-links h2 {
+  .document-links-head {
     grid-column: 1/-1;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .document-arrow {
+    transition:
+      transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+      background-color 0.25s ease,
+      color 0.25s ease;
+  }
+  .document-links a:is(:hover, :focus-visible) .document-arrow {
+    transform: translate(2px, -2px);
   }
 }
 
 @media (max-width: 23rem) {
   .about-page .hero-title {
     font-size: clamp(2.25rem, 12vw, 2.85rem);
+  }
+}
+
+.document-links a {
+  overflow-wrap: anywhere;
+}
+@media (max-width: 27rem) {
+  .document-links a {
+    gap: 0.65rem;
+    padding: 0.8rem;
+  }
+  .document-links a::before {
+    display: none;
   }
 }

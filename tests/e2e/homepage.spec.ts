@@ -178,9 +178,11 @@ test("the camera moves with native scroll and both views can be selected by keyb
     timeout: 10000,
   });
   await expect.poll(travel, { timeout: 10000 }).toBeGreaterThan(0.95);
+  await expect(page.locator(".scene-service:visible")).toHaveCount(5);
   await page.keyboard.press("Space");
   await expect.poll(travel, { timeout: 10000 }).toBeLessThan(0.05);
   await expect(control).toHaveAttribute("aria-pressed", "false");
+  await expect(page.locator(".scene-services")).toBeHidden();
 });
 
 test("mobile visitors can inspect both stills without animated scrolling", async ({
@@ -208,4 +210,55 @@ test("mobile visitors can inspect both stills without animated scrolling", async
     "opacity",
     "1",
   );
+});
+
+test("the exploded layers expose all five service links at every design width", async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  const control = page.locator(".scene-switch");
+  const menu = page.locator(".scene-services");
+  for (const [width, height] of [
+    [320, 700],
+    [390, 844],
+    [768, 880],
+    [800, 640],
+    [1280, 850],
+    [1440, 900],
+  ] as const) {
+    await page.setViewportSize({ width, height });
+    await page.goto("/");
+    await page.evaluate(() => document.fonts.ready);
+    await expect(menu).toBeHidden();
+    await control.click();
+    await expect(menu).toBeVisible();
+    await expect(menu.getByRole("link")).toHaveCount(5);
+    await expect(menu.locator("line")).toHaveCount(5);
+    for (const { label, href } of services)
+      await expect(
+        menu.getByRole("link", { name: label, exact: true }),
+      ).toHaveAttribute("href", href);
+    const fits = await menu.locator("a").evaluateAll((links) => {
+      let bottom = -Infinity;
+      return links.map((link) => {
+        const rect = link.getBoundingClientRect();
+        const valid =
+          rect.left >= 0 &&
+          rect.right <= innerWidth &&
+          rect.top >= bottom &&
+          link.scrollWidth <= link.clientWidth + 1;
+        bottom = rect.bottom;
+        return valid;
+      });
+    });
+    expect(fits, "Layer labels at " + width).toEqual([
+      true,
+      true,
+      true,
+      true,
+      true,
+    ]);
+  }
+  await menu.getByRole("link", { name: "Website Maintenance" }).click();
+  await expect(page).toHaveURL(/\/services\/website-maintenance$/);
 });

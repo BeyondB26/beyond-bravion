@@ -14,18 +14,22 @@
 .lead-intro h2,
 .lead-panel h2 {
   font:
-    550 clamp(1.85rem, 3vw, 3rem)/1.1 var(--font-space-grotesk),
+    700 clamp(1.85rem, 3vw, 3rem)/1.08 var(--font-space-grotesk),
     sans-serif;
   letter-spacing: -0.045em;
   color: var(--midnight);
 }
-.lead-intro p,
+.lead-intro h2 {
+  margin-top: 0.55rem;
+  color: var(--deep-purple);
+}
+.lead-intro p:not(.home-kicker),
 .lead-panel > p,
 .lead-hint {
   color: var(--muted-foreground);
   line-height: 1.65;
 }
-.lead-intro > p {
+.lead-intro > p:not(.home-kicker) {
   margin: 1rem 0;
   max-width: 38ch;
 }
@@ -47,11 +51,21 @@
   font-weight: 650;
 }
 .lead-panel {
-  padding: clamp(1.25rem, 3.7vw, 3rem);
-  background: white;
-  border-radius: 1.35rem;
-  border-top: 4px solid var(--brand-purple);
-  box-shadow: 0 1.25rem 3.5rem rgba(19, 5, 31, 0.08);
+  position: relative;
+  overflow: clip;
+  padding: clamp(1.35rem, 3.7vw, 3rem);
+  background:
+    radial-gradient(ellipse at 100% 0%, #f1e3ff77, transparent 48%), #ffffffe8;
+  border-radius: 1.65rem;
+  border: 1px solid #e9d9f5;
+  box-shadow: 0 1.35rem 3.5rem rgba(19, 5, 31, 0.09);
+}
+.lead-panel::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 4px;
+  background: linear-gradient(90deg, var(--brand-purple), #a249ed, var(--gold));
 }
 .lead-panel h2 {
   margin-bottom: 1.6rem;
@@ -93,14 +107,19 @@
   display: flex;
   align-items: center;
   gap: 0.8rem;
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  padding: 0.85rem;
+  border: 1px solid #e5d8f0;
+  border-radius: 1rem;
+  background: #fcfaff;
+  padding: 0.85rem 1rem;
   cursor: pointer;
 }
+.lead-services label:hover {
+  border-color: #b78ed7;
+}
 .lead-services label:has(:checked) {
-  background: var(--surface);
+  background: #f3e8ff;
   border-color: var(--brand-purple);
+  box-shadow: 0 0.5rem 1.2rem #35006410;
 }
 .lead-services input {
   width: 1.15rem;

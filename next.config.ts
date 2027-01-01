@@ -6,6 +6,7 @@ const isProduction =
   (process.env.APP_ENV || process.env.VERCEL_ENV) === "production";
 const config: NextConfig = {
   images: {
+    qualities: [75, 90],
     imageSizes: [32, 48, 64, 96, 128, 256, 384, 480, 544],
     remotePatterns: cms
       ? [

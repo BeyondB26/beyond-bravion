@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { ChevronRight, ArrowUpRight } from "lucide-react";
+import { ContactBand } from "@/components/sections/contact-band";
 import { Container } from "@/components/shared/container";
 import { SiteLink } from "@/components/shared/site-link";
 import { EditorialMotion } from "@/components/sections/editorial-motion";
@@ -93,16 +94,12 @@ export function ProjectDetail({ project }: { project: CaseStudy }) {
           ))}
         </Container>
       )}
-      <section className="home-contact" aria-labelledby="case-contact">
-        <Container className="contact-layout">
-          <h2 id="case-contact" className="home-heading">
-            Discuss a similar project
-          </h2>
-          <SiteLink href="/get-a-quote" className="home-button bb-focus">
-            Get a Quote
-          </SiteLink>
-        </Container>
-      </section>
+      <ContactBand
+        headingId="case-contact"
+        kicker="Next project"
+        title="Discuss a similar project"
+        description="Share your goals and scope to build a tailored brief."
+      />
       <EditorialMotion />
     </article>
   );
